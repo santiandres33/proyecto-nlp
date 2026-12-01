@@ -20,6 +20,8 @@ Estados de decisiones: **APROBADA** (decisión expresa del investigador), **PROP
 | `references/check_2.md` (feedback y checkpoint congelado) | Antecedentes de arquitectura y justificación de bloques. Su checkpoint NO es el vigente: fue sustituido por decisiones posteriores. |
 | Este `MASTER_PLAN.md`, tras aprobación | Especificación de implementación, acuerdos actualizados y seguimiento. |
 
+**Nota E00 (2026-12-01):** las referencias realmente disponibles difieren de esta tabla; ver D15. `check_22.md` reúne instrucciones del profesor, feedback de Entrega 1 y el checkpoint antiguo (marcado como viejo, no vigente).
+
 Las secciones marcadas viejas, borrador o referencia no son instrucciones. Los checkpoints originales conservan B4, atribución, variantes de Fase 2 y garantías sobrestimadas; no deben reactivarse. Si aparece una contradicción que no esté resuelta expresamente, citar las fuentes y fragmentos, explicar impacto, priorizar opciones, recomendar una y esperar autorización antes de ejecutar la parte afectada. No establecer una jerarquía rígida para resolver contradicciones por cuenta propia. Las licencias de los datasets del diseño vigente fueron revisadas y autorizadas por el investigador; registrar procedencia y licencia sin reabrir su evaluación legal salvo evidencia nueva.
 
 ### 0.2 Protocolo del agente (obligatorio)
@@ -244,7 +246,7 @@ Orden por riesgo, no por orden del diagrama. Cada etapa debe tener aprobación e
 
 | ID | Etapa | Dependencias | Estado inicial |
 |---|---|---|---|
-| E00 | Congelación operativa y decisiones iniciales | Ninguna | PENDIENTE |
+| E00 | Congelación operativa y decisiones iniciales | Ninguna | APROBADA (2026-12-01) |
 | E01 | Entorno, Git y persistencia Colab | E00 | PENDIENTE |
 | E02 | Auditoría y preparación de datos | E01 | PENDIENTE |
 | E03 | Protocolo experimental, métricas y referencias | E02 | PENDIENTE |
@@ -304,18 +306,19 @@ Orden por riesgo, no por orden del diagrama. Cada etapa debe tener aprobación e
 | D04 | Notebook único VS Code + Colab, modularidad, persistencia híbrida, aprobación por etapa y Git. | APROBADA |
 | D05 | Prioridad solidez metodológica y bajo esfuerzo si beneficio conceptual bajo; contradicciones y cambios requieren aprobación. | APROBADA |
 | D06 | Licencias de datasets vigentes confirmadas por investigador; no traducciones. | APROBADA |
-| D07 | Baselines mayoría/TF-IDF; un único transformer B1 por defecto; BABE opcional. | PROPUESTA para confirmar E00/E03 |
+| D07 | Baselines mayoría/TF-IDF; un único transformer B1 por defecto; BABE opcional. | PROPUESTA; confirmación diferida a E03 (investigador, 2026-12-01) |
 | D08 | B5 sin rechazo automático probabilístico inicial; BERTScore/PPPL complementarios; sin métrica compuesta obligatoria. | PROPUESTA para confirmar E03/E08 |
-| D09 | Raíz persistente y método transferencia VS Code–Colab, capacidad de ejecución del agente. | PENDIENTE E01 |
+| D09 | Raíz del proyecto y del repo Git: `proyecto/`. Almacenamiento durable: disco local del investigador (sin Drive); en Colab se trabaja sobre una copia temporal con la misma estructura relativa (`data/`, `artifacts/`) y los artefactos se transfieren con subida/descarga explícita de la extensión Colab. Kernel: Colab Pro. Ejecución: el agente edita el notebook, usa Git y hace solo comprobaciones locales ligeras sin modelos (nunca evidencia oficial); el investigador ejecuta las celdas en Colab y guarda el notebook; el agente lee las salidas del `.ipynb` guardado. Transferencia, restauración y persistencia de salidas se prueban en E01. | APROBADA (2026-12-01) |
 | D10 | Universo WNC exacto, política de identidad/ambigüedad, recuento efectivo, esquema MBBMD y sus exclusiones. | PENDIENTE E02 |
 | D11 | Tokenización léxica, puntuación, normalización, formato/IDs K/D y EOS, revisión exacta de modelos. | PENDIENTE E02/E04 |
 | D12 | Protocolo de métricas, muestra XL-Sum y decisión sobre revisión previa de referencias, IC bootstrap, presupuesto, selección de hiperparámetros. | PENDIENTE E03–E07 |
 | D13 | Qué hacer ante copia/vacío y límites de intervención en casos sin núcleo factual; criterios de referencia si se aprueban y formato de C. | PENDIENTE E03/E07 (registrar, no introducir otro clasificador) |
 | D14 | Excluir evaluación humana ciega adicional de las salidas reales A/B/C. No confundirla con revisión previa de referencias XL-Sum, pendiente E03. | APROBADA |
+| D15 | Convenciones operativas: referencias = `Entrega_1.docx` + `check_22.md` (no se incorporan `Pre_implementacion.md` ni `check_2.md`); en E01 renombrar `referencias/` → `references/` y reemplazar `inicio.ipynb` (vacío) por `proyecto_nlp.ipynb`; IDs: E00–E10, Dxx, Rxx, `CMxx` para cambios metodológicos, `RUN_ID = <etapa>-<AAAAMMDD-HHMMSS>`; IDs de muestra derivados de IDs de origen (E02/E03). | APROBADA (2026-12-01) |
 
 ## 9. Registro de ejecución y cambios (actualizar sin burocracia)
 
-**Última etapa aprobada:** ninguna. **Siguiente:** E00. **Último commit:** no verificado. **Artefactos:** ninguno generado por implementación. **Bloqueos:** cierre de E00 y comprobaciones empíricas en sus etapas correspondientes; no se ha inspeccionado el archivo crudo de datasets, entrenado modelos, probado Colab ni ejecutado PoC.
+**Última etapa aprobada:** E00 (2026-12-01). **Siguiente:** E01, pendiente de autorización. **Último commit:** `5ef22c5` (línea base v1.0); el hash del commit de cierre E00 se registra en E01. **Artefactos:** ninguno generado por implementación. **Bloqueos:** ninguno para iniciar E01; no se ha inspeccionado el archivo crudo de datasets, entrenado modelos, probado Colab ni ejecutado PoC.
 
 Registro por etapa (una entrada breve, no documentos adicionales):
 
@@ -327,6 +330,16 @@ Criterios cumplidos / pendientes:
 Contradicciones, riesgos o cambios propuestos:
 Aprobación del investigador (si existe):
 Commit / siguiente paso:
+```
+
+```text
+Fecha / Etapa / Estado: 2026-12-01 / E00 / APROBADA
+Tareas y celdas: lectura completa de MASTER_PLAN v1.0, Entrega_1.docx y check_22.md; inspección de workspace, Git, Python local y extensiones VS Code. Sin código ni celdas.
+Evidencia y artefactos: Git 2.49.0 con identidad configurada; Python local 3.12.7 (Anaconda; no es el kernel del proyecto); extensión google.colab 0.9.7 (snippet de montaje de Drive, subida/descarga, terminal experimental, montaje del servidor experimental y desactivado) + Jupyter 2025.9.1; ~494 GB libres en disco local. El agente no tiene acceso al kernel Colab ni a /content.
+Criterios cumplidos / pendientes: plan inicial aprobado; incertidumbres registradas. D09 y D15 resueltas; D07 diferida a E03. Pendientes empíricos de E01: transferencia de archivos grandes, persistencia de salidas en el .ipynb, GPU real asignada.
+Contradicciones, riesgos o cambios propuestos: discrepancias de workspace resueltas por D09/D15 (raíz, referencias, nombre del notebook, Git, árbol local vs remoto). Nota para E04, sin efecto ahora: la sección histórica de check_22.md propone forzar prefijos de índice «i:» en la salida del LogitsProcessor contra el corrimiento posicional; §2.2 propone N acciones sin prefijo; se decidirá con evidencia en E04. Nota para E10: con almacenamiento local, compartir pesos (instrucción del profesor) requerirá un medio a decidir entonces.
+Aprobación del investigador: 2026-12-01; recomendaciones aceptadas salvo D07 (a E03), almacenamiento local en lugar de Drive, Colab Pro y una sola referencia adicional (check_22.md).
+Commit / siguiente paso: línea base 5ef22c5; cierre E00 en el commit siguiente. Siguiente: E01, pendiente de autorización.
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

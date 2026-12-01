@@ -1,0 +1,14 @@
+# Paquetes del proyecto sobre la imagen de RunPod (MASTER_PLAN, D09 rev.):
+#   runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404  (trae torch 2.13.0+cu129, aunque la etiqueta dice cu1281)
+# Se instalan con la celda 0.0 del notebook, una vez por pod nuevo.
+# torch se fija para que pip falle en vez de reemplazar silenciosamente el de la imagen.
+# Versiones confirmadas en RunPod con la tabla de entorno de E01 (run E01-20261201-191148) y
+# `pip check` sin conflictos en el pod 2. bitsandbytes se añadirá en E04 si se usa.
+torch==2.13.0
+transformers==5.22.1
+datasets==4.8.5
+accelerate==1.15.0
+numpy==2.4.6
+pandas==2.2.3
+scikit-learn==1.6.1
+psutil==7.2.2

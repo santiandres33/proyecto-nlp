@@ -1,0 +1,19 @@
+# Datos y artefactos: viven fuera de Git, en el volumen de RunPod (MASTER_PLAN, D09 rev.).
+# Las excepciones pequeñas (p. ej., métricas) se decidirán en la etapa que las produzca.
+data/
+artifacts/
+
+# Caché local de modelos (fuera de RunPod; en RunPod la caché está en /workspace/.cache)
+.cache/
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Temporales de escritura segura
+*.tmp
+
+# Secretos
+.env
+*.token

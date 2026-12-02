@@ -1,0 +1,4 @@
+split,oraciones,artículos,medios,temas,con_alguna_manifestación,con_marca_de_palabra,marcas
+train,1231,49,10,7,72,24,26
+test,529,21,8,3,48,17,23
+control,588,30,6,10,47,24,26

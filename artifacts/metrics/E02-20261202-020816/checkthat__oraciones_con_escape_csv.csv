@@ -1,0 +1,17 @@
+,language,split,filas
+0,ar,dev_test,43
+1,ar,test,253
+2,bg,dev_test,45
+3,de,dev,10
+4,de,test,14
+5,de,train,26
+6,en,dev,10
+7,en,dev_test,39
+8,en,test,4
+9,en,train,17
+10,it,dev,77
+11,it,test,20
+12,it,train,274
+13,pl,test,52
+14,ro,test,7
+15,uk,test,53

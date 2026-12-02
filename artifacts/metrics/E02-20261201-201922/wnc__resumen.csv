@@ -1,0 +1,4 @@
+split,pares,X_igual_a_R,X_con_mayúsculas,rev_id_distintos,contenidos_en_biased_full
+train,53803,0,0,53797,53803
+dev,700,0,0,700,700
+test,1000,0,0,1000,1000

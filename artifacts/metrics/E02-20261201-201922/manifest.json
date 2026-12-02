@@ -1,0 +1,95 @@
+{
+  "stage": "E02",
+  "kind": "auditoria_datos",
+  "run_id": "E02-20261201-201922",
+  "host": "5ab703323eb7",
+  "created_utc": "2026-12-01T20:20:25+00:00",
+  "files": [
+    {
+      "name": "checkthat__etiquetas.csv",
+      "bytes": 467,
+      "sha256": "c3e3ae021770d01d40876a7e7ac91ffae4d7005791130ff16d2a815357180695"
+    },
+    {
+      "name": "checkthat__etiquetas_inesperadas.csv",
+      "bytes": 50,
+      "sha256": "6b3c9abf187d4dfd21e6cced635f496e3ff83fd5f28a420bec7b6017599dd238"
+    },
+    {
+      "name": "checkthat__duplicados_texto_por_split.csv",
+      "bytes": 40,
+      "sha256": "dac8e4934ccda4f15abd8d8b7688da3e36453780b95d634ac45326df8c6b3dd4"
+    },
+    {
+      "name": "checkthat__solapes_entre_splits.csv",
+      "bytes": 153,
+      "sha256": "bcaf22958d30cf2fe9c8061f7e983c60c898b251fbf822b0e0170df6b99cbd60"
+    },
+    {
+      "name": "checkthat__oraciones_con_escape_csv.csv",
+      "bytes": 248,
+      "sha256": "a668ac8dcc09fa301ccf8e12951e5d62f28470fa5a48705b5357c712be6f0cbd"
+    },
+    {
+      "name": "mbbmd__resumen.csv",
+      "bytes": 176,
+      "sha256": "08ac323159b50e18bc7233f04bcaa9312780758b3fd6c1a3afa415a2d3b2900d"
+    },
+    {
+      "name": "mbbmd__manifestaciones.csv",
+      "bytes": 210,
+      "sha256": "1b51e1f1c738927492b3cd73658f1db49ad2aeeba53f35f00eabdebc273c6b24"
+    },
+    {
+      "name": "mbbmd__ubicación_marcas.csv",
+      "bytes": 82,
+      "sha256": "4d76e79db18e0d1df71b5fca069525976ca786256dcb2a819eb0bded37720a6c"
+    },
+    {
+      "name": "mbbmd__duplicados_texto_por_split.csv",
+      "bytes": 34,
+      "sha256": "4210bc15d610ac852130723c863621e769fb74788dd9688f2a6408758521846c"
+    },
+    {
+      "name": "mbbmd__solapes_entre_splits.csv",
+      "bytes": 122,
+      "sha256": "a79494cb31884879dbb700d8861d5cecdae6a7eea0744974f21463579f90d3d3"
+    },
+    {
+      "name": "wnc__resumen.csv",
+      "bytes": 157,
+      "sha256": "6284b42c63c8784b06aabd1d24aeee7a1e7d3b34a0bae75400d27b00e9dc633d"
+    },
+    {
+      "name": "wnc__duplicados_texto_por_split.csv",
+      "bytes": 31,
+      "sha256": "b058518313adc54aef89f9a218818c23f005146a3e10c2a87021027d24b2cca2"
+    },
+    {
+      "name": "wnc__solapes_entre_splits.csv",
+      "bytes": 93,
+      "sha256": "b05a94b4df7e33849a2930b04b582b94c1a71e69916da6c2665c0458420e099e"
+    },
+    {
+      "name": "xlsum__resumen.csv",
+      "bytes": 88,
+      "sha256": "51dedd8ff28e1cfbf0c1150b74e3406910b71ac57a63b35cac4d34d87d00b61b"
+    },
+    {
+      "name": "xlsum__duplicados_texto_por_split.csv",
+      "bytes": 29,
+      "sha256": "e3d1fe282859c0cff0770824c8ea7631dcda7b085d8e52337539ea5b6a92f973"
+    },
+    {
+      "name": "xlsum__solapes_entre_splits.csv",
+      "bytes": 114,
+      "sha256": "c293570af9dff4b4d474141e41323aa4f84c260507853d934af332c1eaa5e2e7"
+    },
+    {
+      "name": "escalares.json",
+      "bytes": 204,
+      "sha256": "2f91cd77c378ed79f30a534e9c7dc4d2b79699da80bb11813a6d3085e18b1001"
+    }
+  ],
+  "complete": true
+}

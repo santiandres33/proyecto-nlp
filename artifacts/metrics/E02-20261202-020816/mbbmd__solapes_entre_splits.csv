@@ -1,0 +1,4 @@
+,split_a,split_b,texto_comun,source_id_comun,group_id_comun
+0,train,test,0,0,0
+1,train,control,4,0,0
+2,test,control,3,0,0

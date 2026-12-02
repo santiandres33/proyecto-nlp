@@ -12,3 +12,9 @@ numpy==2.4.6
 pandas==2.2.3
 scikit-learn==1.6.1
 psutil==7.2.2
+matplotlib==3.10.8  # gráficos de la EDA (E02)
+regex==2026.11.30  # tokenización léxica (D11, E02); versión observada en el pod
+pyarrow==26.0.1  # artefactos Parquet (E02); versión observada en el pod
+wtpsplit==2.2.3  # segmentación de oraciones SaT (E02, D17); sin extras
+skops==0.16.0  # dependencia de wtpsplit
+mosestokenizer==1.2.1  # dependencia de wtpsplit

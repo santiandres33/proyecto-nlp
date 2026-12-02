@@ -1,7 +1,10 @@
 # Datos y artefactos: viven fuera de Git, en el volumen de RunPod (MASTER_PLAN, D09 rev.).
-# Las excepciones pequeñas (p. ej., métricas) se decidirán en la etapa que las produzca.
+# Excepción (D22): resultados ligeros de artifacts/metrics/ (tablas de recuentos y métricas).
 data/
-artifacts/
+artifacts/*
+!artifacts/metrics/
+# Los JSON de la auditoría de limpieza citan fragmentos no revisados: solo en el volumen.
+artifacts/metrics/E02-auditoria-limpieza-20261201/
 
 # Caché local de modelos (fuera de RunPod; en RunPod la caché está en /workspace/.cache)
 .cache/

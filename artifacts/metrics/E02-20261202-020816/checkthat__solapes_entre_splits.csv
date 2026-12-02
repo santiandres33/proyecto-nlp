@@ -1,0 +1,7 @@
+,split_a,split_b,texto_comun,source_id_comun
+0,dev,dev_test,4,4
+1,dev,test,0,0
+2,dev,train,0,0
+3,dev_test,test,0,0
+4,dev_test,train,9,9
+5,test,train,0,0

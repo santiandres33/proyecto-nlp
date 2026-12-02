@@ -5,6 +5,10 @@ artifacts/*
 !artifacts/metrics/
 # Los JSON de la auditoría de limpieza citan fragmentos no revisados: solo en el volumen.
 artifacts/metrics/E02-auditoria-limpieza-20261201/
+# Congelaciones provisionales del protocolo de E03 (antes de la guía 1.0): solo en el volumen. La válida es f0cab43fce73.
+artifacts/metrics/E03-protocolo-8be5fcfa8c81/
+artifacts/metrics/E03-protocolo-aba6f4866a0e/
+artifacts/metrics/E03-protocolo-83d00941b2a4/
 
 # Caché local de modelos (fuera de RunPod; en RunPod la caché está en /workspace/.cache)
 .cache/

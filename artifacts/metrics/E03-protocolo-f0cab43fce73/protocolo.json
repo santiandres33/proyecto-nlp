@@ -1,0 +1,202 @@
+{
+  "code_fingerprint": "43a920e79f4b3fb3ac02608640f1c26c9ef02948562bdf94f5ab2a6c01f84e03",
+  "parameters": {
+    "sari": {
+      "lowercase": true,
+      "tokenizer": "none",
+      "legacy": false,
+      "use_f1_for_deletion": false,
+      "use_paper_version": false
+    },
+    "easse_commit": "6a4352ec299ed03fda8ee45445ca43d9c7673e89",
+    "n_boot": 10000,
+    "alpha": 0.05,
+    "seed": 38,
+    "clitics": [
+      "d",
+      "ll",
+      "m",
+      "re",
+      "s",
+      "ve"
+    ],
+    "negation_markers": [
+      "jamás",
+      "neither",
+      "never",
+      "ni",
+      "no",
+      "nor",
+      "not",
+      "nunca",
+      "n't",
+      "sin",
+      "tampoco",
+      "without"
+    ],
+    "result_fields": [
+      "sample_id",
+      "dataset",
+      "split",
+      "language",
+      "group_id",
+      "run_id",
+      "x",
+      "reference",
+      "reference_type",
+      "b1_label",
+      "b1_scores",
+      "routing",
+      "flow",
+      "mask",
+      "y_raw",
+      "y_audited",
+      "output_status",
+      "audit_status",
+      "audit_reason",
+      "negation_changed",
+      "structural_ok",
+      "audit_scores",
+      "warning_codes",
+      "error_code",
+      "error_detail",
+      "latency",
+      "model_revision",
+      "config_id"
+    ],
+    "fewshot_pool": 16,
+    "calibration_n": 20,
+    "annotation_book": {
+      "sheets": [
+        "0_instrucciones",
+        "T1_hechos",
+        "T2_valoracion",
+        "T3T4_borrado",
+        "T5_libre"
+      ],
+      "columns": {
+        "T1_hechos": [
+          "orden",
+          "sample_id",
+          "x",
+          "hay_hechos",
+          "notas"
+        ],
+        "T2_valoracion": [
+          "orden",
+          "sample_id",
+          "x",
+          "hay_valoracion_autor",
+          "notas"
+        ],
+        "T3T4_borrado": [
+          "orden",
+          "sample_id",
+          "x",
+          "aplica",
+          "palabras_valorativas",
+          "vista_previa",
+          "borrado_vale",
+          "notas"
+        ],
+        "T5_libre": [
+          "orden",
+          "sample_id",
+          "x",
+          "aplica",
+          "vista_previa",
+          "borrado_vale_t4",
+          "igual_a_vista_previa",
+          "ref_libre",
+          "notas"
+        ]
+      },
+      "cases": [
+        "sin_intervencion",
+        "borrado_suficiente",
+        "requiere_sustitucion",
+        "vacio"
+      ],
+      "min_kept_share": 0.5,
+      "max_mark_words": 4
+    }
+  },
+  "versions": {
+    "easse": "0.2.4",
+    "sacrebleu": "2.6.0",
+    "sacremoses": "0.2.0",
+    "evaluate": "0.4.6",
+    "regex": "2026.11.30",
+    "numpy": "2.4.6",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5"
+  },
+  "e02_artifacts": {
+    "prep": "b66a47cb8156a8b1ee02018aa9997e6815d9f5d3f1b096c2d88a18c795d1cbc6",
+    "xlsum": "f1fb4b539f4756b55317d374f05323d3f4b4c9d82453ee82c983bcf08d198c40"
+  },
+  "universes": {
+    "wnc_test_ids": "81129215cf3d09a650dd4db3be66baeb79bb142a0ef8b326695b6dd4fec6dc8f",
+    "wnc_train_A_ids": "6a94409d75b2ec704380feaa1a721810fb1519ab3ecffcdf0a218699e19ac44e",
+    "mbbmd_universe_ids": "580669f22e46f8eab38a19f37b6dc1fb5f471189e631f6d97ddec0e5ff256514",
+    "n_wnc_train_A": 28043,
+    "xlsum_candidatas_test_ids": "47c059c197be2fc7a1a20d24fca1317ebc68a2ca6b086493194fcd866930383f"
+  },
+  "dev_fewshot": [
+    "wnc-dev-00494",
+    "wnc-dev-00461",
+    "wnc-dev-00075",
+    "wnc-dev-00169",
+    "wnc-dev-00464",
+    "wnc-dev-00598",
+    "wnc-dev-00588",
+    "wnc-dev-00195",
+    "wnc-dev-00330",
+    "wnc-dev-00616",
+    "wnc-dev-00618",
+    "wnc-dev-00655",
+    "wnc-dev-00022",
+    "wnc-dev-00419",
+    "wnc-dev-00677",
+    "wnc-dev-00008"
+  ],
+  "dev_fewshot_hash": "9b2918fd1fe56d7810e05efea4391372df68475dd3a7303dde8b4b980becd0c5",
+  "calibration_val": [
+    "xlsum-noticias-america-latina-44665182#13",
+    "xlsum-noticias-37706505#28",
+    "xlsum-noticias-51773745#54",
+    "xlsum-noticias-53398037#21",
+    "xlsum-noticias-internacional-40762777#36",
+    "xlsum-150806_tecnologia_trucos_sencillos_evitar_reflejos_fotografias_lv#50",
+    "xlsum-130817_ultnot_pakistan_blasfemia_mr#3",
+    "xlsum-noticias-49040979#16",
+    "xlsum-noticias-america-latina-46476741#4",
+    "xlsum-noticias-internacional-47983354#37",
+    "xlsum-131220_cuba_automoviles_prohibicion_lp#24",
+    "xlsum-150506_ciencia_revoluciones_musica_pop_segun_ciencia_ig#12",
+    "xlsum-150626_tecnologia_formas_mas_fiables_comprar_internet_lv#1",
+    "xlsum-140806_ultnot_israel_acepta_extender_tregua_gaza_lv#11",
+    "xlsum-121009_mexico_perfil_heriberto_lazcano_lider_zetas#33",
+    "xlsum-deportes-44694988#1",
+    "xlsum-noticias-50781864#44",
+    "xlsum-noticias-america-latina-54983621#12",
+    "xlsum-130130_tecnologia_blacberry_nuevo_telefono_aa#54",
+    "xlsum-130426_tecnologia_armada_electronica_siria_aa#10"
+  ],
+  "calibration_hash": "d6ae96f455b5d382fbd089bd2864d2016a90bb212fb4041e6eb92d8b657071f7",
+  "reference_guide_sha256": "4a19b69a6482b2be85c920a9afa14a99ae685fdf8efb203e2741c1453432622e",
+  "checks": {
+    "unidades_de_metricas": "OK",
+    "lcs_igual_mascaras_E02_dev": 355,
+    "casos_a_mano": "OK",
+    "sari_igual_easse_dev": "OK",
+    "sari_igual_hf_una_oracion": 3,
+    "bootstrap_vs_scipy_brecha_en_EE": 0.018,
+    "bootstrap_invariante_a_duplicar_en_cluster": "OK",
+    "bootstrap_pareado": "OK",
+    "auditoria_casos": 12,
+    "esquema_y_jsonl": "OK",
+    "libro_anotacion": "OK"
+  },
+  "key": "f0cab43fce73c9aabcd13bad279803f2d0375d30529ae33a4fdabcb9e47c65ea"
+}

@@ -13,6 +13,8 @@
     Requisitos en el PC: variable de entorno de usuario RUNPOD_API_KEY y la clave SSH dedicada
     ~/.ssh/runpod_ed25519 (sin contraseña; si se le pone una, debe estar cargada en el ssh-agent).
     pod start registra la clave pública en RunPod si falta. La clave de la API nunca se escribe en archivos.
+    El token de Hugging Face vive como secret de RunPod (hf_token) y llega al pod como HF_TOKEN;
+    nunca se escribe en archivos del proyecto.
     Compatible con PowerShell 7 y Windows PowerShell 5.1.
 #>
 [CmdletBinding()]
@@ -244,6 +246,8 @@ function Request-ProjectPod([string]$gpu) {
         ports         = @("22/tcp")
         startSsh      = $true
         startJupyter  = $false
+        # El valor real lo pone RunPod al arrancar, a partir del secret de la cuenta; aquí solo va la referencia.
+        env           = @{ HF_TOKEN = '{{ RUNPOD_SECRET_hf_token }}' }
     }
     return Invoke-RunPod POST "/pods" $body
 }

@@ -1,0 +1,16 @@
+{
+  "stage": "E03",
+  "kind": "protocolo",
+  "key": "f0cab43fce73c9aabcd13bad279803f2d0375d30529ae33a4fdabcb9e47c65ea",
+  "run_id": "E03-20261202-224716",
+  "host": "ea3363f0d059",
+  "created_utc": "2026-12-02T22:48:01+00:00",
+  "files": [
+    {
+      "name": "protocolo.json",
+      "bytes": 5443,
+      "sha256": "bc29b992e534432f15dca832c1cc465c1c47d0e785b008d9ed0edd31de2bb0ab"
+    }
+  ],
+  "complete": true
+}

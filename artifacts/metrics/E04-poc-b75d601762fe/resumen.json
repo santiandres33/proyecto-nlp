@@ -1,0 +1,260 @@
+{
+  "key": "b75d601762feefad9c040437a0f0d064bca9fbd0e7f52e506febc112545bbc08",
+  "veredicto": "CUMPLE",
+  "modelo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "carga": {
+    "segundos_carga": 46.9,
+    "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+    "vram_total_gib": 23.43,
+    "vram_tras_carga_gib": 14.19,
+    "dtype": "torch.bfloat16",
+    "parametros_millones": 7616,
+    "transformers": "5.22.1",
+    "torch": "2.13.0+cu129",
+    "vram_pico_pruebas_gib": 14.48,
+    "vram_pico_piloto_gib": 14.48
+  },
+  "generacion_original_anulada": {
+    "max_length": null,
+    "max_new_tokens": null,
+    "min_length": null,
+    "min_new_tokens": null,
+    "early_stopping": null,
+    "max_time": null,
+    "stop_strings": null,
+    "do_sample": true,
+    "num_beams": null,
+    "use_mtp": null,
+    "use_cache": null,
+    "cache_implementation": null,
+    "cache_config": null,
+    "max_cache_len": null,
+    "temperature": 0.7,
+    "top_k": 20,
+    "top_p": 0.8,
+    "min_p": null,
+    "top_h": null,
+    "typical_p": null,
+    "epsilon_cutoff": null,
+    "eta_cutoff": null,
+    "repetition_penalty": 1.05,
+    "encoder_repetition_penalty": null,
+    "length_penalty": null,
+    "no_repeat_ngram_size": null,
+    "bad_words_ids": null,
+    "renormalize_logits": null,
+    "forced_bos_token_id": null,
+    "forced_eos_token_id": null,
+    "remove_invalid_values": null,
+    "exponential_decay_length_penalty": null,
+    "suppress_tokens": null,
+    "begin_suppress_tokens": null,
+    "sequence_bias": null,
+    "token_healing": null,
+    "guidance_scale": null,
+    "watermarking_config": null,
+    "num_return_sequences": null,
+    "output_attentions": null,
+    "output_hidden_states": null,
+    "output_scores": null,
+    "output_logits": null,
+    "return_dict_in_generate": null,
+    "pad_token_id": 151643,
+    "bos_token_id": 151643,
+    "eos_token_id": [
+      151645,
+      151643
+    ],
+    "encoder_no_repeat_ngram_size": null,
+    "decoder_start_token_id": null,
+    "is_assistant": null,
+    "num_assistant_tokens": null,
+    "num_assistant_tokens_schedule": null,
+    "assistant_confidence_threshold": null,
+    "prompt_lookup_num_tokens": null,
+    "max_matching_ngram_size": null,
+    "assistant_early_exit": null,
+    "assistant_lookbehind": null,
+    "target_lookbehind": null,
+    "assistant_ensemble_weight": null,
+    "speculation_type": null,
+    "compile_config": null,
+    "disable_compile": null,
+    "continuous_batching_config": null,
+    "low_memory": null,
+    "penalty_alpha": null,
+    "dola_layers": null,
+    "diversity_penalty": null,
+    "num_beam_groups": null,
+    "constraints": null,
+    "force_words_ids": null,
+    "prefill_chunk_size": null,
+    "_from_model_config": null,
+    "transformers_version": "5.22.1"
+  },
+  "comprobaciones": {
+    "tokenizer_en_contexto": "OK",
+    "validador_simulado": 8,
+    "reconstruccion": 8,
+    "limite_R1_documentado": "OK",
+    "sin_procesadores_heredados": "OK",
+    "generate_restringido_modelo_diminuto": 11,
+    "casos_modelo_real": 12,
+    "sin_procesadores_heredados_real": "OK",
+    "reproducible_real": "OK"
+  },
+  "prompts": {
+    "system": "You neutralize subjective or biased sentences by deleting words. You never add, rewrite or reorder words: for each numbered unit you only decide whether to keep it (K) or delete it (D).",
+    "user": "Delete only the units that express the writer's opinion, judgment or bias. Keep everything else, including facts, names, numbers, negations and quoted text. Give exactly one action per unit, in order.\n\nUnits:\n{units}",
+    "answer_prefix": "Actions:",
+    "fewshot_ids": [
+      "wnc-dev-00494",
+      "wnc-dev-00461",
+      "wnc-dev-00075",
+      "wnc-dev-00169"
+    ],
+    "hashes": {
+      "F1": "f32096229d9e5edb996a249831fc0690932aba221f95d962bf9f7a32d1d1e399",
+      "F2": "9e600808ba10495e681b857c2ba3c764cb855c34c9289d483d7437076bba39ed"
+    }
+  },
+  "tokens": {
+    "K": 730,
+    "D": 422,
+    "EOS": 151645,
+    "PAD": 151643
+  },
+  "piloto": [
+    {
+      "corrida": "wnc_F1",
+      "n": 50,
+      "validas_%": 100.0,
+      "estructura_B_%": 100.0,
+      "fallos_R1": 0,
+      "errores": {},
+      "estados": {
+        "EDITED": 28,
+        "INTACT": 21,
+        "EMPTY": 1
+      },
+      "N_medio": 27.8,
+      "D_%": 11.3,
+      "s_medio": 0.9,
+      "s_p95": 1.59,
+      "tokens_por_s": 32.1
+    },
+    {
+      "corrida": "wnc_F2",
+      "n": 50,
+      "validas_%": 100.0,
+      "estructura_B_%": 100.0,
+      "fallos_R1": 0,
+      "errores": {},
+      "estados": {
+        "EDITED": 42,
+        "INTACT": 8
+      },
+      "N_medio": 27.8,
+      "D_%": 22.1,
+      "s_medio": 3.04,
+      "s_p95": 5.75,
+      "tokens_por_s": 34.0
+    },
+    {
+      "corrida": "wnc_F1_repetido",
+      "n": 50,
+      "validas_%": 100.0,
+      "estructura_B_%": 100.0,
+      "fallos_R1": 0,
+      "errores": {},
+      "estados": {
+        "EDITED": 28,
+        "INTACT": 21,
+        "EMPTY": 1
+      },
+      "N_medio": 27.8,
+      "D_%": 11.3,
+      "s_medio": 0.9,
+      "s_p95": 1.6,
+      "tokens_por_s": 32.0
+    },
+    {
+      "corrida": "xlsum_F1",
+      "n": 10,
+      "validas_%": 100.0,
+      "estructura_B_%": 100.0,
+      "fallos_R1": 0,
+      "errores": {},
+      "estados": {
+        "INTACT": 6,
+        "EDITED": 4
+      },
+      "N_medio": 25.5,
+      "D_%": 8.2,
+      "s_medio": 0.83,
+      "s_p95": 1.49,
+      "tokens_por_s": 31.7
+    },
+    {
+      "corrida": "xlsum_F2",
+      "n": 10,
+      "validas_%": 100.0,
+      "estructura_B_%": 100.0,
+      "fallos_R1": 0,
+      "errores": {},
+      "estados": {
+        "EDITED": 6,
+        "INTACT": 4
+      },
+      "N_medio": 25.5,
+      "D_%": 8.2,
+      "s_medio": 2.75,
+      "s_p95": 5.31,
+      "tokens_por_s": 34.2
+    }
+  ],
+  "concordancia": {
+    "F1_vs_F1_repetido_identicas_%": 100.0,
+    "F1_vs_F2_wnc_identicas_%": 16.0,
+    "F1_vs_F2_xlsum_identicas_%": 30.0
+  },
+  "latencia_lineal": {
+    "F1": [
+      0.02854126021038334,
+      0.07655883270457135
+    ],
+    "F2": [
+      0.028314884390834124,
+      0.10671927286672377
+    ]
+  },
+  "extrapolacion_min": [
+    {
+      "pasada": "E07_wnc_dev_por_prompt",
+      "oraciones": 684,
+      "min_F1": 11.0,
+      "min_F2": 37.7
+    },
+    {
+      "pasada": "E09_wnc_test",
+      "oraciones": 1000,
+      "min_F1": 16.1,
+      "min_F2": 55.1
+    },
+    {
+      "pasada": "E09_mbbmd_test (N de WNC dev)",
+      "oraciones": 529,
+      "min_F1": 8.5,
+      "min_F2": 29.1
+    },
+    {
+      "pasada": "E09_xlsum_test",
+      "oraciones": 50,
+      "min_F1": 0.7,
+      "min_F2": 2.4
+    }
+  ],
+  "e03_protocolo": "f0cab43fce73c9aabcd13bad279803f2d0375d30529ae33a4fdabcb9e47c65ea",
+  "run_id": "E04-20261202-233801"
+}

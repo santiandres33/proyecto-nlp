@@ -5,6 +5,9 @@
 .DESCRIPTION
     pod start    Crea el pod (Secure Cloud + volumen del proyecto), espera a que arranque,
                  apunta el alias SSH "runpod" a su IP y puerto, y lo prepara.
+    pod start -GpuFija
+                 Igual, pero solo con la GPU fijada para B, C y test (D21: RTX PRO 4000 Blackwell). Usarlo desde
+                 E07; si no hay capacidad, espera hasta -WaitMin sin probar otras GPUs.
     pod stop     Termina el pod. El volumen (/workspace) no se toca.
     pod status   Muestra los pods de la cuenta (si aparece alguno, está cobrando).
     pod migrate  Solo una vez: sube el proyecto local (sin data/ ni artifacts/) a /workspace/proyecto.
@@ -22,7 +25,8 @@ param(
     [Parameter(Position = 0)]
     [ValidateSet("start", "stop", "status", "migrate")]
     [string]$Action = "status",
-    [int]$WaitMin = 15   # start: minutos máximos reintentando mientras no haya capacidad (no se cobra mientras espera)
+    [int]$WaitMin = 15,  # start: minutos máximos reintentando mientras no haya capacidad (no se cobra mientras espera)
+    [switch]$GpuFija     # start: solo la GPU de D21 (B, C y test), sin alternativas
 )
 $RetryEverySec = 15
 
@@ -35,7 +39,8 @@ $Config = @{
     DataCenter      = "EU-RO-1"             # el de más variedad de GPUs bajo 2 USD/h (muestreo 2026-12-01)
     Image           = "runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404"
     MinCuda         = "12.8"                # el driver del servidor debe soportar la CUDA de la imagen
-    # En orden de precio, todas con >= 20 GB y bf16 nativo. La GPU para B/C y el test se fija en E04/E07.
+    # En orden de precio, todas con >= 20 GB y bf16 nativo. B, C y test usan solo FixedGpu (D21, con -GpuFija).
+    FixedGpu        = "NVIDIA RTX PRO 4000 Blackwell"  # D21 (2026-12-02): GPU de B, C y test; medida en E04
     GpuCandidates   = @("NVIDIA RTX A4500", "NVIDIA RTX 4000 Ada Generation", "NVIDIA RTX PRO 4000 Blackwell",
                         "NVIDIA L4", "NVIDIA RTX PRO 4500 Blackwell", "NVIDIA GeForce RTX 4090")
     ContainerDiskGb = 30
@@ -204,6 +209,12 @@ function Get-ApiDetail([string]$ErrorText) {
     return $ErrorText
 }
 
+function Get-GpuCandidates {
+    <# GPUs a pedir, en orden: con -GpuFija, solo la de D21. #>
+    if ($GpuFija) { return @($Config.FixedGpu) }
+    return $Config.GpuCandidates
+}
+
 function New-ProjectPod([int]$MaxWaitMin = $WaitMin) {
     <# Pide las GPUs candidatas en orden; si ninguna tiene capacidad, reintenta cada $RetryEverySec s hasta $MaxWaitMin min. #>
     $deadline = (Get-Date).AddMinutes($MaxWaitMin)
@@ -211,7 +222,7 @@ function New-ProjectPod([int]$MaxWaitMin = $WaitMin) {
     while ($true) {
         $round++
         $notes = @()
-        foreach ($gpu in $Config.GpuCandidates) {
+        foreach ($gpu in (Get-GpuCandidates)) {
             $r = Request-ProjectPod $gpu
             if ($r.Status -in 200, 201) { return @{ Pod = $r.Data; Gpu = $gpu } }
             if ($r.Status -eq 402) { throw "Saldo insuficiente en RunPod: recarga crédito en Billing." }
@@ -382,10 +393,11 @@ function Start-ProjectPod {
     if ($active.Count -gt 0) {
         $podId = $active[0].id
         Write-Host "Ya hay un pod del proyecto activo ($podId): se reutiliza."
+        if ($GpuFija) { Write-Warning "Con -GpuFija, comprueba que su GPU sea $($Config.FixedGpu) ('pod status'); si no, 'pod stop' y vuelve a crearlo." }
     } else {
         $stopped = @(Get-ProjectPods)
         if ($stopped.Count -gt 0) { Write-Warning "Hay pods del proyecto detenidos ($($stopped.id -join ', ')); 'pod stop' los termina." }
-        Write-Host "Pidiendo un pod en $($Config.DataCenter) (en orden: $(($Config.GpuCandidates -replace '^NVIDIA (GeForce )?', '') -join ', '))..."
+        Write-Host "Pidiendo un pod en $($Config.DataCenter) (en orden: $(((Get-GpuCandidates) -replace '^NVIDIA (GeForce )?', '') -join ', '))..."
         $created = New-ProjectPod
         $podId = $created.Pod.id
         $gpu = $created.Gpu

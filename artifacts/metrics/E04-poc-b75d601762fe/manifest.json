@@ -1,0 +1,21 @@
+{
+  "stage": "E04",
+  "kind": "poc",
+  "key": "b75d601762feefad9c040437a0f0d064bca9fbd0e7f52e506febc112545bbc08",
+  "run_id": "E04-20261202-233801",
+  "host": "ea3363f0d059",
+  "created_utc": "2026-12-02T23:42:42+00:00",
+  "files": [
+    {
+      "name": "piloto.jsonl",
+      "bytes": 168556,
+      "sha256": "850c2c0dc6d69ba9f8dddb8c4ce35ddcc01e47888a969be5408c03f4c0eb5a9e"
+    },
+    {
+      "name": "resumen.json",
+      "bytes": 6711,
+      "sha256": "cf424559d9d1002da0ce48567283fd7559c5a596ffe23e6d5c54343a2dde4f40"
+    }
+  ],
+  "complete": true
+}

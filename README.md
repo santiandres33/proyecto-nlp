@@ -120,6 +120,7 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 - **Semilla:** `SEED = 38` para `random`, NumPy y PyTorch (sección 0.2), y también para el bootstrap y los ejemplos sorteados.
 - **Versiones fijadas:** paquetes, imagen, modelos base y revisiones de Hugging Face. La tabla de entorno registra la GPU y las versiones reales de cada ejecución.
 - **Manifiestos y claves:** cada resultado reutilizado se verifica por sha256. En la sección 5, 5.6a vuelve a calcular las tablas y comprueba que coinciden con las congeladas.
+- **Docstrings y claves (D34):** las docstrings se escribieron después de generar los artefactos. Para que documentar no cambie las claves, `code_digest` (celda 2.1a) devuelve la huella original registrada en `artifacts/metrics/D34-registro-docstrings/` mientras el código de la función, sin docstrings, no cambie. `infra/verificar_d34.py` lo comprueba.
 - **Límite de la GPU:** algunas operaciones no son reproducibles bit a bit. Por ejemplo, la segmentación SaT en otra GPU cambió 1–2 oraciones por split. Por eso los resultados oficiales son los congelados, y las recomputaciones se comparan con tolerancia.
 
 ## Entorno original (RunPod)

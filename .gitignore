@@ -9,6 +9,9 @@ artifacts/metrics/E02-auditoria-limpieza-20261201/
 artifacts/metrics/E03-protocolo-8be5fcfa8c81/
 artifacts/metrics/E03-protocolo-aba6f4866a0e/
 artifacts/metrics/E03-protocolo-83d00941b2a4/
+# Evaluaciones provisionales de B1 en E05 (bf16 dependiente del lote y la corrida de 4 épocas): solo en el volumen.
+artifacts/metrics/E05-b1-ff7ac36d6bfa/
+artifacts/metrics/E05-b1-e956cba4a5c1/
 
 # Caché local de modelos (fuera de RunPod; en RunPod la caché está en /workspace/.cache)
 .cache/

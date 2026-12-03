@@ -28,4 +28,6 @@ portalocker==4.4.2  # dependencia de sacrebleu
 evaluate==0.4.6  # solo para verificar SARI frente a HF en 4.1b (E03)
 openpyxl==3.1.5  # libro de anotación de las referencias de XL-Sum (4.1e, D12m)
 et-xmlfile==2.0.0  # dependencia de openpyxl
+sentencepiece==0.2.3  # tokenizer de mDeBERTa-v3 (B1, E05): el repo solo trae spm.model
+protobuf==7.36.2  # lo exige la conversión de spm.model en transformers 5
 # easse se instala aparte en 0.0, desde GitHub @ 6a4352ec y con --no-deps (sus dependencias declaradas no se usan).

@@ -1,0 +1,17 @@
+{
+  "repo": "santiandres33/proyecto-nlp-b1",
+  "revision": "6836d6de6bbbcff6614f72079e76645a269206bd",
+  "privado": true,
+  "archivos": [
+    "b1_entrenamiento.json",
+    "config.json",
+    "manifest.json",
+    "model.safetensors",
+    "tokenizer.json",
+    "tokenizer_config.json"
+  ],
+  "archivos_identicos": true,
+  "max_diff_scores_256_dev": 0.0,
+  "max_diff_vs_3_2e": 1.5497207641601562e-06,
+  "comprobado_utc": "2026-12-03T01:56:33+00:00"
+}

@@ -1,0 +1,25 @@
+{
+  "stage": "E05",
+  "kind": "evaluacion_b1_dev",
+  "key": "55502714e5ae005c4706caefcad843a6aba11a13f76cab3cf1288c172789d724",
+  "host": "ea3363f0d059",
+  "created_utc": "2026-12-03T01:56:33+00:00",
+  "files": [
+    {
+      "name": "predicciones_dev.jsonl",
+      "bytes": 739049,
+      "sha256": "df151ef2452be64003674f42c24c4b62cfc44c1f969a2d846be190dfd47f9403"
+    },
+    {
+      "name": "resumen.json",
+      "bytes": 9519,
+      "sha256": "6b3415c89eb5b467377beaeaf42327a55981e231183605cf81b851f486114931"
+    },
+    {
+      "name": "respaldo_hf.json",
+      "bytes": 446,
+      "sha256": "c820aaf610f02ca862fda7627d3b34176410a49231100e0e72e92cb873d21aaf"
+    }
+  ],
+  "complete": true
+}

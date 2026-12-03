@@ -1,0 +1,55 @@
+{
+  "stage": "E07",
+  "kind": "pasadas_dev_y_congelacion",
+  "key": "14dcf456f9c0a1f0d2c4f5fe110fa955930932dadb8c6c29458256509277fd93",
+  "host": "ea3363f0d059",
+  "created_utc": "2026-12-03T04:12:53+00:00",
+  "files": [
+    {
+      "name": "dev_B_k16.jsonl",
+      "bytes": 499795,
+      "sha256": "02eb2275e59fa4433dee5b2ba6b6b6634e20e232f7e128ca8e36e319269ab182"
+    },
+    {
+      "name": "dev_B_k4.jsonl",
+      "bytes": 482617,
+      "sha256": "32461b2884b7ab13636e1d95f1d7ae324b8a9943fc298b1f91d7bba253a22fe3"
+    },
+    {
+      "name": "dev_B_k8.jsonl",
+      "bytes": 499132,
+      "sha256": "0424edaacc047f24dbb1ae5618bbe46e15eb8ebcbec9d1f41075ed0690c96c72"
+    },
+    {
+      "name": "dev_C_k16.jsonl",
+      "bytes": 476825,
+      "sha256": "4758a4b3b38f15d38cf344bfd2f9749af1215f4bdfbad1ebbd61b8bce54ba6ae"
+    },
+    {
+      "name": "dev_C_k4.jsonl",
+      "bytes": 476536,
+      "sha256": "f09abdaa8395411a109537862cdd9346e0fa1be08b3137f4bcf422787a3b2f6c"
+    },
+    {
+      "name": "dev_C_k8.jsonl",
+      "bytes": 476741,
+      "sha256": "e7c8c46bf35629d29feeb324ff66be3a1d1709870aa6ce703a3879727c781700"
+    },
+    {
+      "name": "xlsum_val_B_k8.jsonl",
+      "bytes": 35914,
+      "sha256": "be9520320ca52e87b535d024a9c77d18d541369d598c9888f630c2f74878bfef"
+    },
+    {
+      "name": "xlsum_val_C_k16.jsonl",
+      "bytes": 34520,
+      "sha256": "2a67b282636f7e17f6e21c8c4642f7004d38da66a36abd0b6429d3d7d119b7b2"
+    },
+    {
+      "name": "congelacion.json",
+      "bytes": 7776,
+      "sha256": "5995c418fe43e888dc54947de11f43391ea46f330f24616b89dfd24addaf2941"
+    }
+  ],
+  "complete": true
+}

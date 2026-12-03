@@ -1,0 +1,263 @@
+{
+  "key": "14dcf456f9c0a1f0d2c4f5fe110fa955930932dadb8c6c29458256509277fd93",
+  "run_id": "E07-20261203-024822",
+  "modelo": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "dtype": "bfloat16",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "generacion": {
+    "do_sample": false,
+    "num_beams": 1,
+    "batch_size": 1,
+    "config_checkpoint_anulada": true
+  },
+  "B": {
+    "formato": "F1",
+    "system": "You neutralize subjective or biased sentences by deleting words. You never add, rewrite or reorder words: for each numbered unit you only decide whether to keep it (K) or delete it (D).",
+    "user": "Delete only the units that express the writer's opinion, judgment or bias. Keep everything else, including facts, names, numbers, negations and quoted text. Give exactly one action per unit, in order.\n\nUnits:\n{units}",
+    "answer_prefix": "Actions:",
+    "k": 8,
+    "fewshot_ids": [
+      "wnc-dev-00494",
+      "wnc-dev-00461",
+      "wnc-dev-00075",
+      "wnc-dev-00169",
+      "wnc-dev-00464",
+      "wnc-dev-00598",
+      "wnc-dev-00588",
+      "wnc-dev-00195"
+    ],
+    "prompt_hash": "797d3ad28e32b5cddc6c228d58b31febcf7d5970f76387f774df93a11c988cd0",
+    "max_new_tokens": "N + 1"
+  },
+  "C": {
+    "system": "You neutralize subjective or biased sentences with minimal edits. You may delete words, replace a word with a neutral one, or make the minimal grammatical repair that the edit requires. Never change facts, names, numbers, negations, the degree of certainty or the attribution, and never add information.",
+    "user": "Rewrite the sentence so that it no longer expresses the writer's opinion, judgment or bias, changing as little as possible. Keep everything else, including facts, names, numbers, negations and quoted text. Write the result in the same language as the sentence. If the sentence contains only opinion and no facts, answer [EMPTY]. Answer with the rewritten sentence only.\n\nSentence: {x}",
+    "answer_prefix": "Rewritten:",
+    "empty_mark": "[EMPTY]",
+    "k": 16,
+    "fewshot_ids": [
+      "wnc-dev-00494",
+      "wnc-dev-00461",
+      "wnc-dev-00075",
+      "wnc-dev-00169",
+      "wnc-dev-00464",
+      "wnc-dev-00598",
+      "wnc-dev-00588",
+      "wnc-dev-00195",
+      "wnc-dev-00330",
+      "wnc-dev-00616",
+      "wnc-dev-00618",
+      "wnc-dev-00655",
+      "wnc-dev-00022",
+      "wnc-dev-00419",
+      "wnc-dev-00677",
+      "wnc-dev-00008"
+    ],
+    "fallos": [
+      "generation_error",
+      "truncated",
+      "special_token",
+      "extra_text",
+      "empty_mark_mixed",
+      "blank"
+    ],
+    "max_new_tokens": "2 · tokens(X) + 16",
+    "prompt_hash": "74683db029fab034535936470afd20144e9117c52ba20d024548ad3780d4f043"
+  },
+  "A": {
+    "modelo": "artifacts/models/E06-a-84c08f9fba0c",
+    "tau": 0.59
+  },
+  "B1": {
+    "modelo": "artifacts/models/E05-b1-55502714e5ae",
+    "umbral": 0.5
+  },
+  "seleccion_k": {
+    "B": {
+      "4": 36.235545705251475,
+      "8": 42.8511563914281,
+      "16": 41.77937915897866
+    },
+    "C": {
+      "4": 46.07674550400743,
+      "8": 47.87953491052985,
+      "16": 48.288249372838244
+    }
+  },
+  "dev": {
+    "identidad|todos": {
+      "sari": 31.888690202292025,
+      "sari_add": 0.0,
+      "sari_keep": 95.66607060687608,
+      "sari_delete": 0.0,
+      "em": 0.0,
+      "token_f1": 0.9524870078914415,
+      "edit_f1": 0.0,
+      "n_INTACT": 684,
+      "n_EDITED": 0,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "identidad|compatibles": {
+      "sari": 31.849846813575706,
+      "sari_add": 0.0,
+      "sari_keep": 95.54954044072711,
+      "sari_delete": 0.0,
+      "em": 0.0,
+      "token_f1": 0.9741662808020513,
+      "edit_f1": 0.0,
+      "n_INTACT": 339,
+      "n_EDITED": 0,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "identidad|no_compatibles": {
+      "sari": 31.927317996797896,
+      "sari_add": 0.0,
+      "sari_keep": 95.78195399039369,
+      "sari_delete": 0.0,
+      "em": 0.0,
+      "token_f1": 0.9311847658140547,
+      "edit_f1": 0.0,
+      "n_INTACT": 345,
+      "n_EDITED": 0,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "A (τ 0,59)|todos": {
+      "sari": 68.01387187090305,
+      "sari_add": 30.490574771004702,
+      "sari_keep": 97.45120280107339,
+      "sari_delete": 76.09983804063106,
+      "em": 0.44868035190615835,
+      "token_f1": 0.9639815845956536,
+      "edit_f1": 0.6629032258064517,
+      "n_INTACT": 126,
+      "n_EDITED": 556,
+      "n_EMPTY": 0,
+      "n_FAILED": 2
+    },
+    "A (τ 0,59)|compatibles": {
+      "sari": 95.8480790934629,
+      "sari_add": 93.79806588514276,
+      "sari_keep": 99.33827110347885,
+      "sari_delete": 94.40790029176709,
+      "em": 0.9026548672566371,
+      "token_f1": 0.9960200575464601,
+      "edit_f1": 0.9191616766467066,
+      "n_INTACT": 12,
+      "n_EDITED": 327,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "A (τ 0,59)|no_compatibles": {
+      "sari": 48.07650759905158,
+      "sari_add": 0.10678557365462414,
+      "sari_keep": 95.59042375085166,
+      "sari_delete": 48.53231347264849,
+      "em": 0.0,
+      "token_f1": 0.9323167381515594,
+      "edit_f1": 0.36363636363636365,
+      "n_INTACT": 114,
+      "n_EDITED": 229,
+      "n_EMPTY": 0,
+      "n_FAILED": 2
+    },
+    "B (k 8)|todos": {
+      "sari": 42.8511563914281,
+      "sari_add": 1.3943548001354646,
+      "sari_keep": 95.30726149495271,
+      "sari_delete": 31.851852879196123,
+      "em": 0.016105417276720352,
+      "token_f1": 0.9428284578910202,
+      "edit_f1": 0.064,
+      "n_INTACT": 540,
+      "n_EDITED": 143,
+      "n_EMPTY": 0,
+      "n_FAILED": 1
+    },
+    "B (k 8)|compatibles": {
+      "sari": 44.800658390996055,
+      "sari_add": 3.7265709573736276,
+      "sari_keep": 95.26097557854314,
+      "sari_delete": 35.41442863707138,
+      "em": 0.032448377581120944,
+      "token_f1": 0.9644842079955565,
+      "edit_f1": 0.0683371298405467,
+      "n_INTACT": 260,
+      "n_EDITED": 79,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "B (k 8)|no_compatibles": {
+      "sari": 40.982351763390746,
+      "sari_add": 0.0,
+      "sari_keep": 95.35321439132186,
+      "sari_delete": 27.593840898850363,
+      "em": 0.0,
+      "token_f1": 0.9214874715961402,
+      "edit_f1": 0.05963302752293578,
+      "n_INTACT": 280,
+      "n_EDITED": 64,
+      "n_EMPTY": 0,
+      "n_FAILED": 1
+    },
+    "C (k 16)|todos": {
+      "sari": 48.288249372838244,
+      "sari_add": 15.573858721939207,
+      "sari_keep": 94.12058230401269,
+      "sari_delete": 35.170307092562865,
+      "em": 0.1739766081871345,
+      "token_f1": 0.9395030099092557,
+      "edit_f1": 0.3362592842673869,
+      "n_INTACT": 185,
+      "n_EDITED": 499,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "C (k 16)|compatibles": {
+      "sari": 57.26273367513503,
+      "sari_add": 29.987282313153234,
+      "sari_keep": 95.0448613467827,
+      "sari_delete": 46.756057365469175,
+      "em": 0.3392330383480826,
+      "token_f1": 0.9670714141592488,
+      "edit_f1": 0.5006257822277848,
+      "n_INTACT": 57,
+      "n_EDITED": 282,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    },
+    "C (k 16)|no_compatibles": {
+      "sari": 38.37980630071173,
+      "sari_add": 2.8838101476530444,
+      "sari_keep": 93.21942477594827,
+      "sari_delete": 19.036183978533856,
+      "em": 0.011594202898550725,
+      "token_f1": 0.9124140561679548,
+      "edit_f1": 0.1436950146627566,
+      "n_INTACT": 128,
+      "n_EDITED": 217,
+      "n_EMPTY": 0,
+      "n_FAILED": 0
+    }
+  },
+  "xlsum_val": {
+    "B_estructura_%": 100.0,
+    "B_estados": {
+      "INTACT": 44,
+      "EDITED": 6
+    },
+    "C_estados": {
+      "INTACT": 25,
+      "EDITED": 25
+    },
+    "C_errores": {},
+    "C_idioma_salidas": {
+      "es": 49,
+      "?": 1
+    },
+    "C_cambio_a_ingles_%": 0.0
+  }
+}

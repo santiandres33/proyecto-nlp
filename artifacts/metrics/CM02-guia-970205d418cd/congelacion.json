@@ -1,0 +1,40 @@
+{
+  "cm": "CM02",
+  "guia_2": "guia_referencias_2.md",
+  "guia_2_sha256": "9ad0f73eb144d1fc5d77c7ddcabaf673d70507408a2758ecc160122932e30d08",
+  "code_fingerprint": "b7c0e5949bbf035995af1dd0927b223a45119caa6cb2d984ee0f84ce85774b40",
+  "agent_model": "claude-opus-5-5",
+  "reference_type": "hybrid_llm_validated",
+  "control_max": 10,
+  "agent_sections": [
+    "## 1.",
+    "## 3.",
+    "### T2",
+    "## 5.",
+    "## 8."
+  ],
+  "e03_protocolo": "E03-protocolo-f0cab43fce73",
+  "piloto": {
+    "registro_sha256": "105ba02e4ee15e96334e13b5ec2c057f626490fc145fa5dddf6e5a2557c73641",
+    "libro_sha256": "427d3b3e17452d50bbcab7644730925fe7be495bfd94339b68fc6fdd52b0f5c8",
+    "n": 7,
+    "tasas": {
+      "marcas_propuestas": 2,
+      "aceptadas": 2,
+      "rechazadas": 0,
+      "añadidas": 5,
+      "t4_si": 3,
+      "t4_no": 1,
+      "libre_r1": 0,
+      "libre_r2": 1,
+      "libre_investigador": 0,
+      "sin_marcas_validas": 3,
+      "casos": {
+        "borrado_suficiente": 3,
+        "sin_intervencion": 3,
+        "requiere_sustitucion": 1
+      }
+    }
+  },
+  "key": "970205d418cd5a7c6f099db6382cdc41037132ece9bb52578eb328aea51ac69c"
+}

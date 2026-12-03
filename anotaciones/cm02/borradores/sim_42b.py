@@ -12,16 +12,19 @@ k_src = open(f"{S}/cell_41k.py", encoding="utf-8").read()
 b_src = open(f"{S}/cell_42b.py", encoding="utf-8").read().replace(
     'CM02_TEST_SPLIT, CM02_TEST_PREFIX = "test", "test"', 'CM02_TEST_SPLIT, CM02_TEST_PREFIX = "val", "test"')
 run = lambda: exec(compile(b_src, "4.2b", "exec"), g)
-try:
-    exec(compile(k_src, "4.1k", "exec"), g)
-    raise RuntimeError("debía pararse sin piloto")
-except AssertionError as e:
-    print("4.1k sin piloto → se para:", e)
 with tempfile.TemporaryDirectory() as tmp:
     tmp = Path(tmp)
     (tmp / "metrics").mkdir(), (tmp / "cm02").mkdir()
-    g["PATHS"] = {**g["PATHS"], "metrics": tmp / "metrics"}
-    g["pilot_refs"] = g["pilot_refs"].assign(estado="OK")
+    g["PATHS"] = {**g["PATHS"], "metrics": tmp / "metrics"}  # nunca escribe en artifacts/metrics reales
+    pilot_ok = g["pilot_refs"]
+    g["pilot_refs"] = pilot_ok.assign(estado="PENDIENTE")
+    try:
+        exec(compile(k_src, "4.1k", "exec"), g)
+        raise RuntimeError("debía pararse sin piloto")
+    except AssertionError as e:
+        print("4.1k sin piloto → se para:", e)
+    assert not list((tmp / "metrics").iterdir())
+    g["pilot_refs"] = pilot_ok.assign(estado="OK")
     exec(compile(k_src, "4.1k", "exec"), g)  # con el CM02_DIR real (lee el registro del piloto)
     exec(compile(k_src, "4.1k", "exec"), g)  # reutiliza
     g["CM02_DIR"] = tmp / "cm02"
@@ -42,17 +45,24 @@ with tempfile.TemporaryDirectory() as tmp:
     g["answer_book"](f("libro1.xlsx"), {
         "T1_hechos": {i: {"hay_hechos": "si"} for i in range(8)},
         "T2_valoracion": {i: {"hay_valoracion_autor": v} for i, v in enumerate(t2)},
-        "C_control": {i: {"hay_marcas": "si", "marcas_control": word(text[ids[i]])} for i in (0, 2, 6)}})
+        "C_control": {i: {"hay_marcas": "si", "marcas_control": word(text[ids[i]])} for i in (0, 2, 4, 6)}})
     print("== 2"); run()
-    items = g["test_items"]
-    assert len(items) == 5 and f("libro1_sello.json").exists() and f("prompt.md").exists()
-    props = [{"sample_id": it["sample_id"], "marcas": [word(it["x"])], "ref_libre": it["x"].replace(word(it["x"]) + " ", "", 1)}
-             if j < 2 else {"sample_id": it["sample_id"], "marcas": [], "ref_libre": ""} for j, it in enumerate(items)]
-    f("propuestas_ronda1.json").write_text(json.dumps(props, ensure_ascii=False), encoding="utf-8")
+    assert list(g["test_blind"]["control"]) == [True, False, True, False, True, False, True, False]
+    assert g["test_items"] == [] and f("libro1_sello.json").exists() and f("prompt.md").exists()
+    assert '"candidatas"' in f("prompt.md").read_text(encoding="utf-8") and ids[3] in f("prompt.md").read_text()
+    agent_ids = [ids[i] for i in (0, 1, 2, 4, 6)]
+    props_all = [{"sample_id": s, "marcas": [word(text[s])], "candidatas": [],
+                  "ref_libre": text[s].replace(word(text[s]) + " ", "", 1)}
+                 if s in agent_ids[:2] or s == ids[3] else {"sample_id": s, "marcas": [], "candidatas": [], "ref_libre": ""}
+                 for s in ids]
+    f("propuestas_ronda1.json").write_text(json.dumps(props_all, ensure_ascii=False), encoding="utf-8")
     g["write_json_atomic"]({"sha256": {"prompt": g["sha256_file"](f("prompt.md")),
                                        "propuestas_ronda1": g["sha256_file"](f("propuestas_ronda1.json"))}},
                            f("registro.json"))
     print("== 3"); run()
+    items = g["test_items"]
+    props = g["test_props"]
+    assert [it["sample_id"] for it in items] == agent_ids and len(g["test_props_all"]) == 8
     g["answer_book"](f("validacion.xlsx"), {
         "V1_marcas": {0: {"ok_1": "si", "falta": "no", "borrado_vale": "si"},
                       1: {"ok_1": "si", "falta": "no", "borrado_vale": "no"},
@@ -69,9 +79,14 @@ with tempfile.TemporaryDirectory() as tmp:
     print("== 5"); run()
     g["answer_book"](f("ronda2.xlsx"), {"R2_libre": {0: {"libre_vale": "si"}}})
     print("== 6"); run()
+    assert "falta test_chat.jsonl" in g["status"], g["status"]
+    f("chat.jsonl").write_text('{"ronda": "simulada"}\n', encoding="utf-8")
+    print("== 6b"); run()
     refs_dirs = sorted(g["PATHS"]["metrics"].glob("CM02-referencias-test-*"))
     frozen = read_json(refs_dirs[0] / "referencias.json")
     assert len(refs_dirs) == 1 and [r["sample_id"] for r in frozen["referencias"]] == ids
+    assert frozen["registro"]["chat_sha256"] == g["sha256_file"](f("chat.jsonl"))
+    assert frozen["agente"]["t2"] == {"ambos_si": 2, "ambos_no": 2, "solo_agente": 1, "solo_investigador": 3}, frozen["agente"]
     print("== 7"); run()
     g["answer_book"](f("libro1.xlsx"), {"T1_hechos": {0: {"notas": "cambio"}}})
     try:

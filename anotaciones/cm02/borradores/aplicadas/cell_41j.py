@@ -11,7 +11,7 @@ pilot_text = pd.read_parquet(PATHS["processed"] / E02_ARTIFACTS["xlsum"] / "xlsu
 pilot_text = pilot_text.set_index("sample_id")["text"]
 assert all(r["sample_id"] in pilot_calibration and pilot_text[r["sample_id"]] == r["x"] for r in pilot_rows), \
     "filas del piloto: deben ser de la calibración de val y con la X de E02"
-pilot_props, message = agent_batch(PILOT_PREFIX, pilot_rows, pilot_record)
+pilot_props, message = agent_batch(PILOT_PREFIX, pilot_rows, pilot_record, regenerate=False)  # lote cerrado
 print(message)
 print("Guía 2.0:", "la del piloto" if sha256_file(GUIDE2_PATH) == pilot_record["sha256"]["guia_2_candidata"]
       else "cambió desde el piloto (el prompt del piloto sigue siendo el registrado)")
@@ -23,7 +23,7 @@ pilot_val, pilot_problems, pilot_minutes = load_validation_book(pilot_book, pilo
 pilot_r2 = None
 if (pilot_val["estado"] == "RONDA_2").any():  # el agente reescribe; después se valida el libro de la ronda 2
     pilot_items = round2_items(pilot_val, pilot_rows)
-    pilot_props2, message = agent_batch(PILOT_PREFIX, pilot_items, pilot_record, round2=True)
+    pilot_props2, message = agent_batch(PILOT_PREFIX, pilot_items, pilot_record, round2=True, regenerate=False)
     print(message)
     if pilot_props2 is not None:
         pilot_book2 = CM02_DIR / f"{PILOT_PREFIX}_ronda2.xlsx"

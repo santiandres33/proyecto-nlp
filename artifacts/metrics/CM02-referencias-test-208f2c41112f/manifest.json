@@ -1,0 +1,15 @@
+{
+  "stage": "CM02",
+  "kind": "referencias_test",
+  "key": "208f2c41112fb75f900da57f052113183949a42d9968b4cc390b80a07820246d",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T18:21:05+00:00",
+  "files": [
+    {
+      "name": "referencias.json",
+      "bytes": 37127,
+      "sha256": "6820ab4eee479020a044fe45b15e0c75f2692dc630c4d3b13aed65a26e3d6c60"
+    }
+  ],
+  "complete": true
+}

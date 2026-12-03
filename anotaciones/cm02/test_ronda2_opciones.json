@@ -1,0 +1,258 @@
+[
+ {
+  "orden": 1,
+  "sample_id": "xlsum-noticias-internacional-36895719#15",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "uno de los más activos",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 2,
+  "sample_id": "xlsum-noticias-45355426#54",
+  "opciones": []
+ },
+ {
+  "orden": 3,
+  "sample_id": "xlsum-deportes-43896766#26",
+  "opciones": []
+ },
+ {
+  "orden": 6,
+  "sample_id": "xlsum-130124_tecnologia_etiqueta_smartphone_aa#31",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "esenciales",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 12,
+  "sample_id": "xlsum-130903_siria_analisis_armas_quimicas_en#2",
+  "opciones": []
+ },
+ {
+  "orden": 13,
+  "sample_id": "xlsum-140917_economia_mejores_universidades_finde_yv#28",
+  "opciones": []
+ },
+ {
+  "orden": 19,
+  "sample_id": "xlsum-noticias-45303762#27",
+  "opciones": []
+ },
+ {
+  "orden": 20,
+  "sample_id": "xlsum-150804_japon_negacionistas_crimenes_sexuales_segunda_guerra_mundial_ac#20",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "más indignantes",
+    "origen": "marca"
+   }
+  ]
+ },
+ {
+  "orden": 21,
+  "sample_id": "xlsum-150827_economia_beneficios_inmigracion_lf#1",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "atiza",
+    "origen": "candidata"
+   },
+   {
+    "letra": "b",
+    "texto": "como pocos",
+    "origen": "marca"
+   }
+  ]
+ },
+ {
+  "orden": 24,
+  "sample_id": "xlsum-151030_deportes_cinco_equipos_dominantes_all_blacks_brasil_amv#29",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "tan absoluto",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 25,
+  "sample_id": "xlsum-151216_economia_venezuela_brasil_mexico_flujo_financiero_ilicito_il#15",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "estallido",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 26,
+  "sample_id": "xlsum-121211_cigarrillos_inventor_james_buchanan_duke_np#45",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "decadencia moral",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 27,
+  "sample_id": "xlsum-noticias-51082095#31",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "mucho más lujosa",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 28,
+  "sample_id": "xlsum-150630_deportes_copa_america_messi_argentina_reaccion_amv#39",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "perfecta",
+    "origen": "marca"
+   }
+  ]
+ },
+ {
+  "orden": 29,
+  "sample_id": "xlsum-noticias-39127792#47",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "tradicional",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 30,
+  "sample_id": "xlsum-noticias-america-latina-36601475#10",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "clave",
+    "origen": "candidata"
+   },
+   {
+    "letra": "b",
+    "texto": "gran",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 33,
+  "sample_id": "xlsum-noticias-44924284#31",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "desastre",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 38,
+  "sample_id": "xlsum-140908_vert_cul_arquitectura_edificios_brutalismo_yv#36",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "mejor",
+    "origen": "candidata"
+   },
+   {
+    "letra": "b",
+    "texto": "valientes",
+    "origen": "marca"
+   },
+   {
+    "letra": "c",
+    "texto": "novedosos",
+    "origen": "candidata"
+   },
+   {
+    "letra": "d",
+    "texto": "y emocionantes",
+    "origen": "marca"
+   }
+  ]
+ },
+ {
+  "orden": 42,
+  "sample_id": "xlsum-noticias-41859361#27",
+  "opciones": []
+ },
+ {
+  "orden": 43,
+  "sample_id": "xlsum-noticias-america-latina-37426532#45",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "tardía y cuestionada",
+    "origen": "marca"
+   },
+   {
+    "letra": "b",
+    "texto": "controvertida",
+    "origen": "marca"
+   },
+   {
+    "letra": "c",
+    "texto": "mal parado",
+    "origen": "candidata"
+   },
+   {
+    "letra": "d",
+    "texto": "con recelo",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 45,
+  "sample_id": "xlsum-noticias-50365695#28",
+  "opciones": []
+ },
+ {
+  "orden": 47,
+  "sample_id": "xlsum-noticias-53902951#16",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "tremendas",
+    "origen": "marca"
+   }
+  ]
+ },
+ {
+  "orden": 48,
+  "sample_id": "xlsum-noticias-internacional-38463901#8",
+  "opciones": [
+   {
+    "letra": "a",
+    "texto": "tan solo",
+    "origen": "candidata"
+   }
+  ]
+ },
+ {
+  "orden": 49,
+  "sample_id": "xlsum-noticias-internacional-55653386#18",
+  "opciones": []
+ }
+]

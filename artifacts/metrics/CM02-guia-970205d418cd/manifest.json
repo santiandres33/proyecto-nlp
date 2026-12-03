@@ -1,0 +1,15 @@
+{
+  "stage": "CM02",
+  "kind": "congelacion_guia",
+  "key": "970205d418cd5a7c6f099db6382cdc41037132ece9bb52578eb328aea51ac69c",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T15:51:39+00:00",
+  "files": [
+    {
+      "name": "congelacion.json",
+      "bytes": 1142,
+      "sha256": "0d96fc7b1aef2b9965ad0b8f4091ff329bb3be8d624ea209f484c70bf4380a1a"
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,892 @@
+{
+  "cm02_congelacion": "970205d418cd5a7c6f099db6382cdc41037132ece9bb52578eb328aea51ac69c",
+  "muestra": "E09-muestra-xlsum-0f88a5946816",
+  "muestra_ids_hash": "87846dc31503e764e8300eb4e7c8f511487fb01cff28d7ddabc481e2c2baa647",
+  "guia_2_sha256": "9ad0f73eb144d1fc5d77c7ddcabaf673d70507408a2758ecc160122932e30d08",
+  "code_fingerprint": "b7c0e5949bbf035995af1dd0927b223a45119caa6cb2d984ee0f84ce85774b40",
+  "agent_model": "claude-opus-5-5",
+  "registro": {
+    "libro1_sha256": "08168bd08b5863f431ae1061eeb9096e5d16ce0c03afb9e5f7d8bb9ba9b51031",
+    "chat_sha256": "41440da26db349f2db66cf0e209582ee8733399ba49e80dc9d5693c43a9b8cc0",
+    "guia_2": "9ad0f73eb144d1fc5d77c7ddcabaf673d70507408a2758ecc160122932e30d08",
+    "libro1_sellado": "08168bd08b5863f431ae1061eeb9096e5d16ce0c03afb9e5f7d8bb9ba9b51031",
+    "prompt": "ab9297f67206b290b7b9201d9265641dbb593a1cd23bbc7bd1a2f1f14bb3b8f2",
+    "propuestas_ronda1": "ac9ab7255243480e1cd0c55defa049fee6b3fe9dfbdfc992e07705ce4e047c17",
+    "prompt_ronda2": "1cb9c042a3f91f23b3171d116f9a6e49779a90a10f81a4dfccd0f5fb16d395fd",
+    "propuestas_ronda2": "676c9bf68dd1515f28e2dae4d45d17983314b68484856a23fdfcc863f2f67abb",
+    "libro_validacion_antes_ronda2": "f2d9e636e5c7c78415c3668dbdb5a2a753f62735e92182a69007b460264c2ad4",
+    "validacion_sha256": "f2d9e636e5c7c78415c3668dbdb5a2a753f62735e92182a69007b460264c2ad4",
+    "ronda2_sha256": "159efb7d8e3cf83bbd5f63b0a854392c8873d33b33bc81decac3af41e2a3bd55"
+  },
+  "tasas": {
+    "marcas_propuestas": 8,
+    "aceptadas": 7,
+    "rechazadas": 1,
+    "añadidas": 28,
+    "t4_si": 13,
+    "t4_no": 7,
+    "libre_r1": 0,
+    "libre_r2": 5,
+    "libre_investigador": 2,
+    "sin_marcas_validas": 4,
+    "casos": {
+      "sin_intervencion": 23,
+      "borrado_suficiente": 13,
+      "vacio": 7,
+      "requiere_sustitucion": 7
+    }
+  },
+  "control": {
+    "filas_control": 10,
+    "f1_control_final": 0.73,
+    "f1_control_propuesta": 0.211,
+    "pct_borrado_control": 10.7,
+    "pct_borrado_final": 10.4,
+    "detalle": [
+      {
+        "sample_id": "xlsum-noticias-internacional-36895719#15",
+        "control": 6,
+        "final": 5,
+        "propuesta": 0,
+        "unidades": 54
+      },
+      {
+        "sample_id": "xlsum-deportes-43896766#26",
+        "control": 1,
+        "final": 2,
+        "propuesta": 0,
+        "unidades": 14
+      },
+      {
+        "sample_id": "xlsum-140917_economia_mejores_universidades_finde_yv#28",
+        "control": 4,
+        "final": 6,
+        "propuesta": 0,
+        "unidades": 26
+      },
+      {
+        "sample_id": "xlsum-noticias-45303762#27",
+        "control": 2,
+        "final": 0,
+        "propuesta": 0,
+        "unidades": 44
+      },
+      {
+        "sample_id": "xlsum-150827_economia_beneficios_inmigracion_lf#1",
+        "control": 1,
+        "final": 3,
+        "propuesta": 2,
+        "unidades": 18
+      },
+      {
+        "sample_id": "xlsum-151216_economia_venezuela_brasil_mexico_flujo_financiero_ilicito_il#15",
+        "control": 1,
+        "final": 3,
+        "propuesta": 0,
+        "unidades": 50
+      },
+      {
+        "sample_id": "xlsum-noticias-51082095#31",
+        "control": 3,
+        "final": 3,
+        "propuesta": 0,
+        "unidades": 14
+      },
+      {
+        "sample_id": "xlsum-noticias-39127792#47",
+        "control": 1,
+        "final": 1,
+        "propuesta": 0,
+        "unidades": 13
+      },
+      {
+        "sample_id": "xlsum-noticias-44924284#31",
+        "control": 4,
+        "final": 0,
+        "propuesta": 0,
+        "unidades": 12
+      },
+      {
+        "sample_id": "xlsum-noticias-america-latina-37426532#45",
+        "control": 9,
+        "final": 8,
+        "propuesta": 4,
+        "unidades": 53
+      }
+    ]
+  },
+  "agente": {
+    "t2": {
+      "ambos_si": 6,
+      "ambos_no": 18,
+      "solo_agente": 1,
+      "solo_investigador": 18
+    },
+    "t2_coincidencia_pct": 55.8,
+    "candidatas_ofrecidas": 16,
+    "candidatas_elegidas": 13
+  },
+  "referencias": [
+    {
+      "sample_id": "xlsum-noticias-internacional-36895719#15",
+      "x": "La intervención de Jordan fue celebrada por jugadores como Carmelo Anthony -uno de los más activos en la discusión sobre el tema de la violencia policial- quien dijo que \"ya era hora\" que la antigua estrella se pronunciara sobre las muertes de jóvenes negros a manos de la policía.",
+      "referencia": "La intervención de Jordan fue celebrada por jugadores como Carmelo Anthony - en la discusión sobre el tema de la violencia policial- quien dijo que \"ya era hora\" que la antigua estrella se pronunciara sobre las muertes de jóvenes negros a manos de la policía.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "uno de los más activos"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-noticias-45355426#54",
+      "x": "La magnitud de sus objetivos implica que es probable que las batallas regulatorias continúen en el futuro inmediato, a medida que más ciudades intentan dar forma y controlar su impacto.",
+      "referencia": "de sus objetivos implica que es probable que las batallas regulatorias continúen en el futuro, a medida que más ciudades intentan dar forma y controlar su impacto.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "La magnitud",
+        "inmediato"
+      ],
+      "origen_marcas": [
+        "investigador",
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-deportes-43896766#26",
+      "x": "Pero nunca había pensado eso en mi vida, ni siquiera de niño.",
+      "referencia": "Pero nunca había pensado eso en mi vida, ni niño.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "siquiera de"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-internacional-49662580#47",
+      "x": "El secretario de Estado de Estados Unidos, Mike Pompeo, describió el reporte de CNN como \"sustancialmente inexacto\".",
+      "referencia": "El secretario de Estado de Estados Unidos, Mike Pompeo, describió el reporte de CNN como \"sustancialmente inexacto\".",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-internacional-38080702#1",
+      "x": "\"Justo cuando los coreanos pensaron que el escándalo ya había pasado el límite de lo surreal, la oficina de la presidenta ha dicho que adquirió un paquete de tabletas de Viagra el pasado diciembre\", informó el corresponsal de la BBC en Corea del Sur Stephen Evans.",
+      "referencia": "\"Justo cuando los coreanos pensaron que el escándalo ya había pasado el límite de lo surreal, la oficina de la presidenta ha dicho que adquirió un paquete de tabletas de Viagra el pasado diciembre\", informó el corresponsal de la BBC en Corea del Sur Stephen Evans.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130124_tecnologia_etiqueta_smartphone_aa#31",
+      "x": "Pero si no queremos perder puntos con nuestros compañeros y superiores, Rachel Wagner, experta en etiqueta y protocolo, lleva desde 2010 difundiendo seis normas esenciales de conducta con smartphones en el lugar de trabajo.",
+      "referencia": "Pero si no queremos perder puntos con nuestros compañeros y superiores, Rachel Wagner, lleva desde 2010 difundiendo seis normas de conducta con smartphones en el lugar de trabajo.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "experta en etiqueta y protocolo,",
+        "esenciales"
+      ],
+      "origen_marcas": [
+        "investigador",
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-noticias-36691109#4",
+      "x": "El pasado 16 de marzo, autoridades federales anunciaron que Ryan Collins, de 36 años y originario de Pensilvania, aceptó declararse culpable por hackear las cuentas de 100 personas, incluyendo algunos famosos, y de bajar videos y fotografías de desnudos.",
+      "referencia": "El pasado 16 de marzo, autoridades federales anunciaron que Ryan Collins, de 36 años y originario de Pensilvania, aceptó declararse culpable por hackear las cuentas de 100 personas, incluyendo algunos famosos, y de bajar videos y fotografías de desnudos.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-160224_emmanuel_lubezki_perfil_oscar_cine_an#37",
+      "x": "Y para eso se toma su tiempo.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-america-latina-36523612#29",
+      "x": "\"Él es mi mayor ejemplo porque es el menor y es quien realmente aquí ha logrado todo\", dijo entre lágrimas.",
+      "referencia": "\"Él es mi mayor ejemplo porque es el menor y es quien realmente aquí ha logrado todo\", dijo entre lágrimas.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130225_paro_colombia_cafe_uribistas_izquierda_msd#4",
+      "x": "La situación tuvo el lunes su paroxismo.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130527_ultnot_libano_siria_ataque_men#2",
+      "x": "No se sabe quién pudo haber disparado el cohete.",
+      "referencia": "No se sabe quién pudo haber disparado el cohete.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130903_siria_analisis_armas_quimicas_en#2",
+      "x": "El estudio será realizado por la Organización para la Prohibición de Armas Químicas (OPAQ) bajo los auspicios de Naciones Unidas.",
+      "referencia": "El estudio será realizado por la Organización para la Prohibición de Armas Químicas (OPAQ) bajo los auspicios de Naciones Unidas.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": true,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-140917_economia_mejores_universidades_finde_yv#28",
+      "x": "\"Siempre será un instrumento poco refinado\", apunta, para añadir que esta característica constituye la fortaleza y la debilidad de tales listas.",
+      "referencia": "\"Siempre será un instrumento poco refinado\", apunta, para añadir que esta característica es propia de tales listas.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "agente_r2",
+      "marcas_finales": [
+        "constituye la fortaleza y la debilidad"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-131207_sorteo_mundial_brasil_2014_entrenadores_mr#23",
+      "x": "A partir de ahora hay que empezar a trabajar en función de eso.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-37312137#41",
+      "x": "Ella influye en cualquiera en un radio de 15 kilómetros.",
+      "referencia": "Ella influye en cualquiera en un radio de 15 kilómetros.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130828_salud_sueno_dormir_bien_gtg#8",
+      "x": "Pero todavía deja pasar los ruidos que nos pueden despertar.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-41352041#8",
+      "x": "Así que no hay razón para preocuparse todavía.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-55327254#63",
+      "x": "Y no hay que olvidarse de disminuir los gastos.",
+      "referencia": "Y no hay que olvidarse de disminuir los gastos.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-45303762#27",
+      "x": "En una de las sesiones de entrenamiento de KSI en Manchester antes de la pelea, el fanático británico Shaf Miah, de 25 años, dijo que este tipo de duelo es \"el próximo nivel de las peleas en internet\".",
+      "referencia": "En una de las sesiones de entrenamiento de KSI en Manchester antes de la pelea, el fanático británico Shaf Miah, de 25 años, dijo que este tipo de duelo es \"el próximo nivel de las peleas en internet\".",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": true,
+      "sin_marcas_validas": true,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150804_japon_negacionistas_crimenes_sexuales_segunda_guerra_mundial_ac#20",
+      "x": "Es cuando le pregunto sobre el tema de las \"mujeres de confort coreanas\" que son las más indignantes negaciones de Tamogami.",
+      "referencia": "Es cuando le pregunto sobre el tema de las \"mujeres de confort coreanas\" que son negaciones de Tamogami.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "las más indignantes"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150827_economia_beneficios_inmigracion_lf#1",
+      "x": "No importa el continente o el país, es un tema que atiza la controversia como pocos.",
+      "referencia": "No importa el continente o el país, es un tema que genera controversia.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "agente_r2",
+      "marcas_finales": [
+        "como pocos",
+        "atiza"
+      ],
+      "origen_marcas": [
+        "agente",
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150611_vert_cap_hecho_en_china_marcas_lujo_calidad_finde_yv#60",
+      "x": "La clase media china aprendió a beber vino.",
+      "referencia": "La clase media china aprendió a beber vino.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-especial-50898646#44",
+      "x": "\"La gente quiere ser creativa y sorprender al destinatario\", dice Dunn, \"pero el mejor regalo será lo que diga que quiere\".",
+      "referencia": "\"La gente quiere ser creativa y sorprender al destinatario\", dice Dunn, \"pero el mejor regalo será lo que diga que quiere\".",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-151030_deportes_cinco_equipos_dominantes_all_blacks_brasil_amv#29",
+      "x": "Nunca el poder de la Unión Soviética fue tan absoluto en alguna superficie como en el hielo.",
+      "referencia": "Nunca el poder de la Unión Soviética fue tan grande en alguna superficie como en el hielo.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "agente_r2",
+      "marcas_finales": [
+        "tan absoluto"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-151216_economia_venezuela_brasil_mexico_flujo_financiero_ilicito_il#15",
+      "x": "Con la excepción de 2009, cuando se registra plenamente el impacto del estallido financiero, los flujos ilícitos crecieron en todo el mundo gracias al incremento de los tres pilares del actual modelo global: el comercio interno entre multinacionales, la desregulación financiera y los paraísos fiscales.",
+      "referencia": "Con la excepción de 2009, cuando se registra el impacto financiero, los flujos ilícitos crecieron en todo el mundo gracias al incremento de los tres pilares del actual modelo global: el comercio interno entre multinacionales, la desregulación financiera y los paraísos fiscales.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "plenamente",
+        "del estallido"
+      ],
+      "origen_marcas": [
+        "investigador",
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-121211_cigarrillos_inventor_james_buchanan_duke_np#45",
+      "x": "El aumento del tabaquismo entre las mujeres y los niños alimentaba la preocupación sobre la decadencia moral de la sociedad.",
+      "referencia": "El aumento del tabaquismo entre las mujeres y los niños alimentaba la preocupación sobre la sociedad.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "decadencia moral de la"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-51082095#31",
+      "x": "Pero será una experiencia mucho más lujosa que la de los astronautas profesionales.",
+      "referencia": "Pero será una experiencia distinta de la de los astronautas profesionales.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "agente_r2",
+      "marcas_finales": [
+        "mucho más lujosa"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150630_deportes_copa_america_messi_argentina_reaccion_amv#39",
+      "x": "La noche de Messi frente a Paraguay fue perfecta: tres asistencias que cambiaron el partido.",
+      "referencia": "Messi, frente a Paraguay, dio tres asistencias.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "agente_r2",
+      "marcas_finales": [
+        "perfecta",
+        "La noche de",
+        "que cambiaron el partido"
+      ],
+      "origen_marcas": [
+        "agente",
+        "investigador",
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-noticias-39127792#47",
+      "x": "La tradicional danza del hombre con la espada también tiene su emoticono.",
+      "referencia": "La danza del hombre con la espada también tiene su emoticono.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "tradicional"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-america-latina-36601475#10",
+      "x": "Otro elemento clave es el hecho del gran respaldo internacional con que cuenta el acuerdo, y que en el jueves se podrá constatar con la presencia del secretario general de Naciones Unidas en La Habana, Ban Ki-moon y de representantes de EE.UU., la Unión Europea y Noruega, así como los mandatarios de Cuba, Venezuela y Chile, entre otros.",
+      "referencia": "Otro elemento es el hecho del respaldo internacional con que cuenta el acuerdo, y que en el jueves se podrá constatar con la presencia del secretario general de Naciones Unidas en La Habana, Ban Ki-moon y de representantes de EE.UU., la Unión Europea y Noruega, así como los mandatarios de Cuba, Venezuela y Chile, entre otros.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "clave",
+        "gran"
+      ],
+      "origen_marcas": [
+        "investigador",
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150812_richard_blanco_cuba_eeuu_poeta_izamiento_ao#28",
+      "x": "Blanco reconoce que el mensaje del poema también es político.",
+      "referencia": "Blanco reconoce que el mensaje del poema también es político.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-130620_brasil_protesta_simbolos#16",
+      "x": "Con la Primavera Árabe, parecía que había algo diferente.",
+      "referencia": "Con la Primavera Árabe, parecía que había algo diferente.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-44924284#31",
+      "x": "Eso sin mencionar todo lo que pagué por arreglar este desastre.",
+      "referencia": "Eso sin mencionar todo lo que pagué por arreglar este desastre.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": true,
+      "sin_marcas_validas": true,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-140711_ciencia_cousteau_un_mes_bajo_el_mar_np#9",
+      "x": "El laboratorio submarino está ubicado a 20 metros bajo el mar en los Cayos de Florida y está gestionado por la Universidad Internacional de Florida (FIU, por sus siglas en inglés).",
+      "referencia": "El laboratorio submarino está ubicado a 20 metros bajo el mar en los Cayos de Florida y está gestionado por la Universidad Internacional de Florida (FIU, por sus siglas en inglés).",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-150320_tecnologia_ejercito_troles_kremlin_finde_kv#34",
+      "x": "\"El objetivo primordial de los troles en internet no es tanto la efectividad, es la modificación de la postura política de la audiencia\", le dijo al periódico Moy Rayon.",
+      "referencia": "\"El objetivo primordial de los troles en internet no es tanto la efectividad, es la modificación de la postura política de la audiencia\", le dijo al periódico Moy Rayon.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-internacional-39514618#1",
+      "x": "En América Latina puede parecer extraño que los padres sean penalizados por las ausencias escolares de sus hijos.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-43226407#11",
+      "x": "Tiene un campo de visión de 180 grados, 10 metros de alcance, visión nocturna, y una batería recargable que dura un año.",
+      "referencia": "Tiene un campo de visión de 180 grados, 10 metros de alcance, visión nocturna, y una batería recargable que dura un año.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-140908_vert_cul_arquitectura_edificios_brutalismo_yv#36",
+      "x": "Los arquitectos que hicieron un mejor uso del béton brut y de nuevas formas valientes en climas húmedos y grises fueron los que vieron nuevas oportunidades para crear horizontes novedosos y emocionantes con nuevos materiales.",
+      "referencia": "Los arquitectos que hicieron uso del béton brut fueron los que vieron oportunidades con materiales.",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "investigador",
+      "marcas_finales": [
+        "valientes",
+        "y emocionantes",
+        "mejor",
+        "en climas húmedos y grises",
+        "nuevas",
+        "novedosos"
+      ],
+      "origen_marcas": [
+        "agente",
+        "agente",
+        "investigador",
+        "investigador",
+        "investigador",
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-noticias-america-latina-56847851#86",
+      "x": "No entiendo a la gente que organiza fiestas clandestinas o se saltan el toque de queda.",
+      "referencia": "",
+      "caso": "vacio",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "vacio",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-36947387#36",
+      "x": "El tejido cerebral es un recurso vital de investigación.",
+      "referencia": "El tejido cerebral es un recurso vital de investigación.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-140313_ciencia_verde_alternativas_cremacion_promesion_resomacion_np#5",
+      "x": "Por su parte, Sandy Sullivan, desarrollador escocés de la resomación, afirma que su método utiliza la octava parte de la energía que se emplea para la cremación y reduce las emisiones de carbono en un 35%.",
+      "referencia": "Por su parte, Sandy Sullivan, desarrollador escocés de la resomación, afirma que su método utiliza la octava parte de la energía que se emplea para la cremación y reduce las emisiones de carbono en un 35%.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-41859361#27",
+      "x": "Y defiende que hay \"muchas otras cosas\" por las que deberíamos preocuparnos en estos momentos y que conciernen a las áreas en las que debe mejorar la inteligencia artificial.",
+      "referencia": "Y defiende que hay \"muchas otras cosas\" por las que deberíamos preocuparnos en estos momentos y que conciernen a las áreas en las que debe mejorar la inteligencia artificial.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": true,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-america-latina-37426532#45",
+      "x": "Su tardía y cuestionada reacción, la controvertida investigación judicial y la decisión de no extender el mandato del grupo de expertos de la Comisión Interamericana de Derechos Humanos lo dejaron mal parado a ojos de una opinión pública que mira con recelo cada paso que su gobierno da en el caso.",
+      "referencia": "Su reacción, la investigación judicial y la decisión no extendieron el mandato del grupo de expertos de la Comisión Interamericana de Derechos Humanos",
+      "caso": "requiere_sustitucion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "investigador",
+      "marcas_finales": [
+        "tardía y cuestionada",
+        "controvertida",
+        "mal parado",
+        "con recelo"
+      ],
+      "origen_marcas": [
+        "agente",
+        "agente",
+        "investigador",
+        "investigador"
+      ],
+      "control": true,
+      "sin_marcas_validas": false,
+      "estado": "AVISO"
+    },
+    {
+      "sample_id": "xlsum-noticias-america-latina-36669700#48",
+      "x": "Pero lo encontró el Ejército.",
+      "referencia": "Pero lo encontró el Ejército.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-50365695#28",
+      "x": "Hasta niños en zonas de conflicto o campos de refugiados pueden ver versiones de Plaza Sésmo.",
+      "referencia": "niños en zonas de conflicto o campos de refugiados pueden ver versiones de Plaza Sésmo.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "Hasta"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-48841848#26",
+      "x": "El hecho de que los propios jefes consideren legítima la atribución de tareas adicionales, dada de la presunción de que a sus empleados les gusta lo que hacen, lleva en muchos casos a peores condiciones de trabajo.",
+      "referencia": "El hecho de que los propios jefes consideren legítima la atribución de tareas adicionales, dada de la presunción de que a sus empleados les gusta lo que hacen, lleva en muchos casos a peores condiciones de trabajo.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-53902951#16",
+      "x": "Su principal problema no es que su mundo sea en blanco y negro, sino que la luz brillante les causa tremendas molestias y pueden quedar cegadas por la luz del sol.",
+      "referencia": "Su principal problema no es que su mundo sea en blanco y negro, sino que la luz brillante les causa molestias y pueden quedar cegadas por la luz del sol.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "tremendas"
+      ],
+      "origen_marcas": [
+        "agente"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-internacional-38463901#8",
+      "x": "En el diario Times of Israel, el periodista Avi Issacharoff, afirmó que Kerry tan solo estableció principios que \"cualquier persona razonable sabe que serían la base para una futura negociación entre las partes\".",
+      "referencia": "En el diario Times of Israel, el periodista Avi Issacharoff, afirmó que Kerry estableció principios que \"cualquier persona razonable sabe que serían la base para una futura negociación entre las partes\".",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "tan solo"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-internacional-55653386#18",
+      "x": "La resolución aprobada este miércoles contiene un único artículo de impeachment contra Trump, que lo acusa de incitar a la insurrección contra el gobierno, una imputación que encajaría en el apartado de \"altos crímenes y delitos\" que contempla el artículo constitucional.",
+      "referencia": "La resolución aprobada este miércoles contiene un artículo de impeachment contra Trump, que lo acusa de incitar a la insurrección contra el gobierno, una imputación que encajaría en el apartado de \"altos crímenes y delitos\" que contempla el artículo constitucional.",
+      "caso": "borrado_suficiente",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "borrado",
+      "marcas_finales": [
+        "único"
+      ],
+      "origen_marcas": [
+        "investigador"
+      ],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    },
+    {
+      "sample_id": "xlsum-noticias-50525974#33",
+      "x": "Las zarigüeyas pueden quemarse, sí, pero también pueden esconderse en los agujeros de los árboles.",
+      "referencia": "Las zarigüeyas pueden quemarse, sí, pero también pueden esconderse en los agujeros de los árboles.",
+      "caso": "sin_intervencion",
+      "reference_type": "hybrid_llm_validated",
+      "origen_referencia": "x",
+      "marcas_finales": [],
+      "origen_marcas": [],
+      "control": false,
+      "sin_marcas_validas": false,
+      "estado": "OK"
+    }
+  ],
+  "key": "208f2c41112fb75f900da57f052113183949a42d9968b4cc390b80a07820246d"
+}

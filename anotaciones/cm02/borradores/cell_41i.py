@@ -340,6 +340,27 @@ def process_rates(validation: pd.DataFrame, references: pd.DataFrame) -> dict:
             "casos": references.loc[references["caso"] != "", "caso"].value_counts().to_dict()}
 
 
+def agent_metrics(blind: pd.DataFrame, references: pd.DataFrame, proposals: list[dict]) -> dict:
+    """Test (guía 2.0 §9): coincidencia en T2 entre el agente (propone alguna marca) y el investigador, sobre las
+    oraciones con T1 = si; y candidatas ofrecidas y elegidas en las filas que validó el investigador."""
+    props = {p["sample_id"]: p for p in proposals}
+    final = {r["sample_id"]: r for r in references.to_dict("records")}
+    t2 = {"ambos_si": 0, "ambos_no": 0, "solo_agente": 0, "solo_investigador": 0}
+    offered = chosen = 0
+    for b in blind.to_dict("records"):
+        p = props[b["sample_id"]]
+        if b["t1"] == "si" and b["t2"] in YES_NO:
+            agent, human = bool(p["marcas"]), b["t2"] == "si"
+            t2["ambos_si" if agent and human else "ambos_no" if not (agent or human)
+               else "solo_agente" if agent else "solo_investigador"] += 1
+        if b["destino"] == "agente":
+            offered += len(p.get("candidatas", []))
+            chosen += sum(c in final[b["sample_id"]]["marcas_finales"] for c in p.get("candidatas", []))
+    n = sum(t2.values())
+    return {"t2": t2, "t2_coincidencia_pct": round(100 * (t2["ambos_si"] + t2["ambos_no"]) / n, 1) if n else None,
+            "candidatas_ofrecidas": offered, "candidatas_elegidas": chosen}
+
+
 # --- Pruebas con oraciones inventadas (MASTER_PLAN §1.2; ninguna procede de un corpus) ------------------------------
 VAL_CASES = [  # (x, propuesta, respuestas, estado, caso, referencia o fragmento de mensaje)
     ("El incompetente ministro firmó el decreto.", (["incompetente"], "El ministro firmó el decreto."),
@@ -473,14 +494,63 @@ with tempfile.TemporaryDirectory() as tmp_dir:
     t_rates = process_rates(t_val_mini, t_refs)
     assert [t_rates[k] for k in ("marcas_propuestas", "aceptadas", "añadidas", "libre_r2")] == [3, 3, 1, 1], t_rates
     assert t_rates["sin_marcas_validas"] == 1 and t_rates["casos"]["borrado_suficiente"] == 2, t_rates
-CM02_CODE = [CM02_AGENT_MODEL, REFERENCE_TYPE, CONTROL_MAX, AGENT_SECTIONS, CM02_PROMPT_HEADER, CM02_PROMPT_FORMAT,
-             CM02_ROUND2_HEADER, CM02_ROUND2_FORMAT, guide_extract, build_agent_prompt, parse_agent_reply, marks_of,
-             overlap_messages, check_marks_and_free, check_proposal, agent_batch, CM02_FORMULA_TEST, new_book,
-             fill_sheet, gray_rows, save_book, preview_formula, read_sheet, state_of, B1_COLUMNS, control_flags,
-             build_blind_book,
+
+    # Test (blind): candidatas, formato y métricas del agente
+    t_x = "El gobierno, increíblemente, aprobó la polémica reforma."
+    t_ok = {"sample_id": "c#0", "marcas": [", increíblemente,"], "candidatas": ["polémica"],
+            "ref_libre": "El gobierno aprobó la polémica reforma."}
+    assert check_proposal(t_x, t_ok)["estado"] == "OK", check_proposal(t_x, t_ok)
+    for cands, fragment in ((["increíblemente"], "no es una copia literal"), (["reforma", "polémica"], "en orden"),
+                            (["El", "gobierno", "aprobó", "la", "polémica", "reforma"], "más de 6")):
+        t_bad = check_proposal(t_x, {**t_ok, "candidatas": cands})
+        assert t_bad["estado"] == "ERROR" and fragment in " ".join(m for _, m in t_bad["mensajes"]), (cands, t_bad)
+    t_quote = check_proposal('La diputada calificó el plan de "un desastre".', {
+        "marcas": [], "candidatas": ["desastre"], "ref_libre": ""})
+    assert t_quote["estado"] == "ERROR" and "candidata" in t_quote["mensajes"][0][1], t_quote
+    assert check_proposal("El polémico ministro renunció.", {"marcas": [], "candidatas": ["polémico"],
+                                                             "ref_libre": ""})["estado"] == "OK"
+    t_c_rows = [{"sample_id": "c#0", "x": t_x}]
+    assert parse_agent_reply(json.dumps([t_ok], ensure_ascii=False), t_c_rows, blind=True) == [t_ok]
+    for reply, flag in (([t_ok], False), ([{k: v for k, v in t_ok.items() if k != "candidatas"}], True)):
+        try:
+            parse_agent_reply(json.dumps(reply, ensure_ascii=False), t_c_rows, blind=flag)
+            raise RuntimeError("debía fallar")
+        except AssertionError:
+            pass
+    assert "Nadie te" not in build_agent_prompt(t_c_rows) and '"candidatas"' in build_agent_prompt(t_c_rows, blind=True)
+    assert "T2 = si" in build_agent_prompt(t_c_rows) and "No sabes qué decidió" in build_agent_prompt(t_c_rows,
+                                                                                                     blind=True)
+    t_record_b = {"sha256": {}}
+    assert agent_batch("ciega", t_c_rows, t_record_b, folder=tmp, blind=True)[0] is None
+    t_record_b["sha256"] = {"prompt": sha256_file(tmp / "ciega_prompt.md"),
+                            "propuestas_ronda1": write_reply(tmp / "ciega_propuestas_ronda1.json", [t_ok])}
+    assert agent_batch("ciega", t_c_rows, t_record_b, folder=tmp, blind=True)[0] == [t_ok]
+    (tmp / "ciega_prompt.md").write_text("prompt antiguo", encoding="utf-8")  # lote cerrado con otra guía
+    t_record_b["sha256"]["prompt"] = sha256_file(tmp / "ciega_prompt.md")
+    assert "no coincide" in agent_batch("ciega", t_c_rows, t_record_b, folder=tmp, blind=True)[1]
+    assert "no coincide" not in agent_batch("ciega", t_c_rows, t_record_b, folder=tmp, blind=True,
+                                            regenerate=False)[1]
+    # métricas del agente: filas 1 y 4 del mini Libro 1 con propuestas a ciegas; más una con T2 = no
+    t_m_blind = pd.concat([t_mini_blind.assign(t1="si", t2="si"), pd.DataFrame([{
+        "sample_id": "c#9", "x": "El ministerio publicó el informe.", "destino": "sin_intervencion", "estado": "OK",
+        "control": False, "marcas_control": [], "t1": "si", "t2": "no"}])], ignore_index=True)
+    t_m_props = [{**p, "candidatas": []} for p in t_props if p["sample_id"] in set(t_mini_blind["sample_id"])]
+    t_m_props[1]["candidatas"] = ["polémica"]  # fila 4: la eligió el investigador (palabras_añadidas)
+    t_m_props.append({"sample_id": "c#9", "marcas": ["informe"], "candidatas": [], "ref_libre": "x"})
+    t_m_refs = pd.concat([t_refs, pd.DataFrame([{"sample_id": "c#9", "marcas_finales": []}])], ignore_index=True)
+    t_am = agent_metrics(t_m_blind, t_m_refs, t_m_props)
+    # T2: filas 1, 4 y 7 con marcas del agente y T2 = si; fila 5 sin marcas (ambos_si no) → solo_investigador; c#9
+    assert t_am["t2"] == {"ambos_si": 3, "ambos_no": 0, "solo_agente": 1, "solo_investigador": 1}, t_am
+    assert (t_am["candidatas_ofrecidas"], t_am["candidatas_elegidas"]) == (1, 1), t_am
+CM02_CODE = [CM02_AGENT_MODEL, REFERENCE_TYPE, CONTROL_MAX, MAX_MARKS_AND_CANDIDATES, AGENT_SECTIONS,
+             CM02_PROMPT_HEADER, CM02_PROMPT_FORMAT, CM02_BLIND_HEADER, CM02_BLIND_FORMAT, CM02_ROUND2_HEADER,
+             CM02_ROUND2_FORMAT, guide_extract, build_agent_prompt, parse_agent_reply, marks_of, overlap_messages,
+             check_marks_and_free, candidate_messages, check_proposal, agent_batch, CM02_FORMULA_TEST, new_book,
+             fill_sheet, gray_rows, save_book, preview_formula, read_sheet, state_of, B1_COLUMNS, star_rows,
+             control_flags, build_blind_book,
              load_blind_book, V_SHEETS, V2_COLUMNS, v1_columns, n_mark_columns, build_validation_book, word_keys,
              load_validation_book, R2_COLUMNS, round2_items, build_round2_book, load_round2_book, assemble_references,
-             marked_units, control_metrics, process_rates]
+             marked_units, control_metrics, process_rates, agent_metrics]
 print(t_validation[["orden", "estado", "caso", "referencia"]].to_string(index=False))
 print(f"4.1i OK: Libro 2 ({len(VAL_CASES)} casos), ronda 2 ({len(R2_CASES)}), referencias y control con oraciones "
       f"inventadas; huella del código de CM02 {code_fingerprint(CM02_CODE)[:12]}")

@@ -1,16 +1,17 @@
 # Guía de referencias de XL-Sum, versión 2.0 (D12a, D12m, CM02)
 
-**Versión:** 2.0 candidata (2026-12-03). Sustituye a la 1.0 (`guia_referencias.md`), que se conserva sin cambios porque forma parte de la congelación de E03 (`E03-protocolo-f0cab43fce73`). Esta versión se prueba con un piloto en val y se congela con su hash antes de muestrear test (MASTER_PLAN §3.4.6). Qué cuenta como valoración y qué nunca se edita (§3, T2 de §4 y §8) es igual que en la 1.0. Lo que cambia es quién hace cada tarea, las tareas y las limitaciones (CM02).
+**Versión:** 2.0 candidata (2026-12-03; rondas por chat tras el piloto). Sustituye a la 1.0 (`guia_referencias.md`), que se conserva sin cambios porque forma parte de la congelación de E03 (`E03-protocolo-f0cab43fce73`). Esta versión se prueba con un piloto en val y se congela con su hash antes de muestrear test (MASTER_PLAN §3.4.6). Qué cuenta como valoración y qué nunca se edita (§3, T2 de §4 y §8) es igual que en la 1.0. Lo que cambia es quién hace cada tarea, las tareas y las limitaciones (CM02).
 
-**Qué archivo tienes delante.** Cada «libro» es un archivo de Excel. «T1», «T2» y «T4» son nombres cortos de preguntas sí/no: T1 = ¿hay hechos?, T2 = ¿hay valoración del autor?, T4 = ¿basta con borrar? (columna `borrado_vale`).
+**Cómo se trabaja en test (CM02, decisión del investigador del 2026-12-03).** El investigador solo lee y responde por chat: `s`/`n`, letras o palabras escritas como le salgan. Claude (la sesión de Claude Code que acompaña la anotación, no el agente de §5) hace lo mecánico: corrige la ortografía y las tildes de lo que escribe contra la oración, rellena los libros de Excel, lanza al agente, pasa el validador y lo registra todo con hash. El investigador nunca abre ni sube un Excel. «T1», «T2» y «T4» son nombres cortos de preguntas sí/no: T1 = ¿hay hechos?, T2 = ¿hay valoración del autor?, T4 = ¿basta con borrar? (columna `borrado_vale`).
 
-| Libro | Archivo | Hojas que respondes | Cuándo | Qué hacer, columna por columna |
-|---|---|---|---|---|
-| Libro 1 | `test_libro1.xlsx` | `T1_hechos`, `T2_valoracion`, `C_control` | Solo en test, antes de ver ninguna propuesta | §4 |
-| Libro 2 | `piloto_val_validacion.xlsx` (piloto) o `test_validacion.xlsx` (test) | `V1_marcas`, `V2_libre` | Cuando el agente ya propuso | §6 |
-| Ronda 2 | `test_ronda2.xlsx` | `R2_libre` | Solo si rechazaste alguna versión libre | §6 |
+| Libro | Archivo | Lo rellena Claude con | Qué dice esta guía |
+|---|---|---|---|
+| Libro 1 | `test_libro1.xlsx` (hojas `T1_hechos`, `T2_valoracion`, `C_control`) | la ronda 1 | §4 |
+| Libro 2 | `test_validacion.xlsx` (hojas `V1_marcas`, `V2_libre`) | las rondas 2 a 4 | §6 |
+| Ronda 2 del agente | `test_ronda2.xlsx` (hoja `R2_libre`) | la ronda 4, si hace falta otra versión libre | §6 |
+| Registro del chat | `test_chat.jsonl` | cada respuesta, textual | §2 |
 
-**En el piloto solo hay Libro 2.** T1 y T2 ya los respondiste en la calibración (las 7 oraciones tienen T1 = si y T2 = si), así que en ese Excel no aparecen. Lee solo §6.
+**El piloto en val** (cerrado; `piloto_val_*`) se hizo con el formato anterior: el investigador rellenó el Libro 2 en Excel, y T1 y T2 venían de la calibración. Se conserva tal cual, con sus hashes.
 
 ## 1. Qué se produce
 
@@ -29,17 +30,18 @@ No son referencias escritas a mano.
 
 | Paso | Quién | Recibe | No recibe |
 |---|---|---|---|
-| 1. Libro 1 (T1, T2 y control) | Investigador | X | Nada del agente |
-| 2. Propuestas | Subagente de Claude con contexto nuevo (`claude-opus-5-5`) | §1, §3, T2 de §4, §5 y §8 de esta guía, y las X con T1 = si y T2 = si | Salidas de A, B y C; B1; prompts de B y C; marcas del control |
-| 3. Libro 2 (validación) | Investigador | X, propuestas y vista previa | Salidas de A, B y C; B1 |
-| 4. Corrección | Agente; en la segunda ronda, el investigador | Notas del Libro 2 | Lo mismo que en 2 |
+| 1. Ronda 1 por chat → Libro 1 (T1, T2 y control) | Investigador | X | Nada del agente |
+| 2. Propuestas | Subagente de Claude con contexto nuevo (`claude-opus-5-5`) | §1, §3, T2 de §4, §5 y §8 de esta guía, y **todas** las X de la muestra, sin T1 ni T2 | Las respuestas del investigador; salidas de A, B y C; B1; prompts de B y C |
+| 3. Rondas 2 a 4 por chat → Libro 2 (validación) | Investigador | X, las candidatas mezcladas (sin saber cuáles quitaría el agente) y las versiones resultantes | Salidas de A, B y C; B1 |
+| 4. Corrección | Agente; si se rechaza otra vez, el investigador | Notas de la ronda 4 | Lo mismo que en 2 |
 
-1. T1 y T2 se responden sin LLM, traductor ni corrector, y antes de ver cualquier propuesta.
-2. El agente nunca es el Qwen de B y C. Lee solo su prompt (un archivo con hash) y no usa otras herramientas ni archivos.
-3. Nadie mira salidas de A, B o C ni la predicción de B1. En test, las salidas todavía no existen.
-4. Se juzga la oración sola, sin el resto del artículo.
-5. Orden en test: congelar (§3.4.6) → muestrear → Libro 1 → propuestas (con hash) → Libro 2 → correcciones → referencias congeladas (con hash) → generar salidas. Nada se modifica después.
-6. Una sola persona decide y valida (limitación, §10).
+1. La ronda 1 se responde sin LLM, traductor ni corrector, y antes de ver cualquier propuesta. Las dos tandas de la ronda 1 se terminan antes de lanzar al agente.
+2. El agente nunca es el Qwen de B y C. Lee solo su prompt (un archivo con hash) y no usa otras herramientas ni archivos. Su respuesta se guarda y se registra con hash antes de mostrarle nada al investigador.
+3. Claude no decide nada del contenido: transcribe. Cada mensaje de ronda empieza con «Entendí:», lo que interpretó de la respuesta anterior; si algo está mal, el investigador lo corrige en la siguiente. Cada respuesta del investigador se guarda textual en `test_chat.jsonl` (fecha UTC, ronda, mensaje, sha256 e interpretación).
+4. Nadie mira salidas de A, B o C ni la predicción de B1. En test, las salidas todavía no existen.
+5. Se juzga la oración sola, sin el resto del artículo.
+6. Orden en test: congelar (§3.4.6) → muestrear → ronda 1 (Libro 1, sellado con hash) → propuestas (con hash) → rondas 2 a 4 (Libro 2) → correcciones → referencias congeladas (con hash, incluido el del chat) → generar salidas. Nada se modifica después.
+7. Una sola persona decide y valida (limitación, §10).
 
 ## 3. Reglas fijas: lo que nunca se edita
 
@@ -55,21 +57,17 @@ No se anota: vale siempre.
 
 El notebook comprueba automáticamente las tres primeras (comillas, cifras y negaciones). Las demás dependen del cuidado de quien anota y se declaran como limitación (§10).
 
-## 4. Libro 1 · Investigador, a ciegas
+## 4. Ronda 1 · Investigador, a ciegas (Libro 1)
 
-Haz cada hoja completa antes de pasar a la siguiente. Los sí/no se eligen de la lista desplegable.
+Dos tandas de 25 oraciones numeradas, por chat. La pregunta: **«¿Hay alguna palabra con la que el autor opina o juzga, fuera de comillas? Ante la duda, `n`.»**
 
-| Hoja | Columna | Qué haces |
+| Respuesta | T1 (`hay_hechos`) | T2 (`hay_valoracion_autor`) |
 |---|---|---|
-| todas | `orden`, `sample_id`, `x` | Nada; están bloqueadas. `x` es la oración. |
-| `T1_hechos` | `hay_hechos` | T1, en todas las filas: si / no (ver abajo). |
-| `T2_valoracion` | `hay_valoracion_autor` | T2, en todas las filas: si / no (ver abajo). |
-| `C_control` | `control` | Nada; se calcula sola con T1 y T2. Solo trabajas en las filas con `control` = si (las demás salen en gris). |
-| `C_control` | `hay_marcas` | Solo en filas de control: ¿marcarías alguna palabra valorativa fuera de comillas? si / no. |
-| `C_control` | `marcas_control` | Solo si `hay_marcas` = si: copia de `x`, literal, cada palabra o grupo, separados por `\|`. |
-| `C_control` | `vista_previa` | Nada; es `x` sin tus marcas. Sirve para ver que copiaste literal (si una marca no desaparece, no está copiada igual). |
-| todas | `notas` | Opcional: dudas y casos límite. |
-| `0_instrucciones` | B3–B5 y B7 | Minutos que tardaste en cada hoja. B7 debe decir OK (prueba de fórmulas). |
+| `s` | si | si |
+| `n` | si | no |
+| `v` (solo opinión, sin ningún hecho; raro) | no | si |
+
+Las oraciones de orden impar llevan **★**. En una ★ con `s`, el investigador escribe también qué palabras quitaría: es el control (abajo). Claude copia esas palabras de X tal cual (corrigiendo solo la ortografía y las tildes) en `marcas_control`, separadas por `|`, y pone `hay_marcas` = si; si responde `s` sin palabras, se le pregunta.
 
 ### T1 · ¿Hay hechos? (si / no)
 
@@ -87,79 +85,59 @@ Haz cada hoja completa antes de pasar a la siguiente. Los sí/no se eligen de la
   - los verbos neutros («logró», «dio paso a», «incluye»);
   - las frases de contexto, tiempo o causa («Tras la reunión», «A causa de la lluvia»).
 
-### Control · Marcas a ciegas (solo en las filas marcadas `control`)
+### Control · Marcas a ciegas (★)
 
-La mitad de las filas con T1 = si y T2 = si (la 1.ª, 3.ª, 5.ª…), hasta 10, se activan solas como filas de control en la hoja `C_control`. En ellas respondes `hay_marcas` y, si es si, copias las palabras valorativas igual que el agente (§5: literal, separadas por `|`). Estas marcas solo sirven para medir cuánto se parece la referencia final a lo que habrías marcado por tu cuenta (§9). Nunca entran en la referencia.
+Son filas de control las ★ (orden impar) con T1 = si y T2 = si, las 10 primeras; la columna `control` de `C_control` se calcula sola. Las palabras escritas en una ★ que no llegue a ser fila de control (ya hay 10) quedan solo en el registro del chat. Estas marcas solo sirven para medir cuánto se parece la referencia final a lo que el investigador habría marcado por su cuenta (§9). Nunca entran en la referencia.
 
-El notebook valida estas marcas al leer el Libro 1, antes de pedir las propuestas. Si hay algún ERROR, lo corriges todavía a ciegas.
+El notebook valida estas marcas al leer el Libro 1, antes de pedir las propuestas. Si hay algún ERROR (por ejemplo, una palabra entre comillas), se le pregunta al investigador todavía a ciegas.
 
 ## 5. Propuestas del agente
 
-Solo en las filas con T1 = si y T2 = si.
+En test, el agente trabaja sobre **todas** las oraciones de la muestra y no sabe qué decidió la persona: decide él si hay algo marcable. Muchas oraciones no tienen valoración del autor. (En el piloto recibía solo las filas con T1 = si y T2 = si.)
 
 **Marcas.** Copia de X **literalmente** cada palabra o grupo de palabras valorativas: mismas mayúsculas, tildes, comillas y puntuación.
 - Una marca tiene normalmente de 1 a 3 palabras. Si una marca abarca una cláusula entera, es contenido (hechos, contexto, quién hizo qué), no valoración, y no se marca.
 - Pregúntate por cada marca: «si la quito, ¿se pierde algún hecho?». Si sí, no la marques. Si la palabra juzga y además dice un hecho («despilfarró»), márcala: la versión libre la sustituirá.
 - Incluye la puntuación que deba irse con ella, como las comas de un inciso (`, por fortuna,`).
 - **Nunca** marques nada de §3 ni lo que T2 de §4 dice que no es valoración.
-- **Cero marcas es una respuesta válida.** Una persona ya decidió que hay valoración, pero eso no obliga a marcar. Si, aplicando esta guía, la valoración está solo entre comillas o hay duda, no marques nada.
+- **Cero marcas es una respuesta válida.** Si, aplicando esta guía, no hay valoración fuera de comillas o hay duda, no marques nada.
 
-**Versión libre (`ref_libre`).** Escríbela en todas las filas con marcas. Es la versión que valdría si borrar no bastara, y solo se usa si el investigador decide que la vista previa no vale (T4 = no).
-- Parte de X y cambia lo mínimo: sustituye lo valorativo que no se puede borrar sin perder un hecho («despilfarró» → «gastó») y quita el resto de lo marcado.
+**Candidatas (solo en test).** Otras palabras o grupos dudosos que una persona podría tomar por valoración del autor, pero que tú no quitarías: por duda, o porque esta guía los deja fuera por poco. Se copian con las mismas reglas que las marcas (literales, sin solaparse entre sí ni con las marcas, en el orden de X) y nunca son algo de §3. Entre marcas y candidatas, como máximo 6 por oración. Puede haber candidatas en una oración sin marcas. Al investigador se le muestran marcas y candidatas mezcladas, sin decirle cuáles quitarías.
+
+**Versión libre (`ref_libre`).** Escríbela en todas las filas con marcas, para tus marcas. Es la versión que valdría si borrar no bastara, y solo se usa si el investigador decide que la vista previa no vale (T4 = no).
+- Parte de X y cambia lo mínimo, con las mismas palabras y en el mismo orden: sustituye lo valorativo que no se puede borrar sin perder un hecho («despilfarró» → «gastó») y quita el resto de lo marcado.
 - Repara solo lo que la edición rompa: una coma, la concordancia, la mayúscula inicial.
-- Nunca resumas, reordenes ni quites hechos secundarios. Nunca toques lo de §3.
+- Nunca resumas, reordenes, parafrasees ni quites hechos secundarios. Nunca toques lo de §3.
 - Si con borrar basta, escribe X sin lo marcado, con esas reparaciones mínimas.
 
 Sin explicaciones. Antes de que el investigador las vea, las propuestas pasan el validador (§7) sin ningún ERROR. Si hay alguno, el agente las corrige con el mensaje del validador. Se guardan con su hash antes de la validación.
 
-## 6. Libro 2 · Investigador, validación (sí/no)
+## 6. Rondas 2 a 4 · Investigador, validación por chat (Libro 2)
 
-Ninguna respuesta viene prellenada. Una celda vacía queda PENDIENTE. **Ante la duda, no.** Las celdas grises están bloqueadas o no aplican: sáltalas. Los si/no se eligen de la lista desplegable.
+Solo las oraciones de la ronda 1 con `s` (T1 = si y T2 = si). Nada viene prellenado: una respuesta que falta queda PENDIENTE. **Ante la duda, no.**
 
-**Orden de trabajo:**
-1. En `0_instrucciones`, comprueba que B6 dice OK. Si no, avisa antes de seguir.
-2. Haz `V1_marcas` fila por fila, de izquierda a derecha.
-3. Haz `V2_libre`; solo tienen trabajo las filas con T4 = no.
-4. Anota los minutos en B3 (V1) y B4 (V2) de `0_instrucciones`.
-5. Guarda como .xlsx (nunca CSV) con el mismo nombre y súbelo a `anotaciones/cm02/`.
+**Formato fijo de cada mensaje de ronda:**
+1. **Entendí:** lo que Claude interpretó de la respuesta anterior.
+2. Título de la ronda.
+3. Recordatorio: el criterio y cómo responder.
+4. **⚠ Avisos de la guía**, si los hay (un verbo de decir, una cláusula entera, una palabra entre comillas…). El investigador decide; si no sigue el aviso, se registra.
+5. Oraciones numeradas. Los cambios se marcan con ~~tachado~~ (lo que se quita) y **negrita** (lo que se pone).
+6. Plantilla en un bloque de código, para copiar y pegar. Si hay que corregir una oración, la plantilla ya la trae completa.
 
-### Hoja `V1_marcas`: qué haces en cada columna
+| Ronda | Pregunta | Respuesta | Se anota en (Libro 2) |
+|---|---|---|---|
+| 2 | «Elige las que **sí** son opinión del autor y deben quitarse.» Se muestran marcas y candidatas del agente como a), b)…, mezcladas y en el orden de X. | letras; `-` = ninguna; `+ palabra` = falta otra | `V1_marcas`: `ok_n` de cada marca del agente (si, si la eligió); las candidatas elegidas y los `+` van a `falta` = si y `palabras_añadidas` |
+| 3 | «¿Queda bien así? Queda bien si se lee con fluidez, es gramaticalmente correcta, no le falta ningún dato y ya no tiene opinión del autor.» Se muestra la oración **solo quitando** las marcas finales. | `s` / `n` | `borrado_vale` (T4) |
+| 4 | Solo los `n` de la ronda 3: la misma pregunta sobre la versión **con reemplazo**. Si es `n`: «corrige la oración de abajo con los mínimos cambios, usando las mismas palabras de la original». | `s` / `n` y, si es `n`, la oración corregida | ver abajo |
 
-| Columna | Qué haces |
-|---|---|
-| `orden`, `sample_id`, `x` | Nada; están bloqueadas. `x` es la oración. |
-| `marca_1`, `marca_2`, `marca_3` | Nada; están bloqueadas. Son las palabras que el agente propone quitar. Vacías si no propuso nada. |
-| `ok_1`, `ok_2`, `ok_3` | Una respuesta por cada marca que exista: **si** = es valoración del autor y se quita; **no** = se queda en la oración. Si la marca está vacía, la casilla sale gris: no respondas. |
-| `falta` | **En todas las filas:** ¿queda alguna otra palabra valorativa fuera de comillas que habría que quitar? si / no. |
-| `palabras_añadidas` | Solo si `falta` = si: copia de `x`, literal, cada palabra o grupo que falta, separados por `\|`. Es lo único que escribes a mano. |
-| `marcas_finales` | Nada; se calcula: las marcas con ok = si más las añadidas. |
-| `vista_previa` | Nada; se calcula: `x` sin las marcas finales. Léela para responder `borrado_vale`. |
-| `aplica_t4` | Nada; dice si tienes que responder `borrado_vale` (si = quedó alguna marca; «no aplica» = no hay nada que quitar). |
-| `borrado_vale` (T4) | Solo si `aplica_t4` = si: ¿la vista previa es neutral, gramatical y conserva todos los hechos? **si** = la referencia es la vista previa. **no** = queda rota («La ministra firmar el decreto») o pierde un hecho («El alcalde 500 millones»); la fila pasa a `V2_libre`. |
-| `notas` | Opcional: dudas, o por qué rechazas una marca. |
+**Ronda 4, en detalle:**
+- Si las marcas finales coinciden con las del agente, se muestra su `ref_libre`: la respuesta va a `V2_libre` / `libre_vale`.
+- Si no coinciden, esa `ref_libre` se escribió para otras marcas: `libre_vale` = no, con la nota «reescribir para las marcas finales: …». El agente la reescribe (ronda 2 del agente, hoja `R2_libre` de `test_ronda2.xlsx`) y se muestra esa versión; la respuesta va a `R2_libre` / `libre_vale`, y si es `n`, la oración corregida por el investigador va a `ref_libre_investigador`.
+- Si el investigador corrige directamente una `ref_libre` de la primera ronda, `libre_vale` = no y su oración va como nota; el agente la adopta en su ronda 2 y el investigador la confirma con un `s`.
 
-### Hoja `V2_libre`: qué haces en cada columna
+**Criterio de la versión libre (se le recuerda al corregir):** lo más parecida posible a la original, con las mismas palabras y en el mismo orden. Solo se quita la opinión, se pone un equivalente neutral y se repara la gramática. Nada de paráfrasis: SARI y edit-F1 comparan palabra por palabra.
 
-| Columna | Qué haces |
-|---|---|
-| `orden`, `sample_id`, `x` | Nada; están bloqueadas. |
-| `vista_previa`, `borrado_vale_t4`, `aplica` | Nada; copian lo de `V1_marcas`. Solo tienen trabajo las filas con `aplica` = si (T4 = no); las demás salen en gris. |
-| `ref_libre_propuesta` | Nada; es la versión libre que propone el agente (sustituye en vez de solo borrar). |
-| `libre_vale` | Solo si `aplica` = si: ¿es una sustitución mínima que conserva los hechos y no toca nada de §3? si / no. Si la fila no trae `ref_libre_propuesta`, la casilla está bloqueada y la fila pasa directamente a la ronda 2. |
-| `notas` | Si `libre_vale` = no: qué falla. El agente lo usa para reescribirla. |
-
-### Ronda de corrección (archivo `test_ronda2.xlsx`, hoja `R2_libre`)
-
-Si una `ref_libre` se rechaza, o no la había, el agente la reescribe con tu nota.
-
-| Columna | Qué haces |
-|---|---|
-| `orden`, `sample_id`, `x`, `marcas_finales`, `vista_previa`, `nota_ronda_1`, `ref_libre_ronda_2` | Nada; están bloqueadas. `ref_libre_ronda_2` es la versión nueva del agente. |
-| `libre_vale` | La misma pregunta de `V2_libre`: si / no. |
-| `ref_libre_investigador` | Solo si `libre_vale` = no: viene con una copia de `x`; edítala tú, quitando o sustituyendo lo mínimo. El validador la comprueba. |
-| `notas` | Opcional. |
-
-Hay dos rondas como máximo.
+Hay dos rondas del agente como máximo.
 
 ## 7. Lo que hace el notebook
 
@@ -220,11 +198,15 @@ Se registran el modelo del agente, la fecha, el hash del prompt, el hash de las 
   - T4 = si y T4 = no;
   - `ref_libre` aceptadas en la primera ronda, en la segunda y escritas por el investigador;
   - filas con T2 = si sin marcas válidas.
+- **Agente frente a investigador (test):**
+  - coincidencia en T2 sobre las oraciones con T1 = si: el agente dice «sí» si propone alguna marca (ambos sí, ambos no, solo el agente, solo el investigador);
+  - candidatas ofrecidas y elegidas en las filas que validó el investigador.
 - **Control de anclaje** (filas `control`):
   - F1 de unidades marcadas: control frente a la referencia final, y control frente a la propuesta del agente;
   - porcentaje de unidades de X borradas: control frente a la referencia final.
 
   Las marcas del control ya pasaron el validador en el Libro 1 (§4). El F1 es micro, sobre las filas de control: el control hace de referencia. Si la referencia final borra claramente más que el control, se declara como sesgo hacia la propuesta.
+- **Registro:** hashes del Libro 1 sellado, de los prompts y las propuestas, de los libros y de `test_chat.jsonl`.
 
 ## 10. Limitaciones que se reportan
 
@@ -238,6 +220,7 @@ Se registran el modelo del agente, la fecha, el hash del prompt, el hash de las 
 8. Solo comillas, cifras y negaciones se comprueban automáticamente.
 9. Las propuestas de un LLM no se regeneran idénticas. Lo reproducible es el registro (prompt, propuestas y validación, con sus hashes).
 10. La muestra son 50 oraciones de test y el control abarca pocas: los intervalos son amplios y el control es descriptivo.
+11. En test, el investigador responde por chat y Claude transcribe a los libros. Cada interpretación se le muestra («Entendí») y el texto de cada respuesta queda con hash, pero una mala transcripción no corregida es posible.
 
 ## 11. De la 1.0 a la 2.0
 
@@ -248,7 +231,9 @@ La calibración de la 1.0, con 20 oraciones de val en dos pasadas, está en `gui
 - T2 = si fue la parte inestable: 3 de 10 pasaron a no en la segunda pasada.
 - De las 7 que quedaron con T2 = si, en 4 la valoración estaba, según las listas de esta guía, solo entre comillas o en palabras que no son valoración. Por eso existe el caso «T2 = si sin marcas válidas» y el agente puede devolver cero marcas.
 
-**Piloto de la 2.0 en val** (pendiente): las 7 oraciones de la calibración con T1 = si y T2 = si, usando las respuestas de T1 y T2 de la segunda pasada. El agente propone y el investigador valida con el Libro 2. El piloto prueba el formato y el flujo; no es un control de anclaje, porque esas oraciones ya se anotaron dos veces.
+**Piloto de la 2.0 en val** (cerrado el 2026-12-03, 7 de 7 OK): las 7 oraciones de la calibración con T1 = si y T2 = si, usando las respuestas de T1 y T2 de la segunda pasada. El agente propuso y el investigador validó con el Libro 2 en Excel: 2 marcas del agente propuestas y aceptadas, 5 añadidas por el investigador (varias en conflicto con esta guía; de ahí los ⚠ avisos de §6), T4 = si en 3 y no en 1, una versión libre en la ronda 2 y 3 filas con T2 = si sin marcas válidas. El piloto prueba el formato y el flujo; no es un control de anclaje, porque esas oraciones ya se anotaron dos veces.
+
+**Después del piloto** (decisión del investigador, 2026-12-03): la interfaz humana pasa a rondas por chat; el agente propone sobre todas las oraciones sin saber T2 y añade candidatas; no se revela cuáles quitaría; el control son las ★ (orden impar) con T1 = T2 = si, hasta 10.
 
 ## 12. Lo que esta guía no es
 

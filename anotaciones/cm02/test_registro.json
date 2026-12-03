@@ -1,0 +1,39 @@
+{
+ "cm": "CM02",
+ "fase": "test (50 oraciones de la muestra de 4.2a)",
+ "fecha_utc": "2026-12-03T17:24:16+00:00",
+ "agente": {
+  "modelo": "claude-opus-5-5",
+  "tipo": "subagente de Claude Code con contexto nuevo",
+  "instruccion": "Lee únicamente /workspace/proyecto/anotaciones/cm02/test_prompt.md con Read y sigue sus instrucciones; ninguna otra herramienta ni archivo; responde solo el JSON.",
+  "llamadas_a_herramientas": 1,
+  "nota": "respuesta guardada tal cual (sin la sangría que añade el arnés al devolverla) antes de validarla o mostrarla"
+ },
+ "filas": {
+  "n": 50,
+  "origen": "muestra_test_ids.json de 4.2a; el agente no recibe T1/T2 (formato blind)"
+ },
+ "sha256": {
+  "guia_2": "9ad0f73eb144d1fc5d77c7ddcabaf673d70507408a2758ecc160122932e30d08",
+  "libro1_sellado": "08168bd08b5863f431ae1061eeb9096e5d16ce0c03afb9e5f7d8bb9ba9b51031",
+  "prompt": "ab9297f67206b290b7b9201d9265641dbb593a1cd23bbc7bd1a2f1f14bb3b8f2",
+  "propuestas_ronda1": "ac9ab7255243480e1cd0c55defa049fee6b3fe9dfbdfc992e07705ce4e047c17",
+  "prompt_ronda2": "1cb9c042a3f91f23b3171d116f9a6e49779a90a10f81a4dfccd0f5fb16d395fd",
+  "propuestas_ronda2": "676c9bf68dd1515f28e2dae4d45d17983314b68484856a23fdfcc863f2f67abb",
+  "libro_validacion_antes_ronda2": "f2d9e636e5c7c78415c3668dbdb5a2a753f62735e92182a69007b460264c2ad4"
+ },
+ "propuestas": {
+  "con_marcas": 7,
+  "marcas": 9,
+  "candidatas": 19
+ },
+ "ronda2": {
+  "fecha_utc": "2026-12-03T17:58:28+00:00",
+  "modelo": "claude-opus-5-5",
+  "tipo": "subagente de Claude Code con contexto nuevo",
+  "instruccion": "Lee únicamente /workspace/proyecto/anotaciones/cm02/test_prompt_ronda2.md con Read y sigue sus instrucciones; ninguna otra herramienta ni archivo; responde solo el JSON.",
+  "filas": 7,
+  "motivo": "T4 = no; marcas finales distintas de las del agente o sin ref_libre propuesta (rondas 3 y 4 del chat)",
+  "prompt_escrito_por": "4.2b (agent_batch de 4.1h) vía arnés, sin escribir el notebook"
+ }
+}

@@ -5,7 +5,8 @@ CM02_DIR = PATHS["annotations"] / "cm02"
 GUIDE2_PATH = PATHS["annotations"] / "guia_referencias_2.md"
 CM02_AGENT_MODEL = "claude-opus-5-5"
 REFERENCE_TYPE = "hybrid_llm_validated"
-CONTROL_MAX = 10  # filas de control: la 1.ª, 3.ª, 5.ª… de las filas con T1 = T2 = si, hasta 10 (guía 2.0 §4)
+CONTROL_MAX = 10  # filas de control (★): las de orden impar con T1 = T2 = si, las 10 primeras (guía 2.0 §4)
+MAX_MARKS_AND_CANDIDATES = 6  # test: marcas + candidatas del agente por oración (guía 2.0 §5)
 AGENT_SECTIONS = ("## 1.", "## 3.", "### T2", "## 5.", "## 8.")  # lo que recibe el agente (guía 2.0 §2)
 
 CM02_PROMPT_HEADER = """\
@@ -32,6 +33,36 @@ Responde solo con un bloque JSON: una lista con un objeto por oración, en el mi
 - "marcas": subcadenas copiadas literalmente de x (mismas mayúsculas, tildes, comillas, espacios y puntuación), sin \
 solaparse y en el orden en que aparecen en x. Lista vacía si no hay nada marcable.
 - "ref_libre": la oración completa, según la sección 5. Cadena vacía si "marcas" está vacía.
+- Nada de texto fuera del JSON.
+"""
+CM02_BLIND_HEADER = """\
+Eres un anotador lingüístico. Vas a proponer marcas, candidatas y versiones libres para referencias de \
+neutralización de oraciones de noticias en español (BBC Mundo), siguiendo exactamente el extracto de la guía que \
+está abajo.
+
+Reglas de trabajo:
+- Todo lo que necesitas está en este archivo. No leas ningún otro archivo, no busques nada y no uses otras \
+herramientas.
+- No sabes qué decidió la persona sobre cada oración: decide tú, aplicando la guía, si hay algo marcable. Muchas \
+oraciones no tienen valoración del autor; entonces devuelve "marcas": [].
+- Tu tarea es la de la sección 5 de la guía, incluidas las candidatas.
+- Juzga cada oración sola, sin imaginar el resto del artículo.
+
+# Extracto de la guía de referencias (versión 2.0)
+"""
+CM02_BLIND_FORMAT = """\
+# Formato de respuesta
+
+Responde solo con un bloque JSON: una lista con un objeto por oración, en el mismo orden que la entrada.
+
+{"sample_id": "...", "marcas": ["...", "..."], "candidatas": ["...", "..."], "ref_libre": "..."}
+
+- "marcas": lo que quitarías. Subcadenas copiadas literalmente de x (mismas mayúsculas, tildes, comillas, espacios y \
+puntuación), sin solaparse y en el orden en que aparecen en x. Lista vacía si no hay nada marcable.
+- "candidatas": otras palabras o grupos dudosos que no quitarías (sección 5). Mismas reglas de copia literal; sin \
+solaparse entre sí ni con las marcas; en el orden en que aparecen en x. Entre marcas y candidatas, como máximo 6 por \
+oración. Lista vacía si no hay.
+- "ref_libre": la oración completa, según la sección 5, para tus marcas. Cadena vacía si "marcas" está vacía.
 - Nada de texto fuera del JSON.
 """
 CM02_ROUND2_HEADER = """\
@@ -73,27 +104,31 @@ def guide_extract(text: str, starts=AGENT_SECTIONS) -> str:
     return "\n\n".join(out)
 
 
-def build_agent_prompt(items: list[dict], round2: bool = False) -> str:
+def build_agent_prompt(items: list[dict], round2: bool = False, blind: bool = False) -> str:
     """Prompt completo y determinista: cabecera + extracto de la guía 2.0 + oraciones + formato. Ronda 1: items con
-    sample_id y x. Ronda 2: además marcas_finales, ref_libre_rechazada y nota."""
+    sample_id y x (blind: test, todas las oraciones, sin T1/T2 y con candidatas; si no, el formato del piloto).
+    Ronda 2: además marcas_finales, ref_libre_rechazada y nota."""
     keys = ("sample_id", "x", "marcas_finales", "ref_libre_rechazada", "nota") if round2 else ("sample_id", "x")
     sentences = json.dumps([{k: item[k] for k in keys} for item in items], ensure_ascii=False, indent=1)
-    header, tail = (CM02_ROUND2_HEADER, CM02_ROUND2_FORMAT) if round2 else (CM02_PROMPT_HEADER, CM02_PROMPT_FORMAT)
+    header, tail = ((CM02_ROUND2_HEADER, CM02_ROUND2_FORMAT) if round2 else (CM02_BLIND_HEADER, CM02_BLIND_FORMAT)
+                    if blind else (CM02_PROMPT_HEADER, CM02_PROMPT_FORMAT))
     return (header + "\n" + guide_extract(GUIDE2_PATH.read_text(encoding="utf-8")) + "\n\n# Oraciones\n\n"
             + sentences + "\n\n" + tail)
 
 
-def parse_agent_reply(reply: str, items: list[dict], round2: bool = False) -> list[dict]:
+def parse_agent_reply(reply: str, items: list[dict], round2: bool = False, blind: bool = False) -> list[dict]:
     """JSON del agente → lista validada en forma (mismos IDs y orden; tipos correctos). No repara nada."""
     match = regex.search(r"\[.*\]", reply, regex.S)
     assert match, "la respuesta no contiene una lista JSON"
     data = json.loads(match.group(0))
     assert [d["sample_id"] for d in data] == [r["sample_id"] for r in items], "IDs u orden distintos"
-    keys = ("ref_libre", "sample_id") if round2 else ("marcas", "ref_libre", "sample_id")  # tuplas: huella estable
+    keys = (("ref_libre", "sample_id") if round2 else ("candidatas", "marcas", "ref_libre", "sample_id") if blind
+            else ("marcas", "ref_libre", "sample_id"))  # tuplas: huella estable
     for d in data:
         assert tuple(sorted(d)) == keys, d.keys()
         assert isinstance(d["ref_libre"], str)
-        assert round2 or isinstance(d["marcas"], list) and all(isinstance(m, str) and m.strip() for m in d["marcas"])
+        for k in ("marcas", "candidatas") if blind else () if round2 else ("marcas",):
+            assert isinstance(d[k], list) and all(isinstance(m, str) and m.strip() for m in d[k]), (k, d[k])
     return data
 
 
@@ -119,13 +154,44 @@ def check_marks_and_free(x: str, marks: list[str], free: str, t4: str = "no") ->
                                          if p["nivel"] in ("ERROR", "AVISO")], checked["ref_borrado"]
 
 
+def candidate_messages(x: str, marks: list[str], candidates: list[str]) -> list[tuple]:
+    """Candidatas (test): copia literal, en orden, sin solaparse entre sí ni con las marcas, como máximo
+    MAX_MARKS_AND_CANDIDATES entre todo, y las mismas reglas de T3 que una marca (nunca comillas, cifras ni
+    negaciones), porque el investigador puede elegirlas."""
+    msgs, spans, pos = [], [], 0
+    for m in marks:
+        k = x.find(m, pos)
+        if k >= 0:
+            spans.append((k, k + len(m)))
+            pos = k + len(m)
+    hits = lambda a, b: any(a < e and s < b for s, e in spans)
+    pos = 0
+    for c in candidates:
+        k = x.find(c, pos)
+        while k >= 0 and hits(k, k + len(c)):
+            k = x.find(c, k + 1)
+        if k < 0:
+            msgs.append(("ERROR", f"candidata «{c}» no es una copia literal de X en orden y sin solaparse"))
+            continue
+        spans.append((k, k + len(c)))
+        pos = k + len(c)
+        found, _ = check_marks_and_free(x, [c], "", t4="si")
+        msgs += [(lvl, f"candidata: {m}") for lvl, m in found if m.startswith("T3")]
+    if len(marks) + len(candidates) > MAX_MARKS_AND_CANDIDATES:
+        msgs.append(("ERROR", f"más de {MAX_MARKS_AND_CANDIDATES} marcas y candidatas"))
+    return msgs
+
+
 def check_proposal(x: str, proposal: dict) -> dict:
     """Comprueba una propuesta de la ronda 1 con las reglas de 4.1e y las del agente: copia literal (subcadena exacta,
-    para la vista previa de Excel), sin solapes y en orden; ref_libre vacía si no hay marcas."""
-    marks, free, msgs = proposal["marcas"], proposal["ref_libre"], []
+    para la vista previa de Excel), sin solapes y en orden; ref_libre vacía si no hay marcas; candidatas si las hay."""
+    marks, free = proposal["marcas"], proposal["ref_libre"]
+    msgs = candidate_messages(x, marks, proposal.get("candidatas", []))
     if not marks:
-        msgs = [("ERROR", "sin marcas, ref_libre debe ir vacía")] if free.strip() else []
-        return {"estado": "ERROR" if msgs else "OK", "mensajes": msgs, "ref_borrado": None}
+        msgs += [("ERROR", "sin marcas, ref_libre debe ir vacía")] if free.strip() else []
+        levels = {lvl for lvl, _ in msgs}
+        return {"estado": "ERROR" if "ERROR" in levels else "AVISO" if levels else "OK", "mensajes": msgs,
+                "ref_borrado": None}
     pos = 0
     for m in marks:
         k = x.find(m, pos)
@@ -142,18 +208,25 @@ def check_proposal(x: str, proposal: dict) -> dict:
             "ref_borrado": deleted}
 
 
-def agent_batch(prefix: str, items: list[dict], record: dict, round2: bool = False, folder: Path = CM02_DIR):
+def agent_batch(prefix: str, items: list[dict], record: dict, round2: bool = False, folder: Path = CM02_DIR,
+                blind: bool = False, regenerate: bool = True):
     """Un lote del agente (ronda 1 o 2): escribe el prompt si falta; si ya están las propuestas, exige que el prompt
     y las propuestas tengan el hash del registro (se guardan antes de validar) y que pasen el validador sin ERROR.
+    blind: formato de test (todas las oraciones, con candidatas). regenerate = False: un lote ya cerrado (el piloto)
+    cuyo prompt se escribió con una guía anterior; vale el registrado por su hash y no se compara con uno nuevo.
     Devuelve (propuestas o None, mensaje)."""
     tag = "ronda2" if round2 else "ronda1"
     prompt_key = "prompt_ronda2" if round2 else "prompt"
     prompt_path, props_path = folder / f"{prefix}_{prompt_key}.md", folder / f"{prefix}_propuestas_{tag}.json"
-    prompt = build_agent_prompt(items, round2)
-    if not prompt_path.exists():
-        prompt_path.write_text(prompt, encoding="utf-8")
-    note = "" if prompt_path.read_text(encoding="utf-8") == prompt else (
-        f" (AVISO: {prompt_path.name} no coincide con el que se generaría ahora: cambió la guía o las filas)")
+    if regenerate:
+        prompt = build_agent_prompt(items, round2, blind)
+        if not prompt_path.exists():
+            prompt_path.write_text(prompt, encoding="utf-8")
+        note = "" if prompt_path.read_text(encoding="utf-8") == prompt else (
+            f" (AVISO: {prompt_path.name} no coincide con el que se generaría ahora: cambió la guía o las filas)")
+    else:
+        assert prompt_path.exists(), f"falta {prompt_path.name} (lote cerrado: no se regenera)"
+        note = " (prompt registrado; no se regenera)"
     if not props_path.exists():
         return None, (f"{tag}: falta la respuesta del agente a {prompt_path.name} "
                       f"(sha256 {sha256_file(prompt_path)[:12]}){note}")
@@ -161,7 +234,7 @@ def agent_batch(prefix: str, items: list[dict], record: dict, round2: bool = Fal
     assert sha256_file(prompt_path) == registered.get(prompt_key), f"{prompt_path.name}: hash distinto del registro"
     assert sha256_file(props_path) == registered.get(f"propuestas_{tag}"), \
         f"{props_path.name}: hash distinto del registro"
-    props = parse_agent_reply(props_path.read_text(encoding="utf-8"), items, round2)
+    props = parse_agent_reply(props_path.read_text(encoding="utf-8"), items, round2, blind)
     states = [state_of(check_marks_and_free(it["x"], it["marcas_finales"], p["ref_libre"])[0], []) if round2
               else check_proposal(it["x"], p)["estado"] for it, p in zip(items, props)]
     bad = [i + 1 for i, s in enumerate(states) if s == "ERROR"]
@@ -173,8 +246,8 @@ def agent_batch(prefix: str, items: list[dict], record: dict, round2: bool = Fal
 # --- Estilo común de los libros (como 4.1e: X e IDs bloqueados, listas si/no, ayuda en cada encabezado) -------------
 CM02_HELP = {
     **HEADER_HELP,
-    "control": "Bloqueada: si en la 1.ª, 3.ª, 5.ª… fila con T1 = si y T2 = si (hasta 10). Se recalcula con T1 y "
-               "T2.",
+    "control": "Bloqueada: si en las filas de orden impar (★) con T1 = si y T2 = si, las 10 primeras. Se recalcula "
+               "con T1 y T2.",
     "hay_marcas": "Solo filas de control. ¿Marcarías alguna palabra valorativa fuera de comillas? si: cópiala en "
                   "marcas_control.",
     "marcas_control": "Solo si hay_marcas = si: copia de X, literal, cada palabra o grupo (1 a 3 palabras), separados "
@@ -315,25 +388,27 @@ B1_INSTRUCTIONS = (
     ("Prueba de fórmulas (debe decir OK; si muestra un error, avisa)", None),
     (),
     ("Cómo trabajar",),
-    ("Haz las hojas en orden (T1 → T2 → C_control), cada una completa antes de pasar a la siguiente. Sin LLM, "
-     "traductor ni corrector.",),
-    ("Los si/no se eligen de la lista desplegable. Las columnas grises están bloqueadas; pasa el cursor por cada "
-     "encabezado para ver su explicación.",),
-    ("C_control: solo las filas con control = si (las demás salen en gris). Responde hay_marcas y, si es si, copia "
-     "las palabras valorativas en marcas_control, separadas por |. La vista previa sirve para ver que copiaste "
-     "literal.",),
+    ("En test lo rellena Claude con las respuestas del investigador en el chat (ronda 1; guía 2.0 §4), registradas "
+     "con hash en test_chat.jsonl. El investigador responde sin LLM, traductor ni corrector.",),
+    ("Las columnas grises están bloqueadas; pasa el cursor por cada encabezado para ver su explicación.",),
+    ("C_control: solo las filas con control = si (★ con T1 = T2 = si; las demás salen en gris): hay_marcas y, si es "
+     "si, las palabras que el investigador quitaría, separadas por |.",),
     ("Nunca se marca: texto entre comillas, cifras, negaciones, verbos de habla ni nombres. Ante la duda, no.",),
-    ("Guarda como .xlsx (nunca CSV) y súbelo a anotaciones/cm02/ con el mismo nombre.",),
 )
 
 
+def star_rows(n: int) -> list[bool]:
+    """Filas ★ (se anuncian antes de responder): las de orden impar (1.ª, 3.ª, 5.ª… de la muestra)."""
+    return [i % 2 == 0 for i in range(n)]
+
+
 def control_flags(t1: list[str], t2: list[str]) -> list[bool]:
-    """Filas de control: la 1.ª, 3.ª, 5.ª… con T1 = T2 = si, hasta CONTROL_MAX (la misma regla que la fórmula)."""
+    """Filas de control: ★ con T1 = T2 = si, las CONTROL_MAX primeras (la misma regla que la fórmula)."""
     flags, rank = [], 0
-    for a, b in zip(t1, t2):
-        both = a == "si" and b == "si"
+    for star, a, b in zip(star_rows(len(t1)), t1, t2):
+        both = star and a == "si" and b == "si"
         rank += both
-        flags.append(both and rank % 2 == 1 and rank <= 2 * CONTROL_MAX - 1)
+        flags.append(both and rank <= CONTROL_MAX)
     return flags
 
 
@@ -354,9 +429,10 @@ def build_blind_book(rows: list[dict], path: Path) -> None:
     c = {k: get_column_letter(i) for i, k in enumerate(cols, start=1)}
     values = []
     for r, v in enumerate(base, start=2):
-        rank = f"SUMPRODUCT(('T1_hechos'!${a}$2:${a}{r}=\"si\")*('T2_valoracion'!${b}$2:${b}{r}=\"si\"))"
+        rank = (f"SUMPRODUCT(('T1_hechos'!${a}$2:${a}{r}=\"si\")*('T2_valoracion'!${b}$2:${b}{r}=\"si\")"
+                f"*(MOD(${c['orden']}$2:${c['orden']}{r},2)=1))")
         values.append({**v, "control": f"=IF(AND('T1_hechos'!{a}{r}=\"si\",'T2_valoracion'!{b}{r}=\"si\","
-                                       f"MOD({rank},2)=1,{rank}<={2 * CONTROL_MAX - 1}),\"si\",\"no aplica\")",
+                                       f"MOD({c['orden']}{r},2)=1,{rank}<={CONTROL_MAX}),\"si\",\"no aplica\")",
                        "vista_previa": preview_formula(f"{c['x']}{r}", f"{c['marcas_control']}{r}",
                                                        f'{c["control"]}{r}<>"si"')})
     ws = wb.create_sheet("C_control")
@@ -433,16 +509,16 @@ def answer_book(path: Path, answers: dict) -> None:
     wb.save(path)
 
 
-B1_CASES = [  # (x, t1, t2, hay_marcas, marcas_control) → control esperado por la regla 1.ª, 3.ª…
-    ("El incompetente ministro firmó el decreto.", "si", "si", "si", "incompetente"),       # 1.ª: control
+B1_CASES = [  # (x, t1, t2, hay_marcas, marcas_control) → control: orden impar (★) con T1 = T2 = si
+    ("El incompetente ministro firmó el decreto.", "si", "si", "si", "incompetente"),       # orden 1: control
     ("El ministerio publicó el informe.", "si", "no", "", ""),
-    ("El polémico alcalde, por fortuna, renunció.", "si", "si", "", "polémico"),             # 2.ª: no; se ignora
+    ("El polémico alcalde, por fortuna, renunció.", "si", "si", "no", ""),                   # 3: control, sin marcas
     ("¡Qué vergüenza de gobierno!", "no", "si", "", ""),
-    ("El gobierno, increíblemente, aprobó la reforma.", "si", "si", "si", ", increíblemente, | reforma"),  # 3.ª
-    ('La diputada calificó el plan de "un desastre absoluto".', "si", "si", "", ""),        # 4.ª: no
-    ('El brutal régimen calificó la protesta de "un ataque vil".', "si", "si", "si", "vil"),  # 5.ª: control, ERROR
-    ("El cruel dictador cayó.", "si", "si", "", ""),                                          # 6.ª
-    ("Los vecinos denunciaron el ruido.", "si", "", "", ""),                                  # T2 pendiente
+    ("El gobierno, increíblemente, aprobó la reforma.", "si", "si", "si", ", increíblemente, | reforma"),  # 5
+    ('La diputada calificó el plan de "un desastre absoluto".', "si", "si", "si", "plan"),  # 6: par; se ignora
+    ('El brutal régimen calificó la protesta de "un ataque vil".', "si", "si", "si", "vil"),  # 7: control, ERROR
+    ("¡Qué desastre!", "no", "si", "", ""),                                                   # 8: T1 = no, vacío
+    ("Los vecinos denunciaron el ruido.", "si", "", "", ""),                                  # 9: T2 pendiente
 ]
 with tempfile.TemporaryDirectory() as tmp_dir:
     tmp = Path(tmp_dir)
@@ -457,16 +533,18 @@ with tempfile.TemporaryDirectory() as tmp_dir:
         "T2_valoracion": {i: {"hay_valoracion_autor": c[2]} for i, c in enumerate(B1_CASES) if c[2]},
         "C_control": {i: {"hay_marcas": c[3] or None, "marcas_control": c[4] or None} for i, c in enumerate(B1_CASES)}})
     t_blind, t_b1_problems, _ = load_blind_book(tmp / "libro1.xlsx", t_b1_rows)
-    assert list(t_blind["control"]) == [True, False, False, False, True, False, True, False, False], \
+    assert list(t_blind["control"]) == [True, False, True, False, True, False, True, False, False], \
         list(t_blind["control"])
     assert list(t_blind["destino"]) == ["agente", "sin_intervencion", "agente", "vacio", "agente", "agente", "agente",
-                                      "agente", ""], list(t_blind["destino"])
-    assert list(t_blind["estado"]) == ["OK", "OK", "AVISO", "OK", "OK", "OK", "ERROR", "OK", "PENDIENTE"], \
+                                      "vacio", ""], list(t_blind["destino"])
+    assert list(t_blind["estado"]) == ["OK", "OK", "OK", "OK", "OK", "AVISO", "ERROR", "OK", "PENDIENTE"], \
         list(t_blind["estado"])
     assert t_blind.loc[4, "marcas_control"] == [", increíblemente,", "reforma"]
-    assert t_blind.loc[2, "marcas_control"] == []  # no es fila de control: se ignora
+    assert t_blind.loc[5, "marcas_control"] == []  # no es fila de control: se ignora
     assert "comillas" in " ".join(t_b1_problems.loc[t_b1_problems["orden"] == 7, "mensaje"])
     assert control_flags(["si"] * 30, ["si"] * 30).count(True) == CONTROL_MAX
+    assert control_flags(["si"] * 30, ["si"] * 30).index(False) == 1 and control_flags(["si"] * 30, ["si"] * 30)[18]
+    assert not control_flags(["si"] * 30, ["si"] * 30)[20]  # la 11.ª ★: ya hay 10
     assert overlap_messages("El ministro, por fortuna, firmó el decreto.", [", por fortuna,", "ministro,"])
     assert not overlap_messages("El ministro, por fortuna, firmó el decreto.", [", por fortuna,", "ministro"])
 

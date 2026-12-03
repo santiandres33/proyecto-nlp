@@ -88,7 +88,6 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 | Test: B1, A, B y C en WNC, MBBMD y XL-Sum, y B5 (4.2a–4.2i) | 2,5 h |
 | Análisis, figuras y tablas (sección 5, sin GPU) | 3 min |
 | **Todo desde cero** | **unas 4,4 h de cómputo** (≈ 2,50 USD a 0,57 USD/h) |
-| **Reutilizando datos, pesos y predicciones** | **PENDIENTE** (se mide en 5.9) |
 
 ## Instalación
 
@@ -110,7 +109,8 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 
 ## Ejecución
 
-- **Orden:** el notebook se ejecuta de arriba abajo, sección por sección. **PENDIENTE:** el procedimiento final de la ejecución completa y las celdas que solo aplican al entorno original se documentan en 5.9.
+- **Orden:** el notebook se ejecutó por etapas (E01–E10), cada una con kernel limpio y su orden de dependencias, indicado al inicio de cada sección; el registro está en `MASTER_PLAN.md`, §9. Las salidas guardadas son las de esas ejecuciones oficiales. Para repetir una sección, se ejecutan primero sus dependencias en ese orden.
+- **Celdas del entorno original:** 0.5–0.6 (prueba de persistencia entre dos pods) y 3.2f y 3.3e (respaldo en Hugging Face, que piden un token) solo tienen sentido en el entorno original; no hace falta ejecutarlas para reproducir los resultados.
 - **Reutilización:** cada celda costosa reutiliza su artefacto si existe y su clave coincide, con el manifiesto verificado. Así no se reentrena ni se regenera nada. Si falta el artefacto, la celda lo recalcula y lo guarda en una carpeta con su clave.
 - **Solo figuras y tablas, sin GPU:** 0.1 → 0.4a → 5.7a … 5.7g regenera F1–F7 y T1–T6 a partir de las tablas congeladas de `artifacts/metrics/`, que están en Git. T6 necesita además las predicciones del zip. Los IC de 5.1–5.6 siguen el orden indicado al inicio de la sección 5.
 - **Test:** se ejecutó una sola vez (E09), con todo lo ajustable fijado antes en dev. Sus resultados oficiales están congelados en `artifacts/metrics/E09-*`.
@@ -121,6 +121,7 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 - **Versiones fijadas:** paquetes, imagen, modelos base y revisiones de Hugging Face. La tabla de entorno registra la GPU y las versiones reales de cada ejecución.
 - **Manifiestos y claves:** cada resultado reutilizado se verifica por sha256. En la sección 5, 5.6a vuelve a calcular las tablas y comprueba que coinciden con las congeladas.
 - **Docstrings y claves (D34):** las docstrings se escribieron después de generar los artefactos. Para que documentar no cambie las claves, `code_digest` (celda 2.1a) devuelve la huella original registrada en `artifacts/metrics/D34-registro-docstrings/` mientras el código de la función, sin docstrings, no cambie. `infra/verificar_d34.py` lo comprueba.
+- **Evidencia (sección 5.9):** pesos recuperados de Hugging Face con archivos y scores idénticos; cada cifra del test se recalcula desde las predicciones guardadas y coincide con E09; tablas y figuras idénticas byte a byte en dos ejecuciones.
 - **Límite de la GPU:** algunas operaciones no son reproducibles bit a bit. Por ejemplo, la segmentación SaT en otra GPU cambió 1–2 oraciones por split. Por eso los resultados oficiales son los congelados, y las recomputaciones se comparan con tolerancia.
 
 ## Entorno original (RunPod)

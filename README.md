@@ -54,7 +54,7 @@ Cada carpeta de `artifacts/` y `data/processed/` lleva un `manifest.json` con el
 | MBBMD v2.0.0 | Evaluación en español (proxy D29) | Zenodo, doi:10.5281/zenodo.19160881 | CC BY 4.0 |
 | XL-Sum (español) | Evaluación integrada (50 oraciones de test) | `csebuetnlp/xlsum` @ `30fece42`, `data/spanish` | CC BY-NC-SA 4.0 |
 
-- **Zip de datos (D35):** incluye los datos originales y procesados, las anotaciones y las predicciones. Enlace: **PENDIENTE**, se añade al publicarlo.
+- **Zip de datos (D35):** [`proyecto_nlp_datos.zip`](https://huggingface.co/datasets/santiandres33/proyecto-nlp-datos), unos 260 MB. Incluye los datos originales y procesados, las anotaciones, las predicciones de test y una copia del notebook. Se descomprime en la raíz del repositorio. Lo arma de forma reproducible `infra/publicar_datos.py`, y su `manifiesto_zip.json` lista el sha256 de cada archivo.
 - **Descarga desde el notebook:** las celdas 1.1a–1.1c descargan los originales desde sus fuentes y verifican sus checksums. Las secciones 1–2 los transforman.
 - **Licencias:** los derivados de CheckThat! y XL-Sum conservan su licencia CC BY-NC-SA 4.0, que exige uso no comercial y compartir igual.
 

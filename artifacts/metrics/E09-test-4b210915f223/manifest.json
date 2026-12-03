@@ -1,0 +1,161 @@
+{
+  "stage": "E09",
+  "kind": "metricas_test",
+  "key": "4b210915f2235659e2d4d9236049292bf1c18af31a02036f4da853468f7cc231",
+  "predicciones": "E09-test-4b210915f223",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T15:22:24+00:00",
+  "files": [
+    {
+      "name": "b1_predicciones_tsv/B1_test_ar_labeled.tsv",
+      "bytes": 38703,
+      "sha256": "f4ffa45df9f9148b0063a4f51309b581e08e99e980677d2dd19ad92c9db95355"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_de_labeled.tsv",
+      "bytes": 15758,
+      "sha256": "7ad45995d9fda89d5f63acc586db64e5fcf21c6c6b2704b5816c9ab7865b64ad"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_en_labeled.tsv",
+      "bytes": 12439,
+      "sha256": "04e6a80dc63159ed408cfe2282c3669169e5fe1b2bcc6e42d4c15fb7414d098e"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_gr_labeled.tsv",
+      "bytes": 11732,
+      "sha256": "77b3a009e6f8cb017c57202c4bd598ab921cf1bc47c51e747244f4e8cd2b51d8"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_it_labeled.tsv",
+      "bytes": 12406,
+      "sha256": "4d4d91523be8851d7f0c4b627de6e9e01a25eb6f436cdd1885c656e39e5bb79d"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_multilingual_labeled.tsv",
+      "bytes": 79252,
+      "sha256": "d2f52b7cd26b357613092d174b3a69b05df92ffd8fc79643d6fb1e096798ef89"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_pol_labeled.tsv",
+      "bytes": 14468,
+      "sha256": "6da575f03a991a0fae3ae97da632b4a4e5b4c4591fb2c318e97d69e5e75ffebd"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_ro_labeled.tsv",
+      "bytes": 8542,
+      "sha256": "334efcf2533ed5190883ef8de61493559f0db7926705d6bcf6d63a9f604bce90"
+    },
+    {
+      "name": "b1_predicciones_tsv/B1_test_ukr_labeled.tsv",
+      "bytes": 12323,
+      "sha256": "1ebbf15133d14f39d853ed913cd37098ec68f253e6f611cb6489436b2f03149a"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_ar_labeled.tsv",
+      "bytes": 38350,
+      "sha256": "1d4679568f576efb5d67e5967f9fe474a6700d9d58b7dc6d89d43ede8528b7ec"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_de_labeled.tsv",
+      "bytes": 15633,
+      "sha256": "3cddf9f260b80ea35c55548f7f200050fa95682317faa784ae469a402adf1501"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_en_labeled.tsv",
+      "bytes": 12318,
+      "sha256": "84c940bf0f4735173ee8075d5f7251a1d3cfb740270277850c5f962f83f14914"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_gr_labeled.tsv",
+      "bytes": 11662,
+      "sha256": "3cf80c56bdc74d0e25c020f9b0794990a8ad00eaf3f8cac9674b513f488cb124"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_it_labeled.tsv",
+      "bytes": 12277,
+      "sha256": "736c0a65e262642424f61302d701fa153c88125a1d6f690c14e304106487edce"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_multilingual_labeled.tsv",
+      "bytes": 78524,
+      "sha256": "8d28f0a5823be8bdc9adf58927f93d290ddd723ea4a190391308fc23e2fb7858"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_pol_labeled.tsv",
+      "bytes": 14409,
+      "sha256": "5900c1e97cd4a6b0d4f49b159efdc5c7aca3d9598f32679f9470bf0723dd556c"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_ro_labeled.tsv",
+      "bytes": 8464,
+      "sha256": "cc4c24dc0f8759fe717f120fe52e5e185da27a4e5d7ff326155f6e87a529ae24"
+    },
+    {
+      "name": "b1_predicciones_tsv/mayoritaria_test_ukr_labeled.tsv",
+      "bytes": 12195,
+      "sha256": "b8a96dc3ad9947ca1602344d343d3c62c963fbbc2c218f32063e9066a74b73b9"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_ar_labeled.tsv",
+      "bytes": 38488,
+      "sha256": "360f27cf781ec16836f8d54639d16aee9370f0c597149ff7ec4edc833e209952"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_de_labeled.tsv",
+      "bytes": 15681,
+      "sha256": "cc5ba263644e2e4622164d80e358b87b4e56eaa765d8569224c0cff9d24e5088"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_en_labeled.tsv",
+      "bytes": 12340,
+      "sha256": "18c15e7a47573b36dce9120b70303d24e7cf2ad44f41f8658da11ec856fda01b"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_gr_labeled.tsv",
+      "bytes": 11697,
+      "sha256": "be63280be507cff988f641d86d512b3d579dde7c9d6de48787554a07b467acd3"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_it_labeled.tsv",
+      "bytes": 12284,
+      "sha256": "49169f813272d5546fb7a2cd4e7aaa75442dc9059d61771dfb8e92736c3b60e0"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_multilingual_labeled.tsv",
+      "bytes": 78739,
+      "sha256": "1f9084b915c9ca93be43a9a45e2161468b8a4ca90cfbd72a51ba76eb966f53ed"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_pol_labeled.tsv",
+      "bytes": 14410,
+      "sha256": "e275f9d669aa4ce016b3bf00f33016aabdcd6a73a9db3869fff786a17f49e31a"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_ro_labeled.tsv",
+      "bytes": 8465,
+      "sha256": "30f87f219bcd71691e5c1468655e8a4a260d33ee4e56a6e17d23a4bd205e46fb"
+    },
+    {
+      "name": "b1_predicciones_tsv/tfidf_logreg_test_ukr_labeled.tsv",
+      "bytes": 12212,
+      "sha256": "35d1812542fa7a65e813a5c2905d400de2dbbdc67b65f36daded6c3266ac6ca5"
+    },
+    {
+      "name": "b1_scores.parquet",
+      "bytes": 168327,
+      "sha256": "097b4080559335ee806d0ab3b3d69f8f02a4256c7379ae833a08ab9eaafa4d84"
+    },
+    {
+      "name": "b1_test.json",
+      "bytes": 11108,
+      "sha256": "7fbfd4e289fde3f98c0845bca7eb5c077d726a91a27a9f168e33950d5c60cfd1"
+    },
+    {
+      "name": "metricas_test.json",
+      "bytes": 22525,
+      "sha256": "9f85baf7a6bc9578103a56870f1cfc6cf5206c9aa71a24c22c186570483dd8dc"
+    }
+  ],
+  "complete": true
+}

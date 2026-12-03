@@ -1,0 +1,9 @@
+[
+ {"sample_id": "xlsum-noticias-51773745#54", "marcas": ["proezas"], "ref_libre": "Debido a que el lenguaje les forzó a entrenarse en ello, pueden ejecutar tareas de navegación imposibles para la mayoría de los humanos."},
+ {"sample_id": "xlsum-noticias-53398037#21", "marcas": [", y a veces peligrosos,"], "ref_libre": "La serie, entre los varios temas que toca, incluye el de los populares desafíos que se lanzan por redes sociales."},
+ {"sample_id": "xlsum-noticias-america-latina-46476741#4", "marcas": [], "ref_libre": ""},
+ {"sample_id": "xlsum-150506_ciencia_revoluciones_musica_pop_segun_ciencia_ig#12", "marcas": [], "ref_libre": ""},
+ {"sample_id": "xlsum-deportes-44694988#1", "marcas": [], "ref_libre": ""},
+ {"sample_id": "xlsum-noticias-america-latina-54983621#12", "marcas": [], "ref_libre": ""},
+ {"sample_id": "xlsum-130426_tecnologia_armada_electronica_siria_aa#10", "marcas": [], "ref_libre": ""}
+]

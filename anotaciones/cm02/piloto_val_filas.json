@@ -1,0 +1,37 @@
+[
+ {
+  "orden_calibracion": 3,
+  "sample_id": "xlsum-noticias-51773745#54",
+  "x": "Debido a que el lenguaje les forzó a entrenarse en ello, pueden ejecutar proezas de navegación imposibles para la mayoría de los humanos."
+ },
+ {
+  "orden_calibracion": 4,
+  "sample_id": "xlsum-noticias-53398037#21",
+  "x": "La serie, entre los varios temas que toca, incluye el de los populares, y a veces peligrosos, desafíos que se lanzan por redes sociales."
+ },
+ {
+  "orden_calibracion": 9,
+  "sample_id": "xlsum-noticias-america-latina-46476741#4",
+  "x": "\"Maduro insiste en que la maltrecha economía venezolana puede sortear el cerco de las sanciones gracias a sus negocios con sus aliados contra 'el imperialismo estadounidense' y su agenda de los últimos días parece avalar esa tesis\", afirma Olmo."
+ },
+ {
+  "orden_calibracion": 12,
+  "sample_id": "xlsum-150506_ciencia_revoluciones_musica_pop_segun_ciencia_ig#12",
+  "x": "Esta primera revolución dio paso a un incremento de los acordes mayores y a una creciente \"agresión\" con la guitarra y voces menos delicadas, según los investigadores."
+ },
+ {
+  "orden_calibracion": 16,
+  "sample_id": "xlsum-deportes-44694988#1",
+  "x": "Tras un inicio accidentado, la llamada \"generación dorada\" del fútbol belga logró poner lo mejor de su fútbol y clasificarse con el objetivo de superar su mejor presentación hasta ahora en una Copa del Mundo: la semifinal en México 1986."
+ },
+ {
+  "orden_calibracion": 18,
+  "sample_id": "xlsum-noticias-america-latina-54983621#12",
+  "x": "Es en este contexto que Villa le escribió la carta a Zapata en la que mostraba su enojo por haber sido derrotado cuando intentaba invadir el estado de Sonora desde Chihuahua \"porque el enemigo contó con el apoyo indebido y descarado del gobierno americano\"."
+ },
+ {
+  "orden_calibracion": 20,
+  "sample_id": "xlsum-130426_tecnologia_armada_electronica_siria_aa#10",
+  "x": "En su página de internet, acusa a organizaciones y activistas que apoyan a la oposición de usar Facebook para \"difundir sus ideas destructivas [...] urgiendo a los manifestantes a aterrorizar a los civiles que rechazan unirse a las protestas y atacar infraestructuras públicas\"."
+ }
+]

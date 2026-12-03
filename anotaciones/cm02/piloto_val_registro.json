@@ -1,0 +1,56 @@
+{
+ "cm": "CM02",
+ "fase": "piloto en val (guía 2.0 candidata)",
+ "fecha_utc": "2026-12-03T03:00:47+00:00",
+ "agente": {
+  "modelo": "claude-opus-5-5",
+  "tipo": "subagente de Claude Code con contexto nuevo",
+  "instruccion": "Lee únicamente el archivo del prompt con Read y sigue sus instrucciones; ninguna otra herramienta ni archivo.",
+  "llamadas_a_herramientas": 1
+ },
+ "filas": {
+  "archivo": "piloto_val_filas.json",
+  "n": 7,
+  "origen": "calibracion_val.xlsx (segunda pasada), T1 = si y T2 = si",
+  "x_identica_a_E02": true
+ },
+ "sha256": {
+  "guia_2_candidata": "8a54d2767fce4751ac29977e5dd040f4b77c18f3e84abb94b683b8f397055b7d",
+  "prompt": "e2028a0526a95b6e06cecabc3198d1e3397910acbb818056dc40357699374429",
+  "propuestas_ronda1": "7b08305af8269d228a50255758bad5ec5f97d39e944d4f37567e87fcaa136346",
+  "libro_validacion_generado": "b212a51e67f6ad2772147de5b0388a38d5d360dd316e38c794729ff92a3374d1",
+  "prompt_ronda2": "0e7ca533d5a309cd2367ab9880acc88afcab7de4e5642c2dae5c1902b1a6bdff",
+  "propuestas_ronda2": "7eeebaa29d16d10e3974a843fc01cfbce4dcd086d5b152addd27d60d941e504d",
+  "libro_validacion_investigador": "427d3b3e17452d50bbcab7644730925fe7be495bfd94339b68fc6fdd52b0f5c8"
+ },
+ "validador_propuestas": {
+  "ERROR": 0,
+  "AVISO": 0,
+  "OK": 7,
+  "con_marcas": 2,
+  "sin_marcas": 5
+ },
+ "codigo": {
+  "celdas_notebook_usadas": {
+   "0.1": "beeae97a3cab",
+   "0.4a": "ab339b3bda7f",
+   "2.1a": "bffe455c115e",
+   "2.3a": "4ba670e01525",
+   "4.1a": "031b97b02c9a",
+   "4.1d": "dafdf1ace792",
+   "4.1e": "5af8b836b8f4"
+  },
+  "cm02_py_sha256_12": "65e717c7b180",
+  "nota": "borrador fuera del notebook (scratchpad); se porta a una celda nueva después de 4.1g"
+ },
+ "ronda2": {
+  "fecha_utc": "2026-12-03T12:36:07+00:00",
+  "modelo": "claude-opus-5-5",
+  "tipo": "subagente de Claude Code con contexto nuevo",
+  "instruccion": "Lee únicamente el archivo del prompt con Read y sigue sus instrucciones; ninguna otra herramienta ni archivo.",
+  "filas": 1,
+  "motivo": "T4 = no y libre_vale = no en la oración 1 (nota del investigador)",
+  "prompt_escrito_por": "4.1j (función agent_batch de 4.1h), al leer el Libro 2 validado",
+  "llamadas_a_herramientas": 1
+ }
+}

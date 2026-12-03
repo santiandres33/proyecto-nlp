@@ -3,6 +3,8 @@
 data/
 artifacts/*
 !artifacts/metrics/
+# Figuras y tablas del informe (D33): ligeras y sin textos de test.
+!artifacts/figures/
 # Los JSON de la auditoría de limpieza citan fragmentos no revisados: solo en el volumen.
 artifacts/metrics/E02-auditoria-limpieza-20261201/
 # Congelaciones provisionales del protocolo de E03 (antes de la guía 1.0): solo en el volumen. La válida es f0cab43fce73.

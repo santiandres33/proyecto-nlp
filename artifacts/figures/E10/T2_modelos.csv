@@ -1,0 +1,6 @@
+componente,modelo,configuración,datos
+B1 (detección),microsoft/mdeberta-v3-base @ a048466,"clasificación de secuencias; lr 2e-05, lote 16, hasta 8 épocas (mejor: 3); umbral 0,50 (D12e)",CheckThat! train; selección con dev
+A (borrado por unidades),microsoft/mdeberta-v3-base @ a048466,"clasificación de tokens K/D; lr 2e-05, lote 32, 5 épocas (mejor: 4); τ = 0,59",WNC train compatible con borrado; τ con WNC dev
+"B (LLM, solo borrar)",Qwen/Qwen2.5-7B-Instruct @ a09a354 (bfloat16),"decodificación restringida a K/D por unidad; greedy, lote 1; 8 ejemplos (k elegido en dev)",ejemplos de WNC dev (dev_fewshot)
+"C (LLM, edición mínima)",Qwen/Qwen2.5-7B-Instruct @ a09a354 (bfloat16),"reescritura mínima libre; greedy, lote 1; 16 ejemplos (k elegido en dev)",ejemplos de WNC dev (dev_fewshot)
+B5 (auditoría),MoritzLaurer/mDeBERTa-v3-base-mnli-xnli @ 8adb042,"estructura → negación (léxico cerrado) → NLI X→Y por argmax: entailment PASS, contradiction REJECT, neutral UNCERTAIN; BERTScore y PPPL solo como diagnóstico",sin entrenamiento (congelado en E08)

@@ -1,1368 +1,1369 @@
 {
  "descripcion": "Docstrings anteriores a la limpieza (D34); las usa code_digest en 2.1a.",
  "notebook_sha256": "5083c719fa1b3565c216570aca1c78995f083d7f94bce909fa8d6f900e1c7eea",
- "commit": "e896d7c22c04b4954c39a00db5c91aba6c01e785",
+ "commit": "342ecf14e9254f021ab2ee82f34691348dcce5e1",
  "python": "3.12.3",
  "funciones": [
   {
    "qualname": "ActionProcessor.__call__",
-   "huella_sin_docstring": "926337a8925acd74f459ba48a0d7e4cb84438521e13c1d4368b3455adeb5fb08",
-   "docstring": null
+   "huella_canonica": "f5f8a3f32b428195afdb6fc3a6c7ff18aed48537410d2adab3a21682fa162ae0",
+   "huella_original": "f5fa6da1fc255e33e6b76ff1d7d76e021d76752267630f2ba9698f89e2754295"
   },
   {
    "qualname": "ActionProcessor.__init__",
-   "huella_sin_docstring": "28286edab2a513993c1346f332d26fe4008cf3f45797c0733b5ecc06742ce41e",
-   "docstring": null
+   "huella_canonica": "2bf40d35ce521413ce31332c77058bad5a5918af8e5a23fd8fcf2fef0f6bb1f3",
+   "huella_original": "7cdab3de3f02a82546bbabc52b948dcee749c0f48c187821782ded562ab9b7bf"
   },
   {
    "qualname": "ForceTokens.__call__",
-   "huella_sin_docstring": "8bfb0c3767651e004bfcf45755407a8462728a428d03c8e639c5d06bcdc8c092",
-   "docstring": null
+   "huella_canonica": "abfac117cb1b8a0c2f62be6db2e0c86de7fc1a03631a29ebd6fa4a207236f5ad",
+   "huella_original": "4c525bd71cb76554600016b4af9f91bd3d819535f339051979fb4241568bf273"
   },
   {
    "qualname": "ForceTokens.__init__",
-   "huella_sin_docstring": "255d6b36e18e833c32155b549fbd3dc32ffd624d31ad9d8ea0c06eed8cc52216",
-   "docstring": null
+   "huella_canonica": "e23d6b501f428dd961d048c56fe43f6e6b78f3295e574b9fbf10aff0b5e59806",
+   "huella_original": "b0b87970963938d3788d25304e220e044fe1bd90aac26220808e6f41bbafd06d"
   },
   {
    "qualname": "Push.__call__",
-   "huella_sin_docstring": "b9bbd2bbcb71e44016012d30fd3d42dd9f3a532184475257f6a76227a5ee7b3f",
-   "docstring": null
+   "huella_canonica": "d1361e71c1e1af62deec34228005d80927c48546d8e5c545ee93102d9f13df91",
+   "huella_original": "c2563b88e089c5d2ea7db9c67a7a768d3960e7274d4e97df3def912719b2ed92"
   },
   {
    "qualname": "Push.__init__",
-   "huella_sin_docstring": "2b9f4318430a2f4848481ec2f545b654b6e51659f75ed42e941753d01ba5416d",
-   "docstring": null
+   "huella_canonica": "a83a05a3cf86355fdd6b6e42ee72eae6d58229fa7593427a52efa0f714af5021",
+   "huella_original": "e09720dcccdad622a2c92e421fb08ba879248da9f3be91a9dc4c5bcda3eb8ccf"
   },
   {
    "qualname": "Spy.__call__",
-   "huella_sin_docstring": "5fb8adf4754fda22b6bbbc707328331b507a02c413a5645466c100934ebde04a",
-   "docstring": null
+   "huella_canonica": "cdf0d91c530664cf27100add19f119bc1c3447b1752da6e2e1bd5d7774ae8484",
+   "huella_original": "3484e10f03f4537057985382660e91ef7be001bc1cffc638930d49442b97ab4b"
   },
   {
    "qualname": "Spy.__init__",
-   "huella_sin_docstring": "71d2a81013b679922ee9c66864af49e1cb89dbd7218af6bd9dac0c51bcbb0ecb",
-   "docstring": null
+   "huella_canonica": "5b594f82e9ef30930647955bfda972bf86b854c241c2a1715f045a02dcc0094d",
+   "huella_original": "a3abfc8553d0429bcfeee2a52c9cb88f6199c79d64bf5061087dc3d74ef2379e"
   },
   {
    "qualname": "a_autocast",
-   "huella_sin_docstring": "d61a107482c5592ea6ad8608cd51977fd7c20c7f02bd980768c57e34ec3f7dae",
-   "docstring": null
+   "huella_canonica": "c6eba42b4c6f844f9d7d5c7310cf12e722244c5b09390a05465a3f4e9e590493",
+   "huella_original": "787b7400842a7bcf41097e04529f2775867224c3de96cf56da3e0e76c6137585"
   },
   {
    "qualname": "a_encode",
-   "huella_sin_docstring": "e9942509ec5fdfd7cb9a52d35ba902709f448ba89c0c0d63ff928314524e491f",
-   "docstring": "Tokeniza unidades ya separadas; devuelve el lote y, por oración, el índice del primer subtoken de cada unidad.\n    Falla si una unidad no recibe token o se trunca: nunca hay acciones de menos (una acción por unidad, §2.1)."
+   "huella_canonica": "8ccc32e98c09be4cd038047d99624fb109cbb76de363a780b1e84745c65a92f5",
+   "huella_original": "fdf8cf8e3a4125a300af96510a10944e045465fa08b7414d74705b4ed8b5398a"
   },
   {
    "qualname": "a_input_view",
-   "huella_sin_docstring": "780dc4f5ca4e8dc1974d561e2ac58587c8e64548f8b892a000e5a47ab376f236",
-   "docstring": "Entrada del modelo A: minúsculas y mapa tipográfico, ambos 1:1 (mismos offsets que X cruda)."
+   "huella_canonica": "2a5725c68681a89cf1d61f0e79471984cc0e79d9bf0bad11ebe5edcd7c2fc565",
+   "huella_original": "267694e7fc4dd5a4c79df175b22ff02c77afe81b905d0a9b8cc34262304f655b"
   },
   {
    "qualname": "a_output",
-   "huella_sin_docstring": "0defd3a2be9e09fbbabeef4cbd1e48f02d6fac3567651cdfda2bf2b7c96ad2e3",
-   "docstring": "Salida de A con umbral τ: máscara (D si P(DELETE) ≥ τ), Y por R1 desde X cruda y estado (D13a). Si Y no es\n    subsecuencia de X (límite de R1, D25), FAILED sin reparar."
+   "huella_canonica": "ae391af8b78ee7148c2b346d97cfeb28f6edc7bc85447c2f4bbc50f5d4e061cc",
+   "huella_original": "d4e6a59ad952a7c89bb7e225a0927732a821859ef8e461acc6e5f7ea27d2d594"
   },
   {
    "qualname": "a_words",
-   "huella_sin_docstring": "e0524aaaa3a1f2af409edfeba4ea32b4c10eed4fd4cad7401cea73aa0113e559",
-   "docstring": "Unidades de X cruda (2.1a) leídas en la vista de A (minúsculas + typo_map 1:1, mismos offsets; D16)."
+   "huella_canonica": "d3acbbd5bc0421b83fa722693bc223d9a178d8c26a24da3732a093a0770d0929",
+   "huella_original": "77511a4a193cc6e364affb34076504c9dc9294fa07a56b385b1b70c735fa0c02"
   },
   {
    "qualname": "action_slots",
-   "huella_sin_docstring": "6f26030ab5f8fc92a7c07d90146bcf16c76977f1714d77c55e02f5a8028bbb64",
-   "docstring": "Plantilla de la respuesta, paso a paso: None = acción (« K» o « D»); entero = token forzado (índice de F2 o el\n    EOS final). Su longitud es max_new_tokens: en F1, N + 1."
+   "huella_canonica": "5ca2fe4bc56d1bd0dfb9b84b0ad02b71ed75baf2ffc40b039fb4510e72f2b119",
+   "huella_original": "c86d4b227be8b5181610e694ae4b3caa74aab8a59148b955108678c922f9843d"
   },
   {
    "qualname": "agent_batch",
-   "huella_sin_docstring": "55856c53fe90c1569444e3015d0e19afbb886f784f77980a9f18eb06f603a82d",
-   "docstring": "Un lote del agente (ronda 1 o 2): escribe el prompt si falta; si ya están las propuestas, exige que el prompt\n    y las propuestas tengan el hash del registro (se guardan antes de validar) y que pasen el validador sin ERROR.\n    blind: formato de test (todas las oraciones, con candidatas). regenerate = False: un lote ya cerrado (el piloto)\n    cuyo prompt se escribió con una guía anterior; vale el registrado por su hash y no se compara con uno nuevo.\n    Devuelve (propuestas o None, mensaje)."
+   "huella_canonica": "0019cdbf9632b9c980017811bee84471e9e11d7aa7b66f29966a2b3a6f8e70c3",
+   "huella_original": "05481c742b18b6848bea8a84c9ac6ecc2071a55097bc3cb53650c4aba320ff7d"
   },
   {
    "qualname": "agent_metrics",
-   "huella_sin_docstring": "9878a085201e202ee3aa37f847ed0dcb274d7d049fb9f00f799fcc62fb5343fb",
-   "docstring": "Test (guía 2.0 §9): coincidencia en T2 entre el agente (propone alguna marca) y el investigador, sobre las\n    oraciones con T1 = si; y candidatas ofrecidas y elegidas en las filas que validó el investigador."
+   "huella_canonica": "54231cd96468997d8f695740e4266744615e9a5eb691bc6a8749dc01a1014e68",
+   "huella_original": "7bf824a4e47c73fbe1024822f728acf2fa6274283be58d5cad93284b2aa28c1d"
   },
   {
    "qualname": "answer_book",
-   "huella_sin_docstring": "73bea2eca0cf441e98a9976ec4e579b0f861ccbcfae04b807a545ac12893d5ef",
-   "docstring": "Rellena un libro como lo haría el investigador ({hoja: {fila (desde 0): {columna: valor}}}); solo en celdas\n    editables."
+   "huella_canonica": "605b0eb364e22ea7bd1d3baa287188f1af4cac938a7678fb4c6ef247b7143b10",
+   "huella_original": "158e5062d9e0086b845ca755f447f8cfc1f5e9d2af80567ef5d98aaf534685e6"
   },
   {
    "qualname": "apply_mask",
-   "huella_sin_docstring": "9e396c70bbc0d27a6952a0824ee01dcb35845a19c0a6eb5c9076e0431dcb2776",
-   "docstring": "Reconstrucción compartida (R1, 2.1a) y control de subsecuencia. Si borrar un signo pega dos palabras que en X\n    iban unidas por él sin espacio («and/or» sin «/» → «andor»), Y no es subsecuencia de X: FAILED (not_subsequence),\n    sin reparar. Es un fallo del contrato de borrado compartido con A, no de la estructura de B."
+   "huella_canonica": "7b1b5f025a3f3c744f2db8137aa5f5b564bd50f493ea1b1f26b4c9f6048b73e9",
+   "huella_original": "474be40cd9fd356b0893706fffb8d1eb725d4bb022776a12b7ecf349f3453681"
   },
   {
    "qualname": "arrow",
-   "huella_sin_docstring": "d9ed1631b3e449aa79fb11d3ed1dd1021e2b885cee6ad4ad7fce69ea8ccc09fa",
-   "docstring": "Flecha gris con etiqueta opcional sobre el punto medio."
+   "huella_canonica": "7a4972576ef5c36751e21d24c74d72aceb5c22f1b2c9b35fe3fda5672bdec3a2",
+   "huella_original": "fed648fab4785a3ea288c472726b4fd41120358dedbde06e69b49d126d5228fc"
   },
   {
    "qualname": "article_clusters",
-   "huella_sin_docstring": "696bcb30f6d4fcd8907059c414db8a2e7498e1326857e4a9fcf95690bc70a6ed",
-   "docstring": "dep_cluster_id: une artículos del mismo tema con una oración en común o vocabulario con Jaccard ≥ umbral."
+   "huella_canonica": "f759067efc9b9e87a3c3a8d8a0cd2e53a6d7ea66290068accd50d81895fcad5d",
+   "huella_original": "4304e9946529286207222dfb20850ebd289f6164a2c861ec6b0e88353907e760"
   },
   {
    "qualname": "article_clusters.<locals>.find",
-   "huella_sin_docstring": "80fde86656b099b3f2ee08b7d6365705bd66e00d441e4915d869fa0125df1ffe",
-   "docstring": null
+   "huella_canonica": "a3bcf34441cb42d90ecd61053fbcbf795c6d0fde98217557f150dbe52290c21c",
+   "huella_original": "55aea53383f7cb0966fed62559fadf7263c6119a28b8ca3433dc546a61daf4de"
   },
   {
    "qualname": "article_signals",
-   "huella_sin_docstring": "4e0e0318a4fdec278ded9270ffd150a354a416cdec256fe9708e0145ab2b80af",
-   "docstring": "Señales por artículo para los grupos de noticia: clave y tokens del título, fecha y slug del id."
+   "huella_canonica": "a7a4b1416824e0b51e0d4d2ec53bfe608b1c202335a2ee085bc9abe36f9bf9dd",
+   "huella_original": "ba1fe911cc6d5261d67bdb0c296726e4a1404bcd9713ffd6a4cbb5eabe94e114"
   },
   {
    "qualname": "article_signals.<locals>.slug_meta",
-   "huella_sin_docstring": "e2ae5b48b1c16a5967977e79c7dd45d433683d1c433c5dd05553bcbace9da439",
-   "docstring": null
+   "huella_canonica": "c1a9e201505ae3e10881a9ef22764ab1b4a7ab32acfd07fe64c723faf4af31a8",
+   "huella_original": "757cfc0876e17536813170a794783b83824b49b9174ffbd818a6889bbe69bce3"
   },
   {
    "qualname": "as_row",
-   "huella_sin_docstring": "1dc4aeb035251ed9ce2332d47d195961f75645ad778c7e555e9924e117c781b1",
-   "docstring": "Resultado de bootstrap_metric / bootstrap_diff (4.1c) con las claves de las tablas de E10."
+   "huella_canonica": "d5af79ebb47d90e1c0591cc02d3e70952a24f068be4f34eeb5c701ae62323b43",
+   "huella_original": "3ddba870b1ea08f28b1f8d38a29c03e22cd7c5eaf5a2c340db2e3865926a7898"
   },
   {
    "qualname": "assemble_references",
-   "huella_sin_docstring": "944bcd78e5aadf39ff106fcd184737f7f73465412a4cd68039fa77c9bd5a74c4",
-   "docstring": "Una referencia por oración del Libro 1. Solo es congelable si todas quedan en OK o AVISO."
+   "huella_canonica": "83d0940ecd27f3f7f837d885ac2d9c785250d52752a293cf8b6fe5627a61e4c8",
+   "huella_original": "5fdfc000dd7e6c46ee08a4264cae1d3d82830230b0890c344591f3951d9d7966"
   },
   {
    "qualname": "audit",
-   "huella_sin_docstring": "d1c8f93186e22e4795991d469693e9a728b71db986de566f7c62ce15fe45aa96",
-   "docstring": "B5 de §2.4 para filas con x, y_raw, flow y routing: controles 1–2 (4.1d) y, en las EDITED, el NLI.\n    El NLI se calcula en todas las EDITED, también en las que el control de negación ya rechazó (solo como\n    diagnóstico); su argmax decide únicamente cuando los controles anteriores no lo hicieron."
+   "huella_canonica": "629d920f6d498d40075adbdc217abf14cc3710f9ea6b812184dd9153075266cf",
+   "huella_original": "6357682a99314e1bf58399b0a40be4df76e3eddca7b8c90a8125838a9435de27"
   },
   {
    "qualname": "audit_checkthat",
-   "huella_sin_docstring": "d55d1913acb6f5912595635416446f63b127624e179911d7c107919eb6926dc2",
-   "docstring": "Etiquetas por idioma/split, etiquetas inesperadas, subconjunto multilingual, duplicados y escapes CSV."
+   "huella_canonica": "88e18fec0cae5058e42988ee62355b00f185cf5e8d7cd317632570d2cec37731",
+   "huella_original": "62ad4c8d386de8b005d36da60b2df611eb74d3cfc228be0d2049b9824d3ceca9"
   },
   {
    "qualname": "audit_mbbmd",
-   "huella_sin_docstring": "cd757e75dc74849bd5353c83de9622a102debb9b49dcb91040150c57bde683bb",
-   "docstring": "Manifestaciones por split, marcas de palabra y si se pueden ubicar en el texto (solo recuentos)."
+   "huella_canonica": "89b850fab114064b35cba59238f73be939f529a2324db6ed84c89155c50b81ff",
+   "huella_original": "d711f57ebb1fc97bce9301a92fe42d89ba633bd3b1e6ab1ffb2bf47881c03e61"
   },
   {
    "qualname": "audit_summary",
-   "huella_sin_docstring": "57ed7c808a60f9c5c95b41b0557c5ed2b86f50508f4f26410890e2bbda67b7f5",
-   "docstring": null
+   "huella_canonica": "5a4b9546ea9e9c7f4bf2a5c9babcb732e87f614f018fc76dcfccc323b76d84cd",
+   "huella_original": "b86a506c7563f92e916f990ef40340ec094c820faf6b4d9e92e1914deab21725"
   },
   {
    "qualname": "audit_wnc",
-   "huella_sin_docstring": "981561d94945758c7a506e02f78c88eb929e0b5d5bbfa6fdaa11264a4a13bdb4",
-   "docstring": "Recuentos, identidad X=R, mayúsculas, duplicados, solapes y relación con biased.full."
+   "huella_canonica": "1db50b7fbc81d99aa174a8cf6307a3231f7f8714dc9a031e2c4dfcbb3e2da236",
+   "huella_original": "f1426f4915bb864cfa2745cc84b900d55ac118e536b417a8147d3038a5dfb5ab"
   },
   {
    "qualname": "audit_xlsum",
-   "huella_sin_docstring": "70e9d929a9cc7f789a53844ed9ae021e2d8f5bdb1e972dd274023996cca77181",
-   "docstring": "Recuentos de artículos, IDs, campos vacíos y solapes entre splits."
+   "huella_canonica": "a02c347a8f4544455d4dfd3379aa30ef908f9a78fbb682fa0f2ac661c08a2510",
+   "huella_original": "9f462ce2c7d4ec6314e1880377950dc5c7dbfe3cdeee8784813bc42cc405d83b"
   },
   {
    "qualname": "autocast_for",
-   "huella_sin_docstring": "d61a107482c5592ea6ad8608cd51977fd7c20c7f02bd980768c57e34ec3f7dae",
-   "docstring": null
+   "huella_canonica": "c6eba42b4c6f844f9d7d5c7310cf12e722244c5b09390a05465a3f4e9e590493",
+   "huella_original": "787b7400842a7bcf41097e04529f2775867224c3de96cf56da3e0e76c6137585"
   },
   {
    "qualname": "b1_diagnostics",
-   "huella_sin_docstring": "883668ab978b381dd72ed2ba644c148c0c137bad6d531453c65b27521b0da242",
-   "docstring": "Disparadores de diagnóstico de D12h (no hay búsqueda automática: se reportan y decide el investigador)."
+   "huella_canonica": "b2e0d936a88d72ddaa21ede409bc4e16ed317991fb548db626eb57e039d7f61e",
+   "huella_original": "e07eca5a8c3c4dcaf3fbcc28983ea8490e8198d23f5785896e1430343cf5809b"
   },
   {
    "qualname": "b1_input",
-   "huella_sin_docstring": "0597048cdf754e8bc5dae193353b84e1c2e3148da062286756cbde63385a7ab1",
-   "docstring": "Vista de entrada de B1 (§3.3). unescape=False para corpus sin escape CSV (MBBMD, XL-Sum)."
+   "huella_canonica": "209e876c595dd3d12719b52d39d95ce405b42c6deabb720f892ac3a82cb98759",
+   "huella_original": "32ccba22be8848561a519a9a36844548a507151a6c49b2134ffac9bfeed6c1c2"
   },
   {
    "qualname": "b1_metrics",
-   "huella_sin_docstring": "4ab16077909a7b95d6c7dac983e72437d648b805eb4ed638b2915bc33d203a99",
-   "docstring": "Métricas de §4.2 para B1 a un umbral: macro-F1, P/R/F1 por clase, accuracy, matriz y, con scores, PR/ROC-AUC."
+   "huella_canonica": "74f4402bfdd3384dff471fd03ef367deccafb06ef35b0cbaeeec1f36816ad66c",
+   "huella_original": "1e04d203532871a22010ab165b80807611d72f0909c99d13b68999c1d297b89a"
   },
   {
    "qualname": "b5_summary",
-   "huella_sin_docstring": "b46205d75a09281c1b2aaf91362f0af525583a06d3546e4dca93c6c007036a64",
-   "docstring": "Estados y auditoría sobre todas las entradas; diagnósticos sobre las EDITED (BERTScore Y–R, sobre las no vacías)."
+   "huella_canonica": "9f231fac84734706f3d88ecdf230dd69f5b33ced1d37fca5622eaf4b0331c580",
+   "huella_original": "84e94687a65e228bb9fa5abf88f3a1e942451f5895f0c6729fdc19e38d99a331"
   },
   {
    "qualname": "b_fewshot",
-   "huella_sin_docstring": "eeb5c263e48b245e4e80b3adfdc612a0566ee3dc0a7a4bb00a16992356e943f9",
-   "docstring": null
+   "huella_canonica": "1b6ecd1a9b1d866db9568c2acdd5b396f3bf88449905df690505b3a192023a7f",
+   "huella_original": "95fafd345453b71264a2c67e25f4ef6a9056e166e0bc660e419ff08f65901f69"
   },
   {
    "qualname": "bertscore",
-   "huella_sin_docstring": "a026aaa600b0224112cc6595951b85149d0cdba0513b8d8cbb0b210ae38084aa",
-   "docstring": "BERTScore P, R y F1 de cada candidata frente a su referencia. Con la salida Y como candidata y X como referencia,\n    R baja si Y omite contenido de X y P si lo añade (diagnóstico, no decide). Solo textos no vacíos: bert-score falla\n    con \"\" en transformers 5, y §4.2 lo limita a salidas no vacías."
+   "huella_canonica": "62381c4c046fde33929b8fec9a653a739c1e0554f870e48deb6b5fd87822c5bb",
+   "huella_original": "55feb7f5f1cf06f1bb4dedfd5d8a6c9edee0d3d5b47eed103a21cc87bce927f9"
   },
   {
    "qualname": "bertscorer",
-   "huella_sin_docstring": "75db9895adad64478087513788813bf6b6189ee1da9079d0fc6175c330031820",
-   "docstring": "D27. En RoBERTa (inglés) el tokenizer se crea con add_prefix_space=True: bert-score lo pide en cada encode(), pero\n    transformers 5 lo ignora ahí y la primera palabra perdería su espacio inicial (comprobado en 3.5b)."
+   "huella_canonica": "f5854fa7070a4447e6ae21d46691a7d8a2bca6fe144eba088715b1ebcb642ce0",
+   "huella_original": "d7f5c5834776c32ee5b2401e1e7fb0945f35887b132f06c50c5110dc615aafab"
   },
   {
    "qualname": "binary_f1",
-   "huella_sin_docstring": "6da485009f81ef50979f9dee3eabe6f15f11f863d613133b7eb44097f295d46f",
-   "docstring": null
+   "huella_canonica": "540dcd06ba5a06f2bc353b1a2e8cba7b7e2cdbb98d88f823f09f7f871b95747e",
+   "huella_original": "5a64acf4fa8de8ddf5d7349cf097abb9504f02cf55d018f6fd6e28804033371d"
   },
   {
    "qualname": "bootstrap_diff",
-   "huella_sin_docstring": "9b4e530bf28f43161a382aad08769088d8c6046dbb807981823cb4b0eaec5911",
-   "docstring": "Diferencia A − B sobre los IDs con salida en ambos sistemas y los mismos remuestreos (D12d, D13c)."
+   "huella_canonica": "f3d9027bcd42cc8c1453182198fa9418f23b75873c84d18627ebeefcc1dfd98f",
+   "huella_original": "871d1ec0cc912e506d0f248a11e29e69806a2cce7cffd136939d7e26a8613299"
   },
   {
    "qualname": "bootstrap_metric",
-   "huella_sin_docstring": "643cee604b456f28a49fda18872df0d3b7eaf7a941e4e6bf9e74de5ee6641d07",
-   "docstring": "Métrica de un sistema sobre sus ítems con salida, con IC 95 % y cobertura (D12d, D13c)."
+   "huella_canonica": "2265a2a6fc1d03137406efc577d1dbd50432cda8784529b39d52c903f37a7c67",
+   "huella_original": "75ccb19ab2d23505c841a3ece6f5a4048752c219fe20cfed53a7c61875fae8f1"
   },
   {
    "qualname": "bootstrap_rate",
-   "huella_sin_docstring": "55e0d68a28a54076ced19f3315e3edd3c426c6e70c1ced2497e8645fea9f1c31",
-   "docstring": "Tasa (fallo, rechazo, abstención, cobertura…) sobre todas las entradas, con IC (D13c)."
+   "huella_canonica": "ed48381318c363d34b0f0a2e80f0a9107817bb861d4c66c50f220e708b79cb3b",
+   "huella_original": "9e0e7a1a1a6313e7fd6e16ede048e45b53493a029f5ae6d4d59d4541ed1d2fe3"
   },
   {
    "qualname": "box",
-   "huella_sin_docstring": "c28ada2630f276ccdcfbdd9589199f41dd297fe361d33f1bc12604a10be28e8e",
-   "docstring": "Caja redondeada con título y detalle, borde del color del componente."
+   "huella_canonica": "9967433ecfb09e0e30d8b22e6333d7a44c8925b1d8a78a41902ce815be639a5e",
+   "huella_original": "6c47717fa7ae7d019dd8c0e64d195483599a1b51c2904d13b1704b2ce16e7d9e"
   },
   {
    "qualname": "build_agent_prompt",
-   "huella_sin_docstring": "43c8f0f85754757fc4ee5f49fe9ca1d8f3c4f5710d1e2cd1398d67f4d643b438",
-   "docstring": "Prompt completo y determinista: cabecera + extracto de la guía 2.0 + oraciones + formato. Ronda 1: items con\n    sample_id y x (blind: test, todas las oraciones, sin T1/T2 y con candidatas; si no, el formato del piloto).\n    Ronda 2: además marcas_finales, ref_libre_rechazada y nota."
+   "huella_canonica": "2e36cffde2d452b6c7015332a552e9b56b27bf1ea562f4c28a927048cfc9273a",
+   "huella_original": "fb00c0fec345b0ab9e3579a4a715bf08b208f22458508f9b3d58345e54881df1"
   },
   {
    "qualname": "build_annotation_book",
-   "huella_sin_docstring": "fd62332d59668d86f3629c3fd4074f4e78e84cfb573d4b8c74cdd73c81e0d010",
-   "docstring": "Crea el libro (nunca sobrescribe): una hoja por tarea, X e IDs bloqueados, listas si/no, filas que no aplican\n    en gris y vista previa del borrado con fórmulas de Microsoft 365 (D12m)."
+   "huella_canonica": "5a973fd2ebf8f62a9cc1cfbdbc1e75d69abc10fd877fa550ac50039cf5a02f6c",
+   "huella_original": "22e2ea1fda913f0cf920bf2aeac6ca2d86581811095500736748fd6c7d18b1b2"
   },
   {
    "qualname": "build_blind_book",
-   "huella_sin_docstring": "ee9b65553571dd01c4b3cc9462f830c5ee8722e3054c60d2ab5c91f290b8aa41",
-   "docstring": "Libro 1 (nunca sobrescribe): T1 y T2 como en 4.1e; C_control con la marca de control por fórmula y vista\n    previa de las marcas propias."
+   "huella_canonica": "63c279135e1998caba5ecb882cadcd171a44dbedb91450e2020b28dff4c83114",
+   "huella_original": "b31d7d74c0a50f51895f6d498b5c6f6c2c123c3558cee16d34e74c196f5bc3c2"
   },
   {
    "qualname": "build_messages",
-   "huella_sin_docstring": "fd15c6a628c5fe3373a311d9b2be13c482c261969287cd543ce48cbb77e7916a",
-   "docstring": "Chat de Qwen: sistema, ejemplos (usuario/asistente con la misma representación) y la oración X."
+   "huella_canonica": "056ff89d4fa810d13cacd88e1a5554bfe1ee68dddee7dd6fd7dbcc25c7ee87b8",
+   "huella_original": "23557298790077151b1c52cb6ec09ccdc0747ac89b51654bd47ebdc0c2e0d1f6"
   },
   {
    "qualname": "build_round2_book",
-   "huella_sin_docstring": "239c4767a390398feda0b14476ba835ef859263de45ae4801e57194e7ce9e41f",
-   "docstring": "Libro de la ronda 2 (nunca sobrescribe): todo bloqueado salvo libre_vale, ref_libre_investigador (copia de X)\n    y notas."
+   "huella_canonica": "b4040ab725c0fefe8955d1422b38d19aa05239a2dd4b0756622b218af102e906",
+   "huella_original": "c1ea23e8fb2170410f20c76e388122f7bd7a2cce0b5975a2205793c2586d60ad"
   },
   {
    "qualname": "build_story_groups",
-   "huella_sin_docstring": "2bcf9859f87710bd00a02f912673cab7ab29245a74cecc38a0bdbf2b7b748f98",
-   "docstring": "Grupos de noticia en val ∪ test (unión de vínculos val→test y test→test).\n    5-gramas «raros» = presentes en ≤ 5 artículos de todo el corpus. Devuelve (grupo por artículo,\n    artículos de val vinculados a test, artículos de test vinculados entre sí)."
+   "huella_canonica": "1af64d4677587b6d9722b2d8ddb3f8197db6798f7b200a3a5ff52b7e7662946f",
+   "huella_original": "91efd285b5455c823de380a4d7f340b940d00af7ed665610aa4eff5b3cbc5681"
   },
   {
    "qualname": "build_story_groups.<locals>.find",
-   "huella_sin_docstring": "bfcf5f2d09b8b6819ab9acb05f7d74dc3762e779adfe1f39c8faa7579ed3a101",
-   "docstring": null
+   "huella_canonica": "e19548ca581b71d0732e015b0ef886de947d750e08544a756ab1c84b36560c57",
+   "huella_original": "e3aee0f7ee72fa94e80705cf5b505e5f945e42ec876c857d4bbd1c3246fe567b"
   },
   {
    "qualname": "build_validation_book",
-   "huella_sin_docstring": "73d1425590a583583fa6f11daceeacf139dd9bbcf5a65bf709dc3c7f4e87f7be",
-   "docstring": "Libro 2 (nunca sobrescribe): X, IDs, marcas y ref_libre del agente bloqueadas; ok_n, falta, T4 y libre_vale\n    con lista si/no y sin valor; vista previa con las marcas aceptadas + añadidas. Casillas sin objeto, bloqueadas."
+   "huella_canonica": "8419f0ad62e66cf2e84f6e16462a731e8f4bb4ad0a71999052423893354af11d",
+   "huella_original": "b7ca48228107fbc62e995073d55e4823bbbbf834543239a626773f815488d579"
   },
   {
    "qualname": "by_language",
-   "huella_sin_docstring": "0b673e4d92b4a20565695b3de9b1c64a58ae1c1190acf4454ca02ab29d99f80a",
-   "docstring": "Diagnóstico por idioma (nunca para fijar umbrales, D12e)."
+   "huella_canonica": "42389bb2c5317b27d188047f2001d9c5f4318da554eb9c6f929c29c348c297d0",
+   "huella_original": "62836af55302316044103aa7be1cadc23b1bbeb00010d9c52bf1492c9d4135c4"
   },
   {
    "qualname": "c_budget",
-   "huella_sin_docstring": "1074f28d89ec63970b1f9314a5ec1e41a1503e5e73d5d6767ff4686220514d33",
-   "docstring": "max_new_tokens: el doble de los tokens de X más margen; quedarse sin presupuesto es un fallo (truncated)."
+   "huella_canonica": "570636c3694edf271117dc034134f43215fe606da1bb9e68f64bd3ee98412eeb",
+   "huella_original": "625b7d512dce67b4d97da71b7313f771982d83a910999319170a591b974972cb"
   },
   {
    "qualname": "c_fewshot",
-   "huella_sin_docstring": "d2640b54fc81f2d45c729f2a8250f07989a982816c6ef1764e2c62538a7534e6",
-   "docstring": "Los mismos k ejemplos que B, adaptados al formato de C: (X, referencia humana R de WNC) (§2.3)."
+   "huella_canonica": "778a1232a7a03485f691fe2c5c793582c82bc14c5cd04a539d540df5d6a7c2c9",
+   "huella_original": "7ef169c67be59bd71c0fe96546c813cd583e9a2796bb878107d8c4b817faeef6"
   },
   {
    "qualname": "c_messages",
-   "huella_sin_docstring": "98ff89df7793ebe1d6ca82b707b155b9ff37e7722ec1012aeb5356b891cdc845",
-   "docstring": null
+   "huella_canonica": "76ad65adec61a03e48f42195ca4c7f9ec0faee2ba0d8f3a6cd745cc74607889c",
+   "huella_original": "ab439dfc0f4118b015fa8fb880119003e09f5788c7fd10911d5c59430f19f2b6"
   },
   {
    "qualname": "c_prompt_text",
-   "huella_sin_docstring": "4153ecc89075ffe0339357394835542e227aa5c40d49895e77a2f25797c4d515",
-   "docstring": null
+   "huella_canonica": "16b7abcaf9b64f25ee0c02dd4a03c092c81f7d1cf6eb397e639daea4b9e394fc",
+   "huella_original": "3024d641c782b64f97f17fcb273239301f5c2e303e5b58a5d7eb0a51bda57031"
   },
   {
    "qualname": "candidate_messages",
-   "huella_sin_docstring": "1d06d132daae72b48121446de4d28e86b5ad3ce5ba9d35f590635f4bc8feb0c3",
-   "docstring": "Candidatas (test): copia literal, en orden, sin solaparse entre sí ni con las marcas, como máximo\n    MAX_MARKS_AND_CANDIDATES entre todo, y las mismas reglas de T3 que una marca (nunca comillas, cifras ni\n    negaciones), porque el investigador puede elegirlas."
+   "huella_canonica": "4ab2cbfbb5c34b6d18d8c649c3e3cc7564f6989778fd8f422f55943120ad2cf5",
+   "huella_original": "657901d3e9945bbabb96655ad75b93679e9c2cad24843d6158134e06835dcf82"
   },
   {
    "qualname": "cell_text",
-   "huella_sin_docstring": "e306cfeb8b73471bd10135a6b0a4e16cef3e3a3f1039e77617ce0e2c16532967",
-   "docstring": "Texto de una celda tal como quedó en el libro (vacía → \"\")."
+   "huella_canonica": "563aab6e217a355efe4b7d9d4129a9a324c0f15a176fd4af628e3974d4a1a0db",
+   "huella_original": "6c92abdde82a7ac6174fae81b1cfac59ef08da81b65562a8ff979a43d04cf840"
   },
   {
    "qualname": "check_actions",
-   "huella_sin_docstring": "c1c439490255b55892295d8ffdc73390e3ed459518f1bcefe0d036ec42efc054",
-   "docstring": "Validación sin reparar: exactamente la plantilla (acciones válidas, forzados y EOS final). None = válida."
+   "huella_canonica": "f5fe2c09fe1010ce850faefec355588f83f9a364efbe2328eb9a02f306a16454",
+   "huella_original": "cd4d0254e0f84f9dbe03d0dc4fe764d6cdfec0b86c25bbe6e2b714b9269f5d6e"
   },
   {
    "qualname": "check_annotation",
-   "huella_sin_docstring": "047df7e60f87f0077aa43ea64f42360fbdcf0c6e0eca2dfe3082f295757c4aef",
-   "docstring": "Valida una oración (campos de las cuatro hojas) y deriva caso y referencias (D12m). ERROR se corrige antes de\n    congelar; AVISO se revisa; PENDIENTE indica tareas sin hacer."
+   "huella_canonica": "1d0f824c77967f8e6a26072bd0d5232842ebb44ad81efa942c3d923c0874103a",
+   "huella_original": "766cf88b8c194ef37dfb4e425b5e0c2a50fcee147c970151a78149a1b958d94e"
   },
   {
    "qualname": "check_marks_and_free",
-   "huella_sin_docstring": "eb8089a0edf71a0d88c30852e49ac7cd967e1eb99dad10c94580b704ad0f38fd",
-   "docstring": "Reglas de 4.1e para unas marcas y una ref_libre (T4 = no salvo que se indique). Devuelve (nivel, mensaje)."
+   "huella_canonica": "ee9bc2cb60d14ac0ef232cb99066abecdf420b88abd9be3fc1d8096a21ef0a16",
+   "huella_original": "700998e257a68b77e85160c5e3402df4c4924b295b74276f18db2d762cad1926"
   },
   {
    "qualname": "check_proposal",
-   "huella_sin_docstring": "9ede2407172daab04c07f9cdc2b25b345d26fb0adf50917d12316d2419a862a0",
-   "docstring": "Comprueba una propuesta de la ronda 1 con las reglas de 4.1e y las del agente: copia literal (subcadena exacta,\n    para la vista previa de Excel), sin solapes y en orden; ref_libre vacía si no hay marcas; candidatas si las hay."
+   "huella_canonica": "45f067ef13e935885b7f9dc310f92fc618e3a6be731659a26e12d562e6acfe49",
+   "huella_original": "9d824fa0354252f66c134b6bbaeaabcb9585e78128d6b1d6b6471b329a986fa5"
   },
   {
    "qualname": "choose_tau",
-   "huella_sin_docstring": "75a0eee433fd9d9795317a04cec7f06417cf95a7ec678d0f34437f6a794b1b14",
-   "docstring": "τ global sobre P(DELETE) que maximiza el edit-F1 micro (D12k: dónde se edita; criterio elegido por el\n    investigador el 2026-12-03, antes de ver resultados) en los 684 pares de dev, rejilla\n    0,01–0,99 (D12j); empate → el más cercano a 0,50. Los FAILED no cuentan (D13c); se informa cuántos hay."
+   "huella_canonica": "7f91a699d1b66b351e9b2a7dbfa696eaad46a43753df9ac2d92544de84a0775e",
+   "huella_original": "efb5b5b9944f6781f74741d6c205b5414c0da4aaa0bfffa7e0f7a3e05487621c"
   },
   {
    "qualname": "choose_threshold",
-   "huella_sin_docstring": "1e215af4d94b4add681d9fca54cccb60fdae0e184639cde7cfe45b0f3acd0d73",
-   "docstring": "D12e: umbral global que maximiza el macro-F1 agregado de dev (empate → el más cercano a 0,50); se adopta solo\n    si en dev_test (sin los 13 solapados) mejora el macro-F1 a 0,50 en al menos 0,01; si no, 0,50."
+   "huella_canonica": "be37b6e36068daca9d8deadb792f32bdc6d8fc2f3b887493f053a424097ee066",
+   "huella_original": "1d0fc9271be691d0e3316e02141e3e93d6e13ab2d735ae033918949e9976501f"
   },
   {
    "qualname": "ci_point",
-   "huella_sin_docstring": "7b807f1fc151707bcadbb4c9e4ed01a5295f65afa2248b8872b05a4fd09b4200",
-   "docstring": "Punto (estimación) con su IC 95 % como barra horizontal, en la fila `y`."
+   "huella_canonica": "bf170f4f355e88d6e208070ce622634d97f6251996cc97bf8dcec8bff81f4e46",
+   "huella_original": "2a102fe5486124b4b04605ae870ea8bd28256e8bc030b2cfa06841c9c754046c"
   },
   {
    "qualname": "ci_stats",
-   "huella_sin_docstring": "23a000bf48ed538815b73df568bf854b8b7bdf6a9fe4b1216a9ba35f0c594381",
-   "docstring": "Estimación finalize(Σ estadísticas) e IC percentil 95 % con los pesos de remuestreo (réplicas 0/0 aparte)."
+   "huella_canonica": "4d82cf661c6395edf208fa9c114e222788b91ea5cc3fb53f14a6d81e80f1ea43",
+   "huella_original": "36e6eced0ae7a8a6b4d7c507eed7718a4daec5aeb901d2a4bcecfed1de76ae82"
   },
   {
    "qualname": "ci_stats_diff",
-   "huella_sin_docstring": "a7be99a6f64da44c7c3ebecb2957dcfebdf3882542aed2cb894c4bf2421612da",
-   "docstring": "Diferencia pareada finalize(A) − finalize(B) con los mismos remuestreos."
+   "huella_canonica": "a9970d4bd5b83d1c91ce8040446b28ace9ffc5b3badcef7d6ac08863e5fbb8c8",
+   "huella_original": "5774a4332a73602a337bea6f592650c1618d4228feed6dd4d5f1ff6a166da274"
   },
   {
    "qualname": "class_stats",
-   "huella_sin_docstring": "3b54502388db222744ee94c4f6d9f162d9e875b395ab1c17d583b40dcbd8b201",
-   "docstring": null
+   "huella_canonica": "18ebbff3993409327f631a26c97cae7809ef56f5fcdcc9b568ddc410e41ecf5a",
+   "huella_original": "1c99eeff22f57c181c3dd0519742c3b49fe5d97643f3b269462a545c84be84ed"
   },
   {
    "qualname": "classify_output",
-   "huella_sin_docstring": "4b24bc856ac266b5ed4e0c654833bb0504cf29246e72d3a543467aac41c9580c",
-   "docstring": "Estado de salida (D13a): null = FAILED, \"\" = EMPTY, Y idéntica a X byte a byte = INTACT; si no, EDITED."
+   "huella_canonica": "b186d6cb2a67075489bd735299c9e906b2480401c249f523ed0e6882b0b70d3c",
+   "huella_original": "3b055ccc28481cf1bc2041dd95e80819cba1e550b31225e78506bb6a7c4792b3"
   },
   {
    "qualname": "clean_generation_config",
-   "huella_sin_docstring": "6e4a19f498df3d3a30179c2d8082bff039a2ee41e23034c30ebda8525c9cafef",
-   "docstring": "Sustituye la configuración de generación del checkpoint (Qwen trae muestreo y repetition_penalty = 1.05) por una\n    limpia, para que generate() no herede nada al combinarla con la de la llamada. Devuelve la original (registro)."
+   "huella_canonica": "4617faf9b1cfeb4b1afde044dc737c8514ed334197801299bea2eb211edc722f",
+   "huella_original": "01645a0438495f7ce4f6c2196f1931e8380692f067331b6953245f90a34f83f4"
   },
   {
    "qualname": "cluster_weights",
-   "huella_sin_docstring": "85140033016797de6d72c89b86d8b7d0c0524a67a1337cd10b87b4dc0a6eb054",
-   "docstring": "Pesos de remuestreo (n_boot × n_ítems): cada réplica sortea clústeres con reemplazo y cada ítem hereda las\n    veces que salió su clúster. Se calculan una vez por conjunto y se reutilizan para A, B y C (pareado)."
+   "huella_canonica": "b44908748d478cb2d6a39da91dc03565170a2aded4615dc76fff0fa905804021",
+   "huella_original": "fc7131abd344de2614fa5c2dca79d0ee46e787fa5114c8abb6775ed3e65e8305"
   },
   {
    "qualname": "code_digest",
-   "huella_sin_docstring": "a49abb2ec2bdfd17cebcc0101e9e1bfdc8c42c37208cd5fe36fd532ef5a27a5d",
-   "docstring": "Resumen determinista de un objeto de código (bytecode, nombres y constantes, recursivo en funciones anidadas)."
+   "huella_canonica": "cf951603d3df72b009699df5f062bf3fcce600d2b7af3b31c414759378f1b66c",
+   "huella_original": "7699f7fcad59e1a71c95259f119a5af0b67a8d3914c6ae327751953c94a53e8d"
   },
   {
    "qualname": "code_fingerprint",
-   "huella_sin_docstring": "049aee3a18871b3b152fda96385dcd8fb3cf698222df66e80f6b0790d6fb950d",
-   "docstring": "Huella del código y las constantes de las que depende un artefacto (clave de compatibilidad)."
+   "huella_canonica": "370ee3355f637026fcf02eff79df6631f4e52ddf4a0c6963cd821b083e5b5c65",
+   "huella_original": "60edcb303efaadb86fae613c1b77b01e4a523c3fe4cf64b962eca110c638f6c0"
   },
   {
    "qualname": "color_of",
-   "huella_sin_docstring": "420df7eadbb278ae488578c4c5d7301bdfbb9378f331c9599aa298de112a7c37",
-   "docstring": "Color de un sistema; la identidad y los baselines van en gris neutro."
+   "huella_canonica": "4584d1b8e81c31cbc0d41155176718255e08529f7d6e5fdea73e2e45e8af70db",
+   "huella_original": "a53d2e78f808f578a0a938bf2a3604b011a6febf06546734fa750661dbfa9837"
   },
   {
    "qualname": "comma",
-   "huella_sin_docstring": "e86466a739027f2056d3fd74a686f76c4b8662c9cbd7ca6a7ada4428a309aecb",
-   "docstring": "Número con `digits` decimales y coma decimal (texto del informe en español)."
+   "huella_canonica": "0a9d71f7429840d5c8f908e3235e85b5b2b4d4723a2dc773a1da2c303fd6e8d4",
+   "huella_original": "8cbea6dc34994f6f1b91b7f620d30dd676efb5dd8d4f4970b6966d67264c91e9"
   },
   {
    "qualname": "complete_audit",
-   "huella_sin_docstring": "789403c422d3032766eeede024489681d19c0e4df0b24aa24a35588034b20c28",
-   "docstring": "Control 3 (argmax del NLI, solo si falta la decisión) y salida auditada según la tabla de §2.4."
+   "huella_canonica": "58ba95c60e98f7ea1c0b2bd1f47e5c1efa57ea1b603dd9c88210a50047c085b3",
+   "huella_original": "4c9434a96e510fa160b5564fc24f341f23a6521179decd9dc00fde77dbfa5b32"
   },
   {
    "qualname": "container_limits",
-   "huella_sin_docstring": "2af217160259d24af5bca8b3f40fbdae2902c77995788b88297157f99e9b94c0",
-   "docstring": "CPU y RAM asignadas al contenedor según cgroup v2 ('n/d' si no hay límite o no aplica)."
+   "huella_canonica": "dd2885877b82d18029982e0877a24fa2da02f5ca707ff3bbc0251c97875b3817",
+   "huella_original": "3c565ec9515b188447548c9907b53133dd9a814f6bd0c3cae0a439baf672d7a9"
   },
   {
    "qualname": "control_flags",
-   "huella_sin_docstring": "8e36c4e1e347f7456c994aa3deab1ea8163bdf0f718c06e97097a16b2e6da96f",
-   "docstring": "Filas de control: ★ con T1 = T2 = si, las CONTROL_MAX primeras (la misma regla que la fórmula)."
+   "huella_canonica": "9511fe68f9852a8eabab83fc30bb5536020c1db5216caa672a52737602c24d88",
+   "huella_original": "339682e1f23551fba38d9eb0abc6d53018b648f1236244ef75cce9b03bd44fe2"
   },
   {
    "qualname": "control_metrics",
-   "huella_sin_docstring": "3fb7160c4e6d63b6d3e5a5a330cafefa81cf0284b6e33ffa4b400d8ab0473e53",
-   "docstring": "Control de anclaje (guía 2.0 §9): F1 micro de unidades marcadas (control frente a final y frente a la\n    propuesta; el control hace de referencia) y % de unidades de X borradas (control frente a final)."
+   "huella_canonica": "e52ec0978aadfb7c428eb9263c6c63363274499f01146564c147bb90788987ec",
+   "huella_original": "5066463d0d2318a123f86ce8372dd64a7e85db69f08f7dba23586f06ca0a26c6"
   },
   {
    "qualname": "corpus_metric",
-   "huella_sin_docstring": "8be1d0e26ecd17b830f2a130acd0fe613c0380e3760b3983fe9c7d2430897774",
-   "docstring": "Valor de corpus sobre los ítems con salida (D13c)."
+   "huella_canonica": "0af005b7ad7d1b8d3b7165b5b4cced7fdf3aec7b36bb9b10693768fb4c2b20cb",
+   "huella_original": "090cccdb92f3e78a69bc12fb545ff14773fd60e3ec3306e0688c4cfc351606bd"
   },
   {
    "qualname": "count_embeddings",
-   "huella_sin_docstring": "d314556346cc942895271d4562645f1bbb1ff3bb53c4ad3da5c2e761de9cd447",
-   "docstring": "Número de formas de incrustar 'sub' como subsecuencia de 'seq' (hasta 'cap')."
+   "huella_canonica": "5196fe9e10e3bf11030ccb93c22f03d88b560ab5a61c6a232a113d82ca353df8",
+   "huella_original": "5ffd4278e9d432b46ce92319d553325a95f42b792963a51b301c918a19419456"
   },
   {
    "qualname": "d_alignment",
-   "huella_sin_docstring": "8bc89337219d546b1db75b4fa40db2026e93c2f5a2f27858c570082b484c4293",
-   "docstring": "Conteo de las D del sistema por posición relativa a las D de la referencia (como 4.2g)."
+   "huella_canonica": "3afb5431ba495eea59fedbad15efba6b45682d2afb020f7c71b1826a26fdb310",
+   "huella_original": "f8f5b7ca1037505840d6d8bcbdce68dc4fa5b4b021807725d200b8d2dcce6bbb"
   },
   {
    "qualname": "delete_marked",
-   "huella_sin_docstring": "a603bf34da7a60931e7b0ded46ed8b1e5623b5452d312e5fa29b800d5316f43d",
-   "docstring": "Borra de X las unidades completas de cada marca (primera aparición libre, de izquierda a derecha) con la misma\n    reconstrucción que A y B (2.1a). Devuelve la referencia por borrado y, por marca, sus posiciones o None."
+   "huella_canonica": "c5c2213ffff208dd519f20c2ada9af27d2c7f12cbf1e08ec4d27c04aa4322731",
+   "huella_original": "071bd76beb44c3cbdd896cd521647dd31aa3a9aabfca5a6f6969c74fe7d224e1"
   },
   {
    "qualname": "deletion_mask",
-   "huella_sin_docstring": "5cdab0fadea55533f8719fb4b443bc8147e759025ce70f3deb37e2065de7337a",
-   "docstring": "Máscara K/D por emparejamiento voraz desde la izquierda; None si R no es subsecuencia de X."
+   "huella_canonica": "82bf1cdd78f0a77a85bc5f384392db3d675e713436887aa382042b5c6a6c5170",
+   "huella_original": "44d8b9abc9a07487b2f4b3e9f48579f3ed35be47b22858826b7fe1f9793e2ac7"
   },
   {
    "qualname": "deterministic_audit",
-   "huella_sin_docstring": "dd9743ea1809d9c6b49ab68c1a4b412d115283c5ac008a30cc2383b5969e4297",
-   "docstring": "Controles 1–2 de B5 (§2.4). `audit_status` queda None cuando la decisión corresponde al NLI (E08)."
+   "huella_canonica": "e0533a072b8dfd94994b15b32abd1ecee1bdb7e69bf985b47f3f37f7f83f7970",
+   "huella_original": "5c8809a9388219106c0068e9df6c5e160709c026815acfabd4449389334f0377"
   },
   {
    "qualname": "dev_metrics",
-   "huella_sin_docstring": "e6ae4ae4a3400e7526256981f2d7f8c3c36e0a6301f2444601558509dc3efc1f",
-   "docstring": "Métricas de E03 (D12k) de un sistema sobre las oraciones, con estados y fallos (D13a, D13c)."
+   "huella_canonica": "56b929c33271d7f4619964cd221d977b3f0de239e3b321ac9247f7afd191faad",
+   "huella_original": "7da3a9b222572d8ef5caf4550618b70a6613cd4ca542ab5371b49a7f78bcffb9"
   },
   {
    "qualname": "digest_file",
-   "huella_sin_docstring": "712a49f0878c5d361d97205f19782ea7c34509e3892ace03a17713f9b9fb7156",
-   "docstring": "Checksum del archivo con el algoritmo pedido: 'git_blob', 'sha256' o 'md5'."
+   "huella_canonica": "a0901124eb0bfdb06593acd1cb75ef0cec857ddc9dd7aecd3527ecadb8e38b7b",
+   "huella_original": "e9aee5239b5cb44e26651b13d96781cbb035c6f70b37f7cfe1370e0f0ff0b1c7"
   },
   {
    "qualname": "distinctive_words",
-   "huella_sin_docstring": "ff59a7a11a659bb6a11bce83081802d7b51d19df600c0820228a4ccd0f5042a1",
-   "docstring": "Palabras más asociadas a cada clase por log-odds con suavizado +1 (minúsculas, frecuencia mínima)."
+   "huella_canonica": "d977294facbe4fb794a51d33607ca8a2f14d6fd500f30cf4cd5b3e66cc68bbce",
+   "huella_original": "bbf720fd94894a45b8746a01964d8ccf02ecf96030c3fe675e769877df7a5e76"
   },
   {
    "qualname": "download_file",
-   "huella_sin_docstring": "7b95359d89ba628148f5ac56422432123faa143f9a9fb5574dcb7b240cbb392d",
-   "docstring": "Descarga a un temporal y lo renombra al terminar: nunca queda un archivo a medias con el nombre final.\n    Ante 429/5xx reintenta si la espera pedida es corta; si no, falla con la hora a la que conviene reintentar."
+   "huella_canonica": "e23322c1426a1adc9cef8ac8c638a9c2765b984eba3f8afb643c5b4c0acd9f5d",
+   "huella_original": "6dfee61e3f895e3467754b32c83716bda9ec2b0651b428b85fdc0e2bdab13f34"
   },
   {
    "qualname": "draw_random_numbers",
-   "huella_sin_docstring": "2a888075364bc0b2caef080a5556333d4ad6e90be7fc5c1b9bc45b55c7f8b4f3",
-   "docstring": "Saca un número de cada generador; sirve para comprobar la reproducibilidad."
+   "huella_canonica": "c5372a963467d0cdc60fc124ba56aa1c65cdaaa8356c3bdfa2529b1e4674e8cf",
+   "huella_original": "96147e677c246cff6e1e90e6c206b5c4ebc910942528d5d905bff6994880f9f1"
   },
   {
    "qualname": "draw_xlsum_sample",
-   "huella_sin_docstring": "71af339f1d09bbb5ae79a788f4b265e0132693b506a3f407f3ace03f9f5f7d1f",
-   "docstring": "B1 congelado (fp32, umbral de E07) sobre las candidatas, muestreo de D12b y artefactos en out_dir:\n    rutas de B1 de todas las candidatas, la muestra con estratos y pesos (para el análisis), los IDs en el orden del libro\n    sin la ruta (entrada de la anotación) y la congelación. No imprime textos ni rutas por oración."
+   "huella_canonica": "a0de0acf02cd4c1599e8ba7e4303968c4a917405145ca08d3532ba5b4ae7ba2b",
+   "huella_original": "4456952bd54338121f4aec9d74d748f8cf42248789901b7d419a7a90c625e356"
   },
   {
    "qualname": "drop_last_word",
-   "huella_sin_docstring": "cfd0712da2415c10c880f0b6f50dc575471b25379438f432e47819b03f85216d",
-   "docstring": "Sistema de prueba: borra la última unidad léxica (reconstrucción R1)."
+   "huella_canonica": "724a327e7231622f7c4ba7f9f032f0496de481b429604142a1f0400b729de8c9",
+   "huella_original": "1405bd0ba049527e2b9c214120fea17566732e70b83cf6b75b66806ca2244d29"
   },
   {
    "qualname": "edit_analysis",
-   "huella_sin_docstring": "746b2e840c27838230e38e101efdca4acfa53f5ce475c117f8a879d4cd067329",
-   "docstring": "Ediciones de X→Z: posiciones léxicas de X no conservadas (borradas o sustituidas), unidades léxicas\n    insertadas en Z y unidades de solo puntuación editadas (estas últimas se reportan aparte)."
+   "huella_canonica": "506e939858ff6af2beceeecb58bc6bda3f40ec872c541020ecd2a7c8450e41e2",
+   "huella_original": "a306d2317b998cbffbba50d803f5640adb3e5954d1612aab9dd99e9103de2e5a"
   },
   {
    "qualname": "edit_distance",
-   "huella_sin_docstring": "6a02744e6ded668c2a5150774cf3bd6a8105ee141e81312a6aa281de817616cf",
-   "docstring": "D28: Levenshtein sobre las unidades de métricas de 4.1a (casefold) dividido por máx(|X|, |Y|): 0 = sin cambios,\n    1 = todo cambiado (una salida vacía da 1). Mide intensidad de edición, no fidelidad. FAILED (y = None) → None."
+   "huella_canonica": "4dda54709cd51b1850556a93cf34cc14fa03b8ec4673b03d7d442ac953b5bde9",
+   "huella_original": "c61e441e1890e96b613b5eb5f82a6262ea8506d4d8ebd83741e6514c10fc1340"
   },
   {
    "qualname": "edit_type",
-   "huella_sin_docstring": "43d8ff5fbf09b6eae6e356910e1f9f47f6120cf56afe7752ef1013b6fbdc764d",
-   "docstring": "Clase descriptiva de la edición X→R sobre unidades léxicas."
+   "huella_canonica": "20650d0862c950da3acd1674b8e55f1314ab5bc2c0a1478bd8488e453cf88c1a",
+   "huella_original": "5fe0d737b8822f8ef9e033fa51cefc5af382bc0dd82665472ee30aeea4b8ed96"
   },
   {
    "qualname": "encode",
-   "huella_sin_docstring": "d5c2330e64c98bd2cc499a0479427b7561827f0284ce6a0ae1e309359bd778b2",
-   "docstring": null
+   "huella_canonica": "da02cce6ed65df0f151294b36d55d38bbe6f7db7503c87d34767694cc916081f",
+   "huella_original": "33eb8eb951ce95cf3c5337c4bfbd5d3d36afd0341923d7fbaf8ef435b0f796bd"
   },
   {
    "qualname": "encode_prompt",
-   "huella_sin_docstring": "6b430b03718906e9a8921cbf8dcd0f7c6354be75ca6dd9d38018fec06004d178",
-   "docstring": null
+   "huella_canonica": "7278f95f514605d0cf4766ee5594076958a1bd14a652aa67f404f8b90a49c0ef",
+   "huella_original": "2d57570826ae871672833b0b0324329185420e5c20dc0d7ae5dd273c7f6594b6"
   },
   {
    "qualname": "escape_variant",
-   "huella_sin_docstring": "c3ea47c3ed20232f4d3ebb53cf80b9900c9d0f5b992a5e5e41527df24ceff8ea",
-   "docstring": "V1: envuelta en comillas con todas las internas dobladas (escape CSV); V2: envuelta sin ese patrón."
+   "huella_canonica": "f04c5eafa51c607877a08b6e8080b43c91ecb7066748fa928b9b0e550ed4795f",
+   "huella_original": "a0e885b7c73075ab8558c6c51a2d41cb4299d92593bfc70477c4d6d1ad90aaba"
   },
   {
    "qualname": "fetch_source",
-   "huella_sin_docstring": "ae5288dac79db0287a491f3cc5aedc5c8724173df651f4783f356964eaa1e6f4",
-   "docstring": "Descarga y verifica una fuente (o la reutiliza). El manifiesto se escribe al final, solo si todo coincide."
+   "huella_canonica": "cb9ec7b382471c8329fa0aa21a3858b67d57e668033fd69eeef1e83e54b0a093",
+   "huella_original": "60f5c75b7b23be2199fa605fd5e1aaa5dfeda7990454f68b657072f1f3559d95"
   },
   {
    "qualname": "fewshot_examples",
-   "huella_sin_docstring": "46f4fbb94e0e3952d2ad358f675572b8c60e2acf784612e9ea422da130e1e45c",
-   "docstring": "Primeros k de dev_fewshot (E03): X y su máscara de WNC (pares compatibles y no ambiguos)."
+   "huella_canonica": "7ed8710faf90ab9753172601672e7f8746fb047504e1f6415755ccc62bdda10f",
+   "huella_original": "8152fcb60620978f60bba9231e0761ff497da540a240d954ca950f73b1c528b8"
   },
   {
    "qualname": "fill_sheet",
-   "huella_sin_docstring": "b1c4287f958d38c97c0626bcb178e4e97a1223a5f4af4f9abc8a1c796488391f",
-   "docstring": "Escribe una hoja de datos: valores, fórmulas matriciales, bloqueo, listas si/no y ayuda en los encabezados."
+   "huella_canonica": "70f56c8cd7485f2f5ff117b046610dde2c1cfbbc294a5c934503058556a04b40",
+   "huella_original": "efbe8aac65c6160f80082aa6354077ac40dc626037ca879c8944bc6e4f168d4e"
   },
   {
    "qualname": "fit_baselines",
-   "huella_sin_docstring": "ad54818ebb52f0ca58580573608357848e9895b2cda8501c105f9c013b521b69",
-   "docstring": "D07: clase mayoritaria de train (score constante) y TF-IDF de caracteres + regresión logística, solo con train.\n    scikit-learn 1.6.1 pasa a SciPy 1.18 una opción que ya no existe (`iprint`): se silencia solo ese aviso."
+   "huella_canonica": "c291fe20bf7a3350b463e724548df95b00fd79c024f7c28bf7c3f5f6d3e94f65",
+   "huella_original": "e8d9e0dec8a7f6da2cbc819b8a9028f50f6e3e634a52f8d33d84286df8ac5f24"
   },
   {
    "qualname": "flow_outputs",
-   "huella_sin_docstring": "0a4f00203754af7349c164859c6c276b143d7fc08241b54338b453869bedcf28",
-   "docstring": "Salidas de un bloque: A por lotes (τ congelado), B (F1, k de E07) y C (k de E07) con el Qwen de 3.1c, lote 1."
+   "huella_canonica": "8df09f3b9b65d20988426fcadc763c5cd1067a10104c53582942f69b6d40273f",
+   "huella_original": "a4f3b06ce7414d43474d73e6de4153259c813b6d5b9659557c92b723cc94d94f"
   },
   {
    "qualname": "fmt",
-   "huella_sin_docstring": "5c1266566330b49e31ffca2d074cf7b9b556c939bd23c3e889e90b298947d60c",
-   "docstring": "«valor [inf, sup]» con coma decimal, como en el informe."
+   "huella_canonica": "2252d10d459a8c41d754a40aa78aad180ca026c077e39cc6718db5c6926e4d39",
+   "huella_original": "3d014a2dc1655a957420416abb08b3d1e394e99e1d75ff4df1b4bbb7f2fb9f0f"
   },
   {
    "qualname": "fmt_ci",
-   "huella_sin_docstring": "44445bae2019aca8ab868106e7310001b2c6102c239a4b4ef448a16be0a10e4a",
-   "docstring": "«valor [inf, sup]» para las tablas."
+   "huella_canonica": "9316a56de91b4cf0d718ba1164254b0dddb727362bafc1f8086f56f1bd88cedd",
+   "huella_original": "4d78017580ee75f01ed1e57bccef19685dc6fa84f74a05398fd302ee3c66b0aa"
   },
   {
    "qualname": "frozen",
-   "huella_sin_docstring": "bbeabe4b761b2ab6b12a7da8ac3d39fa21c62e95d5df76d06d35f516220e87c0",
-   "docstring": "Devuelve la carpeta congelada `root/name` tras verificar su manifiesto.\n\n    Raises:\n        AssertionError: si falta algún archivo del manifiesto o su sha256 no coincide.\n    "
+   "huella_canonica": "756c92fc4fe7ad79e21a09237de1eeb0e5df90899bd3cb52d0328d876ab91f95",
+   "huella_original": "d4a66c68454083ad6615ed08716923515f1cd7508e6a589d5b1cffcd49dee158"
   },
   {
    "qualname": "frozen_folder",
-   "huella_sin_docstring": "9af544acd9b100035f90cc3d5533b2ba9ed45133eabe627689ac4b441ab86b25",
-   "docstring": "La única carpeta `prefix*` de `root`, con su manifiesto verificado."
+   "huella_canonica": "7b5e9b5a2951d63e16ce99d752468aedb2478201158bc72094624251e6ab431b",
+   "huella_original": "40ca9726db72ebd0cb1be5e197e4047a671489f5dff76de692551f3ebac87441"
   },
   {
    "qualname": "generate_actions",
-   "huella_sin_docstring": "7551f6b48365c69c2e21a4f5e6cfa7e622f50cf6214de68bdc5a27945c460596",
-   "docstring": "Una generación de B (batch 1, greedy) y su registro. `extra_processors` (solo pruebas) actúan antes de la\n    restricción, como cualquier procesador ajeno. N = 0 se trata antes de generar."
+   "huella_canonica": "79b67bef053eac4f6fb47d79a07b170038f133130c15bdb0f8c3ed6b1bb3c7d1",
+   "huella_original": "229e60ad47463fcfbde351ec96275480665df03678e068256d66779376b28de4"
   },
   {
    "qualname": "generate_c",
-   "huella_sin_docstring": "ddd7d6485ed7fd19db7083a8c62be8e6c51d779229c59127cb208fd44ad58965",
-   "docstring": "Una generación de C (lote 1, greedy, sin restricción de tokens) y su registro con el esquema de B.\n    `extra_processors` solo se usa en las pruebas (3.4b)."
+   "huella_canonica": "0ff7f78fe6ca53f3f62738ef4f25733f33e8bc20db43775f4256e4befda10a0c",
+   "huella_original": "64747bd88424dc332bebfba23dc9994037ea5f77f57a99b8437cbfcbbb6c78e5"
   },
   {
    "qualname": "git_blob_sha1",
-   "huella_sin_docstring": "43e50d5c1eaff0d9a2f574bbf5ee2bdbf143c9a7d68816914c074c51ff09a078",
-   "docstring": "SHA-1 que Git asigna al contenido de un archivo (blob): permite verificarlo contra un commit."
+   "huella_canonica": "48567652eee20a9d5f516dd9eea9efabae5d7cf8966fb9794e22cfc19b423a7f",
+   "huella_original": "ffcd216f2570fce9da6947918e4fdc053f5088cb00943a5ba1b87fcf3fbff0c6"
   },
   {
    "qualname": "git_blob_sha1",
-   "huella_sin_docstring": "b514ad8bb97bda6738aa96dbf18f49c205cd109866502dc2c36f9ad720f7e07d",
-   "docstring": null
+   "huella_canonica": "b65f770ac83e0c7075319a0d6e5e1ae3264b7c2e3d572e72979adc6c0365822d",
+   "huella_original": "0a2bc813764ddb95bc80b8a3197a6243af307f4dc1e5d640076a87bc0eb3ee52"
   },
   {
    "qualname": "gray_rows",
-   "huella_sin_docstring": "fc14489daa8579df3c650fe77a97ce4aead588b203afb07225eb2ff125699e31",
-   "docstring": null
+   "huella_canonica": "81848750c10043e2ef7dab644b3e3c114bfca3fc72ab8c5eab5a2b2ece7c52b5",
+   "huella_original": "7b8381b6b054f78d50840b8c97a33775f4953fa54f0ddd03633867c0cd4c9f65"
   },
   {
    "qualname": "guide2_freeze",
-   "huella_sin_docstring": "5199ac803151358609c0f7c78d017cbf6f9e00ae4520af85849a177ca756fd7f",
-   "docstring": "Guía 2.0 congelada por CM02 en 4.1k (§3.4.6): una sola carpeta CM02-guia-*, manifiesto correcto y la guía sin\n    cambios desde entonces. Sin ella no se sortea."
+   "huella_canonica": "b0fa95f1ff6c57d14358a0f488529583405e8e52cd25402bbbea8ce902b89a8f",
+   "huella_original": "203e713e47c3e5d59e73e54c409049a04080564b2b7d220102e9cd8f9e8450af"
   },
   {
    "qualname": "guide_extract",
-   "huella_sin_docstring": "e500d1ab58c29abc5477a47eee34c322d58d4f42a87a43ed425e36ece33d05b1",
-   "docstring": "Secciones de la guía 2.0 que recibe el agente, literales y en su orden (hasta el siguiente encabezado del\n    mismo nivel o superior)."
+   "huella_canonica": "b7fd8546b43e12f4a356711595aa6fdff2cfe1c342d042bb6819df02ae3fb01a",
+   "huella_original": "c426882bd9ea4ce78bc3d644781418ecc86f015c6abb6e23a225a6f5569e5f44"
   },
   {
    "qualname": "hardware_info",
-   "huella_sin_docstring": "4575779972e8c05d0b59cce36d60f8d2270bff89059fc34987dc65123851c123",
-   "docstring": "Servidor, sistema, CPU, RAM, espacio libre en disco y GPU del runtime actual."
+   "huella_canonica": "b7f1f8102115feff4249a89a9169650464c8d0e22088bd25e842cf0192d0e9bc",
+   "huella_original": "ea577a5a74a57a1da3d805ba9bdd942766d5e9e6fbd96b6c4df80dfd2ad97886"
   },
   {
    "qualname": "ids_hash",
-   "huella_sin_docstring": "bb005bb1381cb341aba2f00a5f9172888b6dcfa0bc0a3a039158fc5618a176ec",
-   "docstring": "Hash de una lista de IDs (orden independiente): congela universos y muestras."
+   "huella_canonica": "bf8bc15a5b19ce6985e05aee3d4fc2da6539341909bfe0671ae31b3fa5e216e5",
+   "huella_original": "c0c072b61e0f3133a323582f122e3a7b2f4b107c41798fce99d0b54d229684e3"
   },
   {
    "qualname": "index_tokens",
-   "huella_sin_docstring": "51a116d9e587ce9c9beb2b643c931c32ba1d85d83dd7e4b0a8b8342690700915",
-   "docstring": "Tokens forzados del índice i en F2: « 12» → [« », «1», «2»] (Qwen separa las cifras)."
+   "huella_canonica": "d6197ae55dc707b3e254d9226d70860beff75974efd785c7f3334d1819c9bb58",
+   "huella_original": "32a966b24e887e174013092f0d476b1d982ea87013dc49bbca72e95f34a670f0"
   },
   {
    "qualname": "is_lexical",
-   "huella_sin_docstring": "ff66766746007e5df9c12edf5d20b8df4ef49eb347c23b883bc6a8126f109509",
-   "docstring": "La unidad contiene al menos una letra o cifra (las de solo puntuación se reportan aparte, §3.3)."
+   "huella_canonica": "a1a6adc79530b4aefedc4c7f84f4dee1c65cd6701fabd38ef9d26a3257ebaa03",
+   "huella_original": "b28dcbffdaa8147fffd45e379d7b0ce8939113fccda68ef038dbfc5b9f744775"
   },
   {
    "qualname": "is_negation_marker",
-   "huella_sin_docstring": "da0d81ef7b53be4280c2b0c9dc40e0712ba052a252247a33b0f4d52dfc4d9943",
-   "docstring": "Léxico cerrado EN/ES de D08 sobre unidades de métricas; «n't» también como sufijo («didn't»)."
+   "huella_canonica": "119f5a663face27b8a8634afa82b20a457b44d7990d1419a362ffdd5d6354d23",
+   "huella_original": "db0261f5d9ddc8dcdb6b6b457aca5bf2b114b26574a26dd82433c8860dd58438"
   },
   {
    "qualname": "is_word",
-   "huella_sin_docstring": "c48cd9615c23872b7b90b6c8df5eba0fd45abbfb56a82306fdda0ee6b1946713",
-   "docstring": "La unidad empieza por un carácter de palabra (letra, cifra o _)."
+   "huella_canonica": "0098e063ca6e40ce616a7664f0a4d4545044567f35e75331ddd4989b98fe9c0e",
+   "huella_original": "01f54f518bc40ac4c5adeeaf2ce9843a5fe5feafd6f15689064c485dfb1a1527"
   },
   {
    "qualname": "label",
-   "huella_sin_docstring": "80a5936a456de914772d9c9e8374be5305e3776b9e82678ffc697920362543b1",
-   "docstring": "Valor de lista normalizado («Sí » → «si»)."
+   "huella_canonica": "90fb295c19244e7b3f624be3c8529b67d98688a9360445b369edfad7117df343",
+   "huella_original": "2cf6495bb91d2edf0aabf7055a357028a5ea57ed4a54b7dab3c42812f5d5fb6f"
   },
   {
    "qualname": "language_guess",
-   "huella_sin_docstring": "003253b3bd1ebc3fa3dcc62d4ce15e252ef875c44b45121fe0ac87f192c141e2",
-   "docstring": "Heurística de D19 (solo diagnóstico): palabras funcionales de español frente a inglés; «?» si no decide."
+   "huella_canonica": "2366063f4e21b8620f5b398b9aa3f558094ab203eca89349b6014e27765b0a71",
+   "huella_original": "8485949f4541768203f2faeb5dfc0f8e9827c86c68818e8bebdc4650124bc95b"
   },
   {
    "qualname": "lcs_pairs",
-   "huella_sin_docstring": "7757b1799e26d60eef4a152a70100754d2230097050f1d06bdbfcfbddf6ad414",
-   "docstring": "Pares (i, j) de una subsecuencia común máxima (LCS) por programación dinámica. Desempate fijo, el mismo\n    que `deletion_mask` de E02: se recorre desde la izquierda y una igualdad se empareja en cuanto aparece\n    (con palabras repetidas se conserva la primera aparición)."
+   "huella_canonica": "6a0b0a1efddcda1355362754ca4957ef4e15971ff28a00421efd7eefc56ccc8a",
+   "huella_original": "65254a636cc06e944725362ade597bb6056ce0dec9372e4f6a7be62e77e656e2"
   },
   {
    "qualname": "length_table",
-   "huella_sin_docstring": "fb4295efd98e0e4ba7d6b9ed0b7e12f5fd6aadb446d8350ed6682c52a79cab09",
-   "docstring": "Percentiles de longitud (palabras) por grupo."
+   "huella_canonica": "2e1152b51a9a60f0e88a5f6d82cb4bf8d002b522307177d78d977ab3dd199117",
+   "huella_original": "dd77486f628d784f2647eb806b3e5553fee7638f9d19fbcb8c3336ec3c1e9463"
   },
   {
    "qualname": "levenshtein",
-   "huella_sin_docstring": "14762f7b3b4012b7b02a2e77453528c19232536b22a88e334b9184b8077a094a",
-   "docstring": "Distancia de Levenshtein entre secuencias (inserción, borrado y sustitución de coste 1)."
+   "huella_canonica": "d07d7a3603246bd764703942532ac37eaea7a25dbae9985ccb7a14bcadce1415",
+   "huella_original": "cae0bd8660a51f42a873a7bb34768ecfb89d4f74a56dbdab4ca250b8f6708a4e"
   },
   {
    "qualname": "load_a",
-   "huella_sin_docstring": "5f3a0dd21e9a1b6b7050c3374679e729c56b3ba2eec45e7e245ec4f36d543458",
-   "docstring": "Carga A siempre en fp32 (el checkpoint base está en float16 y transformers 5 usa dtype=\"auto\"; hallazgo de E05)."
+   "huella_canonica": "c40af407dad09585c7b261e61acafc98e16b5847c0054438d7b00aa80a9c2b2f",
+   "huella_original": "d66f6a22a051d503bb6045c79819862bd2332f9748f28b7c3fea9a4cc4569e27"
   },
   {
    "qualname": "load_annotation_book",
-   "huella_sin_docstring": "0169c3c33bf068a83f4042f1fa69a10fcf7f0924b34555919412b1100ad10db1",
-   "docstring": "Lee el libro, comprueba que filas, IDs y X siguen intactos en las cuatro hojas y valida cada oración. Devuelve\n    la tabla derivada (caso, referencias…), la lista de problemas y los minutos por tarea."
+   "huella_canonica": "0c501c954fabad9b94c3b64a0db547844ef1e5de706f5f54f44ad44848bb4033",
+   "huella_original": "21ccc338bb3fb6f5dcd274eee5c2f1f3c9d41aafea986ee72bc31ef1ab5265e6"
   },
   {
    "qualname": "load_b1",
-   "huella_sin_docstring": "b8d885be9d2d6580f0a934f8fc0e41c28bfa72fef7d12b6de5c695927b950208",
-   "docstring": "Carga B1 siempre en fp32. transformers 5 usa dtype=\"auto\" por defecto y el checkpoint de mDeBERTa-v3-base está\n    guardado en float16: sin esto se entrenaría con pesos fp16 (pérdida no finita, D12j). bf16 solo va en autocast."
+   "huella_canonica": "b1ec16d86f3674b783d9235e9236df837a5f230c4729e69ab1807df2e2a9c7aa",
+   "huella_original": "c65815c62b7f36413dea3515fa5bee2e8e1a392bfe6de4155385ac47b6269a22"
   },
   {
    "qualname": "load_blind_book",
-   "huella_sin_docstring": "1f253ffc9eaa5fdee25a0bc1400d04d1abdffc2a57828428c346d26620ecf060",
-   "docstring": "Lee el Libro 1: destino por oración (sin_intervencion, vacio o agente), filas de control y sus marcas\n    (validadas con 4.1e antes de ver propuestas) y estado (OK, AVISO, ERROR, PENDIENTE)."
+   "huella_canonica": "d58e4a8e86918dbd7b200c11f10ce2465931d78536bba3c1ef066aa8200b2991",
+   "huella_original": "0af68300e55b6d1152854c1660c42ccc0ba3aa53fc892d9665ab9473d4bff7eb"
   },
   {
    "qualname": "load_checkthat",
-   "huella_sin_docstring": "61f9fdb07481281fb2f5b376a642b00cbe99a93c076391a3aa66538c06fcb81c",
-   "docstring": "Archivos por idioma -> tabla canónica; los 'multilingual' se devuelven aparte, solo para verificarlos."
+   "huella_canonica": "70b94c25aa050ab145216b2ba3d8d67bf5e911a224e09467bacd66f0cade0e08",
+   "huella_original": "7ce1d30f57b0edf55befd1170919cb683518d504db92050caf4d9ecb3d06f654"
   },
   {
    "qualname": "load_mbbmd",
-   "huella_sin_docstring": "f55855ba087ec7048e97b3fb14853cb6c34388933f926a2505a9cdaa75dd1e0e",
-   "docstring": "Fase 3 (anotación por oración) de train, test y control, leída del zip."
+   "huella_canonica": "810688b28c65455bf66dbb1f3823e41b300c1fec96a32eff66414439e64176c5",
+   "huella_original": "e830cc69989d8fe674e9058172415e544616f3b212e708b4acb480547866ff04"
   },
   {
    "qualname": "load_nli",
-   "huella_sin_docstring": "7ac1083dc2fcbf86c8458722bebdc78bf3e0defd1b3821e786f347971e21df12",
-   "docstring": "NLI de B5 (3.2c fija NLI_ID y NLI_REVISION) en fp32: su checkpoint está en fp16 y transformers 5 usa\n    dtype=\"auto\" (hallazgo de E05). Las etiquetas se leen de id2label y se comprueban."
+   "huella_canonica": "f496e8493d95e0c404be8e76169f6e70becc762d1651e26153f7d3914e7be270",
+   "huella_original": "f2e24ae3d01608c239a939a87bfffe0db9f3f91061dbfa56ab5d2eae0ad0be80"
   },
   {
    "qualname": "load_round2_book",
-   "huella_sin_docstring": "ddf4223f9f6d074947491e60ea03150a0c6cb68896245dbdfd2249fba8202106",
-   "docstring": "Lee la ronda 2: referencia = ref_libre del agente si libre_vale = si, o la del investigador si es no."
+   "huella_canonica": "a1b5db6e92e6204c9cc2ced8c95f655156b824a5a78e259c2c621e5647f65928",
+   "huella_original": "682bd6b06b65ea9ba530d863c2980cb14e8e9fc84e08ec1adaa8a2e04ad7f8ce"
   },
   {
    "qualname": "load_sat",
-   "huella_sin_docstring": "b3e3380e97de2878b8e7b2a9d89ac94ee830059dd29047aff8fbb36965f3f336",
-   "docstring": "SaT con modelo y tokenizer en revisiones fijas; en GPU con media precisión si hay GPU."
+   "huella_canonica": "3d3eae6423dd322c7f72cc4462399d49918377746b578c6770778844775b49e0",
+   "huella_original": "b568b9afa20d6b3b4ab08ca7d68dc714a4dcf0009fb0fa1ca1d5891ee2c6d546"
   },
   {
    "qualname": "load_validation_book",
-   "huella_sin_docstring": "c96ec7d8092905a8484f98daa0aaf31a38b53d2cf729b00983aeb9a6736e298a",
-   "docstring": "Lee el Libro 2: comprueba filas, IDs, X, marcas y ref_libre del agente byte a byte; deriva por oración las\n    marcas finales (con su origen), el caso, la referencia y el estado (OK, AVISO, ERROR, PENDIENTE, RONDA_2)."
+   "huella_canonica": "008197ec160d1b81b6fd5c90705d6557e8700b3602e6c24aedf490e589c1d5c5",
+   "huella_original": "edf84af27fda8859ebcd560108219dae3f2ac879744ba1ea36641cf1a98170f1"
   },
   {
    "qualname": "load_wnc",
-   "huella_sin_docstring": "d20590c521c0c8f577e0d586240a7399aa4ef6dd71f11b16da4f8a8b0f950ae4",
-   "docstring": "Subconjunto oficial de una palabra (biased.word.train/dev/test): oración original X y referencia R."
-  },
-  {
-   "qualname": "load_xlsum",
-   "huella_sin_docstring": "0e7d1d5540efdecdd3ef2bb99a3ed06bdc87cc823581c07a17421d65ad0781aa",
-   "docstring": "Artículos de XL-Sum en español (train/val/test), leídos del tar.bz2 en un solo recorrido."
+   "huella_canonica": "1cd07b107143f5d94f865e31d02c028acb66d80e9d2d48fcf46c66af07b3228c",
+   "huella_original": "7e2d238e9bb94aae4ecb93fa1b657c8f855d6619425be1738ca8771479e1df0b"
   },
   {
    "qualname": "locate_mark",
-   "huella_sin_docstring": "d399f8f723a355029699d840f1b14c0a65b00391ca7aba005e05282f5e262407",
-   "docstring": "Estado de una marca y sus índices de unidad (solo si aparece una vez y cubre unidades completas)."
+   "huella_canonica": "c4190534db9c78319d8abf4db2c3add0036bf96fb612132238226fb485808d2b",
+   "huella_original": "e81635908d16ca22c675cc857ab754a169872ade24cffe69bc2f99e880386f74"
   },
   {
    "qualname": "locate_marks",
-   "huella_sin_docstring": "f48f3d47ecdb9e8241a041ab997e74151d6495cd22f20994dea27407aaa6af2f",
-   "docstring": "Para cada marca: 'única' (aparece una vez, literal), 'múltiple', 'solo_sin_mayúsculas' o 'ausente'."
+   "huella_canonica": "2267e2f4da737301d068834dd0793d3e476efd44850e1c9114e308ffbd471b5f",
+   "huella_original": "5d7f7fde1619cd4f4b1b45ac8618c28e492fb05f28e05d56db41fade588b38ad"
   },
   {
    "qualname": "lower_1to1",
-   "huella_sin_docstring": "04baf3a8e47a7ed46a541729d17b8505bb4f214594bb2f4b1d9a7e73861beb22",
-   "docstring": "Minúsculas carácter a carácter; conserva el original si su minúscula cambia de longitud (no mueve offsets)."
+   "huella_canonica": "ed23acae5ebd3562d67801bcb2f10181ba368e1ee16457fd24c0725e1ba5f860",
+   "huella_original": "b917fe62fd4b6cedbd2e3cc32a92fd5b0d03a7b72434b4029c17794492c93676"
   },
   {
    "qualname": "macro_f1_present",
-   "huella_sin_docstring": "e8467c7cae1a20dda6a990e570c41605a3d18940bcd54ec2af8eab6cb94e57aa",
-   "docstring": null
+   "huella_canonica": "af118c59b73d399efd675a78eb88876764e3c45fe71eb9639f591d55db17462e",
+   "huella_original": "3d8b5427b4cda298d184ce5f656727d88478500c999e66a2e09d8070b5edb07f"
   },
   {
    "qualname": "make_text_clean",
-   "huella_sin_docstring": "893d596865724e12f20da039d52e8a854aa09131fc2176391ee379258cebfce7",
-   "docstring": "Quita el widget (y un espacio adyacente). Devuelve text_clean, spans crudos quitados y cortes forzados (en clean)."
+   "huella_canonica": "cc9bfe72b917059f1f3cca589737dad76cdcb01d4934c41cac40135321566fb5",
+   "huella_original": "884e6c933c9353da84dfd2aa1dd4119bf00e44c2c8c7af78bd37ac0651a87e06"
   },
   {
    "qualname": "map_mbbmd_marks",
-   "huella_sin_docstring": "b14fe83e82825a987095da836844e9e139c60d4b9b2f4e7d183cceaec183f76a",
-   "docstring": "Para cada fila: detalle de marcas (fenómeno, estado, unidades) y unión de unidades marcadas aceptadas."
+   "huella_canonica": "f28729b753671bcc21f27dc90521ec06e53ed5ccdd5afc7b39e8f78b5b04c4e3",
+   "huella_original": "198321774712fb8066aac89f7ed7da98e0a7b7b3ccb34541b0efa20a8acec374"
   },
   {
    "qualname": "mark_candidates",
-   "huella_sin_docstring": "2599d73073e78d9ecf807e8370c23c4f115291cadb21bcd1c69fca3e9dab5cb8",
-   "docstring": "Marcas booleanas (arreglos bool explícitos) y candidatas: test = muestra integrada; val = reserva de desarrollo.\n    Clave de solape: test frente a oraciones, títulos y resúmenes de train/val; val frente a train/test."
+   "huella_canonica": "0e936b01b14251110d5401cbb30e6d93d715651d39ea824f4bffc4d76ec42394",
+   "huella_original": "2e0808e0002abe971c8df95762d6145cabef2633aaa04be76228953933cf599b"
   },
   {
    "qualname": "marked_units",
-   "huella_sin_docstring": "42cdc5ef31bebf691dcff684f437e8772c7f8928cb04dbe9128694902bf8778a",
-   "docstring": null
+   "huella_canonica": "37dd36e89cdfbbe21e7479a34d50f2bb42ebcb4db5c0c26541a14531e5469664",
+   "huella_original": "aefdaa758e1edd67c94f1a8ac491c570914ec3440c284504190f0627bd8d6a3c"
   },
   {
    "qualname": "marks_of",
-   "huella_sin_docstring": "fe1fab9d1aa0c284c79fc5524636b281aa8920490d0ed5257b78cd1d0a3c229c",
-   "docstring": null
+   "huella_canonica": "1389dd8f3671b0d07ceecbfb93f873274c111af9abc20084169ee2b1130cfb8c",
+   "huella_original": "df217f5067c5d1881ff9cfd4d63a37de98542edfa4541212a46a7736c3a895c2"
   },
   {
    "qualname": "match_key",
-   "huella_sin_docstring": "3717ff6a105917fb1a214eafd93dc34cb7f46445a943986ea739fc47f0926f34",
-   "docstring": "Clave de comparación para duplicados y fuga: NFC → casefold → typo_map → sin Cf ni puntuación → espacios."
+   "huella_canonica": "06127eb6dd2c85c37ec521f2582729a1ddc0857695e0ff4f337f97f652743cb9",
+   "huella_original": "1e36354b7d947f44633bd9d4eeed0976258c0696c09e8f6c84e24553e999d553"
   },
   {
    "qualname": "mbbmd_intervention",
-   "huella_sin_docstring": "43610d80e483024b6b39cfdedc98b0c4f25d8f9a82254f2a610d49b71f4e5a56",
-   "docstring": "Unidades léxicas de X intervenidas por Y (borradas o sustituidas): las no conservadas en la alineación LCS de\n    unidades (2.1a) con typo_map y casefold, la misma para A, B y C. Un cambio solo de mayúsculas no es intervención\n    y se cuenta aparte (D19); las unidades léxicas nuevas de Y (inserciones y sustitutos) también se cuentan aparte.\n    Vacía = todas; FAILED (None) → None."
+   "huella_canonica": "0c415db8406415724f32a5db37dcce09ed86ea386a0e285d0698ba06d70a5435",
+   "huella_original": "77afa82fce4792dc7acc0836e772dc6b9860fe1546a698b4b5dc09703efea4f6"
   },
   {
    "qualname": "mbbmd_item_stats",
-   "huella_sin_docstring": "8d609c88de6a4d246973844ec4bc06c3396c5db7a524d97473120b5bb68f0a6c",
-   "docstring": null
+   "huella_canonica": "2450e442593d9cff862fdc2741616700fe9edfca34047d4af5f5f6279e0223ae",
+   "huella_original": "b40edef8f3c8afc2b749b58d8a2bb25770f0d7018cbfb6d78373727a77b19b42"
   },
   {
    "qualname": "mbbmd_metrics",
-   "huella_sin_docstring": "493dfd9812be2e78ce9afe9ab4cde4362713693b1affeb8fae64146c33f6aec1",
-   "docstring": "D29, micro en el corpus sobre las salidas no FAILED: cobertura de marcas = Σ|I∩M| / Σ|M|; marcas tocadas (alguna\n    unidad intervenida) por fenómeno; precisión proxy = Σ|I∩M| / Σ|I|; F1 proxy; intervención fuera de marcas =\n    Σ|I\\M| / Σ|L\\M| y % de oraciones con alguna; % de oraciones intervenidas (EDITED o EMPTY); mayúsculas e\n    inserciones aparte. M = unidades léxicas de las marcas principales (todas con alineación única en E02). Los estados\n    se cuentan sobre todas las filas; las tasas, sobre las que tienen salida en la pista evaluada."
+   "huella_canonica": "0fc7741eeaedcc5feb3edd019eb24d3191abc506393d0621b39d619920dbf491",
+   "huella_original": "76dc8f5f3acd784e0e3a8a6be5e97b43f7e00adc80d2639431b9c3ed8293d805"
   },
   {
    "qualname": "mean_of",
-   "huella_sin_docstring": "87f7963a569d9d9b46836773018ffea1a2df8493fe83a02396470af57659fea1",
-   "docstring": "Media desde (suma, n)."
+   "huella_canonica": "07722df8f58259a0e08a6d873198f41c564daa9715631b56c944a67b917da450",
+   "huella_original": "adda3c384993722d82d04560d6da79f93ee96785906ff033987ff07695c7a821"
   },
   {
    "qualname": "metric_tokens",
-   "huella_sin_docstring": "9f4778f3bc26ea97c49b07b0dcac012be79fde23d4cd3d7d28e51c21f4a6dd94",
-   "docstring": "Única entrada de las métricas (D12c): `metric_units` de 2.1a (sin cambios: forma parte de la clave de E02)\n    más uniones simétricas para X, Y y R: «did n't» → «didn't», «it 's» → «it's», «so - called» → «so-called»,\n    «…» y «...» → una unidad «...». Los espacios redundantes no cuentan: las unidades no los incluyen."
+   "huella_canonica": "c5ed34d1fb245e5dfc3852713e5fa4ccfaa667eb26ba66054a4ea40c8bfdf561",
+   "huella_original": "d46b323852f07722ca7c84c5b20786132a7136abd36fc07aedb09fb23a86b2ee"
   },
   {
    "qualname": "metric_units",
-   "huella_sin_docstring": "c985a19c2a0fa0f8286ec0c939cb8b824b7a3912a9ce648f84fceb8448a65b67",
-   "docstring": "Vista de métricas: NFC → typo_map → sin Cf → casefold → unidades léxicas."
+   "huella_canonica": "6a26de3f690f989d23ed5ed8a8e16c4ae2ab6a39b6fe45df95996e13ce4da9df",
+   "huella_original": "1eb0e2e37f69d635de2785035f1d8605476913eb404763eaf7ae2737ff8a0f6a"
   },
   {
    "qualname": "micro_f1",
-   "huella_sin_docstring": "5279a99e13f0d165a3ababc1f18c601bcc958f3a9ae2e2b6284ed4892997905d",
-   "docstring": "F1 micro desde (TP, FP, FN) sumados; 0/0 → N/A (NaN)."
+   "huella_canonica": "c2b646fd9354435063b49ef1897bdf35313fba5897cbf896bc17ff5b5e07094d",
+   "huella_original": "66d14dfde72f5047cbe4d108a2923b6908b1d7e7e6b52ff630ac61c9eef59ee0"
   },
   {
    "qualname": "model_dir",
-   "huella_sin_docstring": "f937b0e688a85e712a841da2eb3610dc1cced86113793f89c64b6f300bda5868",
-   "docstring": "Snapshot de una revisión fija en el caché del volumen (se descarga la primera vez)."
+   "huella_canonica": "6c828163542ee78a9db3e0d40dfe07bb9a5656bdb2c8729bc293abced5a3e0a8",
+   "huella_original": "4bc8ef5226edbc57e68e963ae0c5b302c0a0a0879f0bca2ec153016955b48244"
   },
   {
    "qualname": "n_mark_columns",
-   "huella_sin_docstring": "a041e79e9274e3ef99d025e3eb3880500e9996e2c17a7d06b5ba831de882cd74",
-   "docstring": null
+   "huella_canonica": "0c9b2dbff6a7e71f44388cbd263ff1aeecd23a272d7533b03105b10309063adf",
+   "huella_original": "46cc60a9914d70b25766b067ecdea4700f34f38d96590bb87072a08d8556413b"
   },
   {
    "qualname": "negation_check",
-   "huella_sin_docstring": "6168822d4b210b3da4d298d0d3d1d6e7fcd2bc86bb0a609d2e1242741eb5a655",
-   "docstring": "Control 2 de B5: diferencia de multiconjuntos de unidades léxicas de métricas entre X e Y.\n    Solo marcadores → ('negation_only', True); marcadores y otras unidades → ('', True); sin marcadores → ('', False)."
+   "huella_canonica": "e358b586adcc7d746c0f0e9f1c2aff5be601694f1402d3b3e998bf3e5b8a5950",
+   "huella_original": "0cf417e267eee8720a9657f3b5036ee3ce4198c761d1c774237b927afdae7c65"
   },
   {
    "qualname": "new_book",
-   "huella_sin_docstring": "cbfe00cb6a74c057f3d8195c7bcf1e4f812359aa5196c283f4ba9cd4a3903fbf",
-   "docstring": "Libro nuevo con la hoja de instrucciones: minutos editables y prueba de fórmulas de Microsoft 365."
+   "huella_canonica": "e93cfd5ed69889fa5d7beaba4ad0eb9f3309eec3267fbc93d0d5de7e2428052f",
+   "huella_original": "bb7ea7358ba835436412d9127d7025111f8db6b116830f24a2f7d2f6a4bf038f"
   },
   {
    "qualname": "nfc",
-   "huella_sin_docstring": "759b57273f4124929cc9088624fe81c66581aa6c217413837750c82ec202814f",
-   "docstring": "Forma canónica NFC (NFKC está prohibido: altera caracteres y offsets)."
+   "huella_canonica": "4c2038074bdbc3b33b85bb654129b0660edb6504ea0169326203323c5727c6b7",
+   "huella_original": "de1a3ec36a22c51c6f974e4d05fc78f0282121dedff7720bf2dc5097c6af7b61"
   },
   {
    "qualname": "ngram_set",
-   "huella_sin_docstring": "33f60d7d872fd13dbdb53d6b4aee01d181a12fee7c870806910638bda25d100a",
-   "docstring": null
+   "huella_canonica": "319b4bcb62118f8e70a82631365466ccebf129767b5eeec8e18ef6087e512e14",
+   "huella_original": "db9c71f8c015dbdc174d64938cf562c2dec7024c47bf85afc75eb412bb6f0ccb"
   },
   {
    "qualname": "nli_probs",
-   "huella_sin_docstring": "8d4aa3e5d4a57966e309c4b1449f9d18cab4ba9121e73db17f84df5f475d118a",
-   "docstring": "Probabilidades del NLI con premisa X e hipótesis Y en texto crudo (sin normalizar), en fp32 y por lotes ordenados\n    por longitud; el resultado sigue el orden de entrada. Un par más largo que NLI_MAX_LENGTH es un error."
+   "huella_canonica": "189c733173e01677e2d99460f8ccef4c2edc23e4b16808639c2f50fe695a74b6",
+   "huella_original": "57ac315b70e7addf46fa713c53a9b4a1c1b9cf87d7009ade3aebe1be5777d960"
   },
   {
    "qualname": "normalize_for_matching",
-   "huella_sin_docstring": "f7d60db1ce83f3f42e9dadd6a419a23781a57fb6977891345e44107d0372dcf0",
-   "docstring": "Copia normalizada solo para comparar textos: NFC, espacios colapsados y minúsculas."
+   "huella_canonica": "33dd222d9a58e7ecaef96ae0c0b5ba3e7acf1142f4cc99d6d28a1f5e9ec0dc04",
+   "huella_original": "0b54d13615ab8dd36e636cd99273aa23e7d37edde2aa5f84f80123b7c0109bd7"
   },
   {
    "qualname": "overlap_flags",
-   "huella_sin_docstring": "997e101dce3375d28a84bc0f155681ff15850a23a69067f0b2ebc88e6d5d0eb4",
-   "docstring": "True si la X o la R de cada fila de 'query' coincide (match_key) o casi coincide con alguna X o R de 'reference'."
+   "huella_canonica": "a51f4e1b0ea3bd00596fe61786128b8de0a72a5b2f7a5f0f2a8c3b79b45d7342",
+   "huella_original": "4c1b774ab32f5429671168ba7f791ff897402208cdd4b97ef501a028ee59e766"
   },
   {
    "qualname": "overlap_flags.<locals>.near",
-   "huella_sin_docstring": "3bca573c7d8b4d29fa9e26727fbf1c6d68944497da3824a47e03200805534b9a",
-   "docstring": null
+   "huella_canonica": "11af26b5789f93c43569301fb111aa801f3300ab05e2305d908871eb3bbdccb1",
+   "huella_original": "e1eb6a80c2a3864c163507270393365cc0675d2acd9a6bbbafa25aec68ecad25"
   },
   {
    "qualname": "overlap_messages",
-   "huella_sin_docstring": "252fbb1074dbaa5e8e8806fba446529fd0159e562443abf28a26adcad2c54bda",
-   "docstring": "Marcas que están en X por separado pero no juntas: se solapan (p. ej., comparten una coma). 4.1e solo diría\n    «no está en X»; este mensaje dice la causa."
+   "huella_canonica": "75ef8250b793c126331f9d95928255d8ba620b7f3d7a407e55ac2d5c65a7460b",
+   "huella_original": "9ece7a41ed61e23ccdb4aea887d7c116cad93eb1fc17b279180056fa5de2cd27"
   },
   {
    "qualname": "package_versions",
-   "huella_sin_docstring": "202a64ce1329031727c9a7246636ff40052014e07daa14230adc35171e2051ea",
-   "docstring": "Versión instalada de cada paquete, o 'no instalado'."
+   "huella_canonica": "5436e6e3ca40a66dd40c35b9335cbfb6ef52366dc44f37a9a6583b77081097ef",
+   "huella_original": "05e6943c9089ac9e87bdf9a5f403850854a59f75e89636ace9e3aaf2b8e6068d"
   },
   {
    "qualname": "parse_agent_reply",
-   "huella_sin_docstring": "a323274f4af048f675361ba7d42e616523c9b8ed620bd8ff0b846baa12a57871",
-   "docstring": "JSON del agente → lista validada en forma (mismos IDs y orden; tipos correctos). No repara nada."
+   "huella_canonica": "81614ccc847171ae9b2aea8e6c4f36acdc4cf1afbc0798abbe5a75fb288aeee3",
+   "huella_original": "2f732d7c8c5172a58bf5c573adc06d969c16e90368b3c19428876d1dab19e15d"
   },
   {
    "qualname": "parse_c",
-   "huella_sin_docstring": "c6176c5ad20cf1d8d9165a7e045d0097eb75f03310035756c7c2db707377afbe",
-   "docstring": "D13b: (y, código de error, detalle). Válida solo si termina en <|im_end|> sin otros tokens especiales y es una\n    sola línea; «[EMPTY]» exacto = vacío. Nunca repara ni convierte un fallo en vacío."
+   "huella_canonica": "5dd7103fcbc5b12582e12e049161b0e54047d8be101d7b5aa9e32933afb0ed46",
+   "huella_original": "6ca4942466414973233525f8c28530e0755d18c26fa50043f8f7135b10eba350"
   },
   {
    "qualname": "parse_mbbmd_cell",
-   "huella_sin_docstring": "1f2f62bfaf5a047e00243b45cf2a05166a5e5546f610e4896d388d3976d2a596",
-   "docstring": "'False' / 'True' / dict literal {'value': True, 'wording': '…'} -> (presente, expresión marcada o None)."
+   "huella_canonica": "add9164e763b03172af1ca5cea9c6841224136490e4b45002c5e1251be94ffdb",
+   "huella_original": "23c88e9a9f0bb4e9ad0f62891cfb69926f8fa1e51d19588a507ca5eee2e58cea"
   },
   {
    "qualname": "percentile_ci",
-   "huella_sin_docstring": "e844dfcdd3d0ab514bc456fd663928e299e3bf5c891709cf900676b8404c3212",
-   "docstring": "Intervalo percentil (D12j); las réplicas sin valor (0/0) se descartan y se cuentan aparte."
+   "huella_canonica": "ff42e4799ff7beb6328e0f7ce939c801d46c200ae8790931f3ec96695f0c79b4",
+   "huella_original": "e100b877177adfec9bdd42ce8fe601f9b057f5542c3ee50adc5e5c23997e732b"
   },
   {
    "qualname": "pick",
-   "huella_sin_docstring": "795628075803c394d6dddb9082618145d1ec6354898692e7bad9f25666de9006",
-   "docstring": null
+   "huella_canonica": "7d8e10e66ba359ada129dc7c92ead75c42648091e47a98e590794c50a5034844",
+   "huella_original": "f45b6f062d67e722fbe87f41bdc1b9523a41c152ebe71347f0d05ac5195583f4"
   },
   {
    "qualname": "pick_k",
-   "huella_sin_docstring": "4b628deefebf7dd8965982b23cac798e83bb34078c55f2ed6c23816c9097cfe3",
-   "docstring": null
+   "huella_canonica": "eac74a9822eb5b9a6abc9a0dc4e3064bea80fe43a212716095a3c80af2b965b2",
+   "huella_original": "3f796a35843d42634d9a9086ee0d39fa1587fc14fd91151f042a3edeea273a67"
   },
   {
    "qualname": "plot_checkthat_lengths",
-   "huella_sin_docstring": "fd3e99349e0c243a813b6a8c18e528324d57fecb9f0e2c45e859e3af8fec12f3",
-   "docstring": "Histogramas (líneas) de longitud por clase en train+dev, un panel por idioma."
+   "huella_canonica": "f6690a6c7283154d7a3049faab4de1dcf2803baf7059bd0ce6b2756ee47a1e22",
+   "huella_original": "47339e9747bca051216979da9819edd07eda9826a1d61012e61708de2ea983e7"
   },
   {
    "qualname": "plot_single_lengths",
-   "huella_sin_docstring": "575b7018cded90c0bee9f0f9f51cb375b9d66d0d686e1f1ea44b5a9cc606d9b5",
-   "docstring": "Un histograma por panel, una sola serie (sin leyenda: el título del panel la nombra). Cajas de ancho entero."
+   "huella_canonica": "445e980247ee7af438bfdad3d730c363ec958d5c48f0506c1fb3517bafb526f8",
+   "huella_original": "7824a3c0c35d96a6d11b43359f6f6b063192f1bee9d49ecba4a2eeb1ea63fb55"
   },
   {
    "qualname": "pppl",
-   "huella_sin_docstring": "e0d19532c790aceef6804bbaf20abcf8d4badc49dfe083358e7f456f28e81f9d",
-   "docstring": null
+   "huella_canonica": "20ec70b6c3490cb40586d29a530b804f35ae72fa0ff7c5483f6f9b1ef16c20db",
+   "huella_original": "842a06314824b0288444ec9ba34401b89ba6ef0dd7909eeb4c8d806f3196c8c9"
   },
   {
    "qualname": "pppl",
-   "huella_sin_docstring": "ff16c481734632a51996086758ddfc145387ef3bc58dc8fba5376cd6ca99203a",
-   "docstring": "PPPL por oración = exp(media de −log P por token), con la variante within_word_l2r de Kauf e Ivanova (2023):\n    al predecir un subtoken se enmascaran también los siguientes de la misma palabra. Solo en español (D08)."
+   "huella_canonica": "fd32be5b1e171156c6a5deb504123309975e9538d19f27b90d62b21fa0bcce2d",
+   "huella_original": "7842726402d345b5ce2dd0502baa3fff2d154893dc64728b6960ac50bcb14f27"
   },
   {
    "qualname": "pppl_by_hand",
-   "huella_sin_docstring": "402293904d20dd34ff8877a234b92b0f2dac6569ecce2e30bf435e8bb4d13efa",
-   "docstring": "Kauf e Ivanova (2023): para cada subtoken, se enmascaran él y los siguientes de su palabra; PPPL = exp(media NLL)."
+   "huella_canonica": "9eaa97a99a73fadcb9ef572e9dfaceb1076df3b2f645c994e816bc92611f492a",
+   "huella_original": "7c56f639fa233855fe8bdfee273af8284c22a82ebb6a7b5c71553b27c366d83c"
   },
   {
    "qualname": "pppl_scorer",
-   "huella_sin_docstring": "c1e1fa43efda2b6c4e5dc68973471feb404246c7fd1ad663ee4886178ebbb947",
-   "docstring": "D24: BETO en fp32 con minicons (MaskedLMScorer)."
+   "huella_canonica": "ba53965c4c7c0ff62407d91f786253afd424b66995a9ea499befe55ddbf7cb20",
+   "huella_original": "bb9f771852b3abff6ebcc311afd1551c442cfab3f39ab1d4f9dbf6973a4d2bec"
   },
   {
    "qualname": "predict_delete_probs",
-   "huella_sin_docstring": "a3b8bc9f2088a459598aef2b272e307843a9567d61c180de35a4ebf734bf35c5",
-   "docstring": "P(DELETE) por unidad (softmax en el primer subtoken), en fp32 y sin autocast: no depende del lote (E05)."
+   "huella_canonica": "3626a58bf3a2b8be444e7a7a541ef7852d07f08d51badd065df7dbf12c5b346a",
+   "huella_original": "28633457c23daf4c5289d63a579e1a0c91269eacc2683c1d132fb5789218ca84"
   },
   {
    "qualname": "predict_scores",
-   "huella_sin_docstring": "34bcbc0445d0de611b8cc5b93da52ff9df5cc3983d51f12807ef2412083fcdd7",
-   "docstring": "P(SUBJ) por oración (softmax), en el orden recibido; lotes ordenados por longitud para no rellenar de más.\n    En fp32, sin autocast: con bf16 el score de una oración cambiaba según con qué otras compartía lote (relleno),\n    hasta 0,19 con el modelo real. El entrenamiento sigue en bf16 (D12h); evaluar y puntuar, en fp32."
+   "huella_canonica": "6206566c19757b50f6246f4faaa5c87127805f7a6aeb46f69601a1473c6ef4b6",
+   "huella_original": "19fc9df6a23ede531e2982c66135b8315fd4217633de11f326f55f58f31f1ab4"
   },
   {
    "qualname": "prepare_wnc",
-   "huella_sin_docstring": "32c4d46af9980ddb065f5d5cd83a5486383016ca8d166bb58ac82c0ec6fc7811",
-   "docstring": "Columnas derivadas de WNC: unidades, compatibilidad, máscara, ambigüedad, tipo de edición, marcas y solapes."
+   "huella_canonica": "45c1bf24fbb5b0a3f51c6ef264aca072fa581333d86e09d3e2f5d6715cb4e85f",
+   "huella_original": "0464dd5cf4a95e3aab6acfeffd116b3b7f909bac61781472c0af3ad681d81609"
   },
   {
    "qualname": "preview_formula",
-   "huella_sin_docstring": "f1b41847d262bb420e8ab0a352d7a8bbc57c24e696b11d2a0f3972af0a85c007",
-   "docstring": "X sin las marcas, como en 4.1e (primera aparición, de izquierda a derecha)."
+   "huella_canonica": "bfb329fcf2545fac63e94d545860436ada48a88f34a0d29d10314eb063de62f4",
+   "huella_original": "63f97ab8c23ee6cda8af77df9ba831a09f77eda3e16131e87ce582f010a35d71"
   },
   {
    "qualname": "process_rates",
-   "huella_sin_docstring": "1c61642f28d14904dc26fc2ed19895afc7509765c56cd7e1a7381b272c183d62",
-   "docstring": "Tasas del proceso (guía 2.0 §9)."
+   "huella_canonica": "eb42b7b81c1d8e067d1f55a4888ce5b590dc5fcc873280228081c71bbdea429d",
+   "huella_original": "3442ed7be9ae21f7d23894c912b766e14035bc5e120bae65c90494264980400b"
   },
   {
    "qualname": "prompt_hash",
-   "huella_sin_docstring": "e8f9c04bc9bcad33aa404eee66659a4628cc8232ac485a45541bf1ca313b3ac0",
-   "docstring": "Huella del prompt (texto fijo, formato y ejemplos), para la clave de compatibilidad de las predicciones."
+   "huella_canonica": "51582156ac08dcd4333c89d0a9378546e5c097c96107e6c2d7ce7dbb9ac4bcb4",
+   "huella_original": "8d421cd7ad9f7395df7d5edc4880e3e090871ac1dea172c42e3faf864831f21e"
   },
   {
    "qualname": "prompt_text",
-   "huella_sin_docstring": "92fd0df2cb426013a09b12f30d7569a77e176afc59d3f88a0538ec73645d9286",
-   "docstring": "Plantilla de chat de Qwen con el turno del asistente ya iniciado en «Actions:»."
+   "huella_canonica": "bc79000d7572dc231364bc4fcc622af545ffec0f2e1ea8d12a1a68c4121869c5",
+   "huella_original": "c715d0f5291282297e8ec5d4d96d1bcbf5da59f5d47658a4d53ce3d578cd1c13"
   },
   {
    "qualname": "ratio",
-   "huella_sin_docstring": "f5a94f1dd22466bd2d8ccf2d17b2516fbc32a52f868daf054ab1a2464cad07fb",
-   "docstring": "finalize para Σ columna i / Σ columna j (0/0 → NaN)."
+   "huella_canonica": "18b52550158bda9714b4cc1c855020a2f0b0c9cf88b3024e77ea1d4c664bb481",
+   "huella_original": "d67b43d959f28b238df802aaa5f5ce82717ea877dc2d70804f0ddeee98c154a0"
   },
   {
    "qualname": "read_checkthat_tsv",
-   "huella_sin_docstring": "c485e10b4348e4d5b219c88ea2b63fa33ed7145b872f8f70ffada2859a8b9ff4",
-   "docstring": "TSV de CheckThat! como lo leen el scorer y el baseline oficiales (sin comillas como delimitadores)."
+   "huella_canonica": "da694c832a4ccf60662f8d6b2bd3841322c46209275e65363bbd922e7fcb8ee2",
+   "huella_original": "eb1e5a27576fdf2c15b0f8027266167323986551adf80f3b0f7ef78672f732d1"
   },
   {
    "qualname": "read_json",
-   "huella_sin_docstring": "2afb32f1141e9d59931480ce1951ebfd72c4daa9e1d655a4ffe9e1bf0f58e263",
-   "docstring": "Lee un archivo JSON en UTF-8."
+   "huella_canonica": "3683e3776b1c26512716e483d4e2645fa6b675b6e8df2b5cb35e90c73405e95e",
+   "huella_original": "839b32e7424372eae2b81631fb9ab66d9224bc83ea0db8bdaacec2b701217172"
   },
   {
    "qualname": "read_jsonl",
-   "huella_sin_docstring": "25774d63285e8b4733f4620df7347a21376638838c4db3a179c98dea3235c807",
-   "docstring": null
+   "huella_canonica": "61b468929e4d8eeb6a535164a7214070d893d41a0ad172d28f625102b5cdb02a",
+   "huella_original": "751a353ec5aa7379f4b437ec0c23e71c43043e915e51d9285e21b58e8536a511"
   },
   {
    "qualname": "read_sheet",
-   "huella_sin_docstring": "dac0cf124ede705bb62ee5cf74c5c12c1cded147e096f8ede34b738c9ba872c1",
-   "docstring": "Hoja como DataFrame de texto; exige columnas en su sitio y filas, IDs y X intactos."
+   "huella_canonica": "87302e857a56517929bc4579a1323ff27ebd822c2792ad746017c405e0e66845",
+   "huella_original": "3807e4800287f5cdf992f59dc3e5170c4d6c95531029232132df0245b0868f9c"
   },
   {
    "qualname": "reconstruct",
-   "huella_sin_docstring": "522453ded600651248a45fd6974baee8935018ec79026c6bc443274121262650",
-   "docstring": "Regla R1: une las unidades K, cada una con el hueco que la precedía en X; todo K → X exacto; todo D → ''.\n    Salvaguarda: si un borrado dejaría pegadas dos palabras que en X estaban separadas, se conserva ese espacio\n    (pegarlas crearía una palabra nueva, prohibido por el contrato de borrado estricto, §2.1)."
+   "huella_canonica": "b4a5d821f9e39142c86b1f5a2cff54b57e30a9c3b78a2f76342e47a5d01bff76",
+   "huella_original": "190709197da7d68f893296062139f3439b61bb7391dd7afa44b532313e490bae"
   },
   {
    "qualname": "render_answer",
-   "huella_sin_docstring": "66df9a6930bafaaab9d5b07c933247cda16b3845b76efd60e3aa954cca406c4e",
-   "docstring": "Respuesta en el formato del prompt (para los ejemplos few-shot): «Actions: K D» o «Actions: 1 K 2 D»."
+   "huella_canonica": "bca1621fe30452ac4b8dc06d8b3be5bce2783fa64a9a2d7ef0e098d2faf3626d",
+   "huella_original": "e4b0648ee74a80ffc3a82274398c78729533882c7a6eda8a00e7c4a0aed37766"
   },
   {
    "qualname": "repair_c1",
-   "huella_sin_docstring": "5bb334bea2bc5fdfc58a82633b872c98eb2f4104f059d83d07a3e67fb49a44cb",
-   "docstring": "Caracteres de control C1 (cp1252 leído como Latin-1) → carácter cp1252; los no definidos se conservan."
+   "huella_canonica": "63f255fe692ed71e99c4f51c0c45d6203fe733304b9355c392577366e081f73b",
+   "huella_original": "789c509e288aebe9fc157055a42768efb842f4efc7285a2c25827a233d4869a4"
   },
   {
    "qualname": "repair_c1.<locals>.fix",
-   "huella_sin_docstring": "6200207218a8cf3dad7c47245ce1d407f7a210917846bcc37328187d37bb84ac",
-   "docstring": null
+   "huella_canonica": "4c894d2616dfb778560f4d5a08d48986a4811af077dea430d94dba8b4c7e0ede",
+   "huella_original": "40d2128c6af2775e7a450013106b8621df6c1134b4d038934147cbc42c78b03c"
   },
   {
    "qualname": "replicate_values",
-   "huella_sin_docstring": "9fffd161c9aaf47797657631034cd50b2b0ee8727786003c1e4692a648eaa230",
-   "docstring": "Valor de la métrica en cada réplica (las estadísticas son aditivas: suma ponderada y luego `finalize`)."
+   "huella_canonica": "8769209df79d48a44dd7d6ca0204b6e30a03b4f3f0fe8b2f5b60cde563717670",
+   "huella_original": "0d24a8eea130c88aea22341cd96dd45d01c54cefc5eb36e2bb27228f01ce9f9c"
   },
   {
    "qualname": "restoration_checks",
-   "huella_sin_docstring": "f78b149e0ac6d6d7d3170a9cfb230de85d4526adc4df7101c90586c792d01bd2",
-   "docstring": "Checksums del artefacto, pod distinto del que lo escribió y semillas reproducidas en este pod."
+   "huella_canonica": "5751f7d4d569135cb2d57d1348abe7e073075fcba9f69eca693c9c07da862f82",
+   "huella_original": "a2495f38acca53cd3b9eefbaea0fbfe57d5b802e9cc84eab3fc08c284771b5c5"
   },
   {
    "qualname": "round2_items",
-   "huella_sin_docstring": "d6bec6e90be47c6e572f46805b06e1f4b637a91d8ad9b89c8fc927d55111c792",
-   "docstring": "Entrada de la ronda 2: filas RONDA_2 del Libro 2 con sus marcas finales, la ref_libre rechazada y la nota."
+   "huella_canonica": "3a7a03ede64358667828628fe01b34ddceb79eb5ea63ccfb8a9a8354f007b226",
+   "huella_original": "af8aeff0e49770703a1c6d4a7e9359a4edb2ff6f7b38264bd606926025fadbfd"
   },
   {
    "qualname": "run_b5",
-   "huella_sin_docstring": "6f9c6580585a4dd2cb2b3921f6e7efead2529330ed9ed8bc375b7666a18a48b0",
-   "docstring": "B5 y diagnósticos para filas con los campos de §5.5 que ya traen los flujos (sample_id, dataset, split, x,\n    reference, flow, routing, mask, y_raw, …). Devuelve registros completos, validados con validate_record (4.1d).\n    BERTScore y PPPL se calculan sobre salidas no vacías (INTACT y EDITED; §4.2); la distancia, también en EMPTY."
+   "huella_canonica": "1784ee08070919da89d8f205ad2765b1419036dab4bf4b2c5932cdc541ce2899",
+   "huella_original": "c5be07629796af59bd6e2c51475c28fb7500d7a284965441405cb8feede96727"
   },
   {
    "qualname": "run_pass",
-   "huella_sin_docstring": "87794b384992e52754d52b8c84f9ebb9a1181b9950ada4ea0d16f806c9b2aa1b",
-   "docstring": "Una pasada completa (B o C con k ejemplos) sobre `frame`, persistida en JSONL y reutilizada si su archivo está\n    en el manifiesto con el mismo hash. La clave de la carpeta fija código, prompts, IDs y versiones."
+   "huella_canonica": "094492491c6496812d00e40c6bef35bdb03e9ceed7e4449e7c9625d333447f66",
+   "huella_original": "3bae37b44debc09e52de388d9c6ae939490d3bd522fa7b7b2181446588ab7c1e"
   },
   {
    "qualname": "run_test_flow",
-   "huella_sin_docstring": "8d985047021547d3dc7b7359cba99ff146a0d05fc65b3d4f2ce8cd88e45784a4",
-   "docstring": "Una pasada completa: bloques ya terminados se reutilizan (mismo ID y orden); al final se unen en\n    {dataset}_{flow}.jsonl y se borran los bloques. Nunca se regenera una salida terminada."
+   "huella_canonica": "2536cce985d446835ce482f3ce455aaba92e9391f35c75583b4187dac5f250b3",
+   "huella_original": "8458151f028e9d897d4667471615220a9067eb1ab9001b7ef5f78920d30c3454"
   },
   {
    "qualname": "sari_add",
-   "huella_sin_docstring": "5fc4d4b74ef6bd272a9479aae801161ac4c3a22ea81b4d4429b588df9c53ea0a",
-   "docstring": null
+   "huella_canonica": "72944efbb094f3ad54cb64abb6546eeb5a43a3663261ed0a18d30d8be8760758",
+   "huella_original": "063b2c26dbe5e29a77e01d787b9d5c61b824d2b70c1e2d4989a963b4d7260c77"
   },
   {
    "qualname": "sari_delete",
-   "huella_sin_docstring": "5442f819073c49a22f686e24c5c6956d7299fb80d6d381773e196909fec9cbf8",
-   "docstring": null
+   "huella_canonica": "2eb1180855ed1f41d45441c8a36ba10043a8d1c33693288d35470618b0dde662",
+   "huella_original": "afa287c8d183049898fd3d411d28bf03541da2cc1e8b64b0b47cf844b1d5928a"
   },
   {
    "qualname": "sari_from_stats",
-   "huella_sin_docstring": "f3fe69ed639af6121131361d87127863c6545a9961a992275389328ffdb1d42e",
-   "docstring": "SARI (0–100) y sus componentes desde estadísticas sumadas (D12i: precisión en DELETE; 0/0 = 0 como EASSE)."
+   "huella_canonica": "951b33d18fd0b608d380ddc96f2dcc93cd888b6a3d534de5709c292c331bd6ce",
+   "huella_original": "2de90a25eccad8aa96629ec8bde6a442993d4a4f32b76d479f65d82d526cc9f0"
   },
   {
    "qualname": "sari_keep",
-   "huella_sin_docstring": "df8bb50f6684c9010cb805b8f0bca012e3dbe36075cfe2a1cf952f36a730af42",
-   "docstring": null
+   "huella_canonica": "7b0fc333a5d0e50732eeff3483f21c4c63356b6ba061b1cd0bed15890bc3704f",
+   "huella_original": "658511a2a24be3d4f8116968fbdf5d4e371d2acb83fd6783b94b02f235983274"
   },
   {
    "qualname": "sari_stats",
-   "huella_sin_docstring": "9e9b64e2d391f8a91d5c8a6a4c2d4678c74db984403ed63648e31999f742324a",
-   "docstring": "Estadísticas suficientes de SARI de una oración con el código de EASSE (9 conteos × órdenes 1–4).\n    Son conteos enteros que se suman entre oraciones: la suma reproduce `corpus_sari` y sirve para el bootstrap."
+   "huella_canonica": "78201ddb5521270ba29a76064f03095e7038b3e30a5032227e5acccdef67746a",
+   "huella_original": "8d70854401f75dd9667d39f17f41399781f316610e64f9b0e6f3843f1c3d9afb"
   },
   {
    "qualname": "sari_total",
-   "huella_sin_docstring": "c998b267eb45943501e54630e6681c52de95502b8901d3478962518a4c6dbd9d",
-   "docstring": null
+   "huella_canonica": "c8d3cb4edcbecceff9b3d0157538f41f0745682278dbee374cf4417f89e6a9c4",
+   "huella_original": "c84de9aba30896548a22a29ce9b9465db3dc4cf9686016ab679d2b47cd80ddb0"
   },
   {
    "qualname": "sat_spans",
-   "huella_sin_docstring": "9537b71df38e2ee467b54bcc10db1a1a70d7e8a29f2d145a2a6c68e1af633350",
-   "docstring": "Spans (inicio, fin) sin espacios en los bordes de cada oración de cada fragmento; marcador de lista final → siguiente."
+   "huella_canonica": "c8147c7386d4e9b605a7f16a0be6890efeee1256a97ad05f2f4e20e62c254d36",
+   "huella_original": "35d53175278dfb6b971688be94ab62dba91c7a0e95995936f7defa1ba9817078"
   },
   {
    "qualname": "save_audit_tables",
-   "huella_sin_docstring": "891da899f2cf9ae3f550f4d1dc3855c0df0618acae029e44a3af9d39c2014f26",
-   "docstring": "Guarda cada tabla como CSV y los escalares en un JSON; el manifiesto se escribe al final."
+   "huella_canonica": "73358a35b412aa9adee8b20e7802db58b0af926d53737167e43587db59de13fc",
+   "huella_original": "8c8db515dc489cfe058ce8e91ca9875c4f230b545a9eddcdbd22b4b9d8c5ab02"
   },
   {
    "qualname": "save_book",
-   "huella_sin_docstring": "71ccd75b84a0c643ecfd07146373d118cf83c1971189638f8e7b91600826da94",
-   "docstring": null
+   "huella_canonica": "f9cb5536456fdce781e31232901dada5b92e3bcfa6e2d9732a20d72f7b41499b",
+   "huella_original": "6afc2215f0760fb3a75d33802d539a54d31348bc169a89903400c91b14643488"
   },
   {
    "qualname": "save_figure",
-   "huella_sin_docstring": "7e5793327a590274526f7607185e274229a9058cbb7007be12c57ae67b5c1115",
-   "docstring": "Guarda la figura en PNG (sin metadatos de versión, para que sea reproducible) y la muestra."
+   "huella_canonica": "19c1bb9522ad56d00d17d91281a02447fd0b644b1a830bcaea4dec95e2cff69d",
+   "huella_original": "e7844edeb2c17683141fa07c85175516a186d98505ac83328cc98562b93cc90f"
   },
   {
    "qualname": "seeds_reproduced",
-   "huella_sin_docstring": "b718b3e8d23e7e8905b31505136a840642d504cf1051f2ce3304300cf518c4e8",
-   "docstring": "Repite los números aleatorios con la semilla guardada y los compara con los originales."
+   "huella_canonica": "74b62ed54265a71f70be90c68e621892f792514b7faf644c8fc0d6dd1d3f737d",
+   "huella_original": "f51a3a8bea4da3e50977f21c71b716afc40ba2016de75943200d0c9c2ed075af"
   },
   {
    "qualname": "segment_xlsum",
-   "huella_sin_docstring": "b82644549428707734615b7c008de41fef87d2efe5b50611d879c415909b9944",
-   "docstring": "Oraciones de cada artículo con offsets sobre el texto crudo; ninguna cruza el widget."
+   "huella_canonica": "fd045d4dc531e820e1d157601f8b4d3ddd980f74448d687be457438a126020c5",
+   "huella_original": "b48e78c72fcb4cd79a53c4b4675ff60fa827498a4336577f2bf1021422e73efe"
   },
   {
    "qualname": "sentence_level",
-   "huella_sin_docstring": "80a9160497df7239229a544e82848557041ee051c4134759868c7e23733dfd6c",
-   "docstring": "Métricas de E03 (D12k) sobre las oraciones: SARI y componentes, EM, Token-F1 y edit-F1, más estados."
+   "huella_canonica": "a04be25d2785266ea3315a7885b10bd5934da62e906b27c0508ca34f8377e334",
+   "huella_original": "e9282c4b618f67992cfb4a6490030d417206d814fd17d2986c16a91c70577400"
   },
   {
    "qualname": "sentence_reasons",
-   "huella_sin_docstring": "4c838189b9f1921a25771e3b0e6f9e4d2a78a3edb5f5ab5281ca3c5dbcd2e469",
-   "docstring": "Motivos de exclusión de una oración candidata (auditoría XS-05/XS-09; definidos con train/val)."
+   "huella_canonica": "4d6ed4a7946d2798a11ba8615f87ebd48e3d932e0fa02163d83d1411a72b6f50",
+   "huella_original": "6fabd582935e50a845a707b28f7fe0d67ebd77e395b74b82bc06d0e5cefe8ece"
   },
   {
    "qualname": "sentence_scores",
-   "huella_sin_docstring": "bc35108254991426356c5d58c9424fb3745e88d66f340e0b7f0886f36029d7e2",
-   "docstring": "Métricas por oración (D12k) frente a una o varias referencias. None si no hay salida (FAILED o y=null):\n    nunca se imputa como copia ni como vacío (D13a, D13c). EM y Token-F1 toman la mejor referencia; las\n    ediciones se cuentan frente a la referencia con mejor F1 de edición (empate: la primera)."
+   "huella_canonica": "b76a9346c80bbd8919ec0e9d052a112412a187c11d52c29f91c75e31e693693f",
+   "huella_original": "e3e574258940ff9f5eb9fa28f80ec63800bf26dbd52817757427453c52555394"
   },
   {
    "qualname": "set_seed",
-   "huella_sin_docstring": "81cd86e6fc2c81fa27dc26d4374bb628ad0e956f79574239e7ba9d693f37aef6",
-   "docstring": "Fija las semillas de random, NumPy y PyTorch (CPU y todas las GPU)."
+   "huella_canonica": "cc2e97046cf21c737037162c526509a8ea99fb0a67bfa5ab0ea16e2fc187d0b3",
+   "huella_original": "560b3ecb5935eb6ff70e5f3824c64db157eca1e0a52dd7b02e6739e02360327c"
   },
   {
    "qualname": "sha256_file",
-   "huella_sin_docstring": "5b0dc7e05bb8c12e65d3d08ff32d45f52f0ad4336a1b311c48eed35e1561e579",
-   "docstring": "Checksum SHA-256 de un archivo, leído por bloques (sirve para archivos grandes)."
+   "huella_canonica": "108d98c08d3d0355184bef74f2c6aa62ef00a62f2d4e2eb2e34e056926425b21",
+   "huella_original": "c6160b6f8ad81c2b7fa8babaf68c07e4b70ffa06c50fe7d6188e1339509be1ac"
   },
   {
    "qualname": "sheet_frame",
-   "huella_sin_docstring": "5c048adb16fca093733d1e2d8e83db596f5a131c00cd348ae0de9afe85e377fe",
-   "docstring": "Hoja como DataFrame de texto; exige que las columnas sigan en su sitio (se permiten columnas extra al final)."
+   "huella_canonica": "829fa95b3c8a6486f949a5121b444bf7a3e5da5d4e06cd6d8ad348066ee0f079",
+   "huella_original": "735c88f17f091d5c13556c72369dece05b6555ca528e72e1f5517ccc1a23d475"
   },
   {
    "qualname": "shingle_hashes",
-   "huella_sin_docstring": "f077228bb46ddff27b5a36f23ca2134d66a68d821052d42682945f23a4311bca",
-   "docstring": null
+   "huella_canonica": "193b4737afb024745cd81881717643aac3998cdb27b90b91e1975480f01e507d",
+   "huella_original": "0da75885ca7f69575c846c6c0f7a1b9aed6dc646072093081e73375b67d019e8"
   },
   {
    "qualname": "show",
-   "huella_sin_docstring": "4bfdf4f9e2a3047bc4196ebac57ecd098162990b37b3da62b8af3427158d87f3",
-   "docstring": null
+   "huella_canonica": "32ebac27ae21a0ef1b567c8a30cfd19879ccbb0be2c46ca6cea0e6e40e01660c",
+   "huella_original": "4d455690572b4314c19c49febf42351e4ee3a354dd42a71f19598bb27309b4a1"
   },
   {
    "qualname": "show_examples",
-   "huella_sin_docstring": "af611396fd80a5d6895ac5936c353680bd22c7ea1373a7640612076bd156950c",
-   "docstring": "Sortea k de `items` (ordenados por sample_id) con la semilla e imprime sus campos de texto."
+   "huella_canonica": "f3786ef5ae0fe6f5e0f7c31a137e1f30542da8d2b57ce2aade223804dd51cb5b",
+   "huella_original": "06fb112de54dcb7d7d5f223efe489c7b0b4fe93e4b667711738eb37d6266cccd"
   },
   {
    "qualname": "show_table",
-   "huella_sin_docstring": "bd56cad15981e5f7e89f4edf4f6d9e89ffc0eedf290aac45f5dd151f7afd9a50",
-   "docstring": "Muestra la tabla en Markdown y, si `save`, la guarda en CSV y .md junto a las figuras."
+   "huella_canonica": "22df12dd7098b7e3535f6b1139d287e3d17fe20a8ef9ae6ed34b23be1a2dec72",
+   "huella_original": "cdf43c4b72de0e9246762f8ecaf9be09e8e483b52e798383d5a7e195e47ccfe8"
   },
   {
    "qualname": "single_folder",
-   "huella_sin_docstring": "e51455b88db1a03e783837dddf28cd18347ccfe1a8a1b90969e4732ff1d94527",
-   "docstring": "La única carpeta congelada `prefix*` de artifacts/metrics, con su manifiesto verificado."
+   "huella_canonica": "3f8210776e1d6bd539e8d1e6b6130ff6fd438fe8cb9fa92dc9e046e84878e1d0",
+   "huella_original": "3cebee3764faf86f356283e882e6ab0f4c88ebb61fb834b7f83a5147d6f6b535"
   },
   {
    "qualname": "source_is_complete",
-   "huella_sin_docstring": "8aafec9a3460e70dba90c789fdc4ddf2e60ef1a99174023df74857a6705fa11b",
-   "docstring": "Reutilizable solo si el manifiesto está completo, es de la misma referencia y sus checksums coinciden."
+   "huella_canonica": "12bb7a7d3d4e61c1eb9e9034b783bb698ca9eabd92c17c4c7a7a9c3439be4505",
+   "huella_original": "2362b059f51de449b6b78b78c4fa3c335060a924164e2fdf7ad5a3ed9d1bad31"
   },
   {
    "qualname": "split_overlaps",
-   "huella_sin_docstring": "258bb1c7a98124f0ed586c9379651631725c745e91a984df0bb1fd915ff8a94c",
-   "docstring": "Para cada par de splits: textos normalizados, source_id y group_id comunes (dentro de 'scope', p. ej. idioma)."
+   "huella_canonica": "907544ec889528cbd4c8c3217349fae4dbb6453ee72429e2f9691b159089744f",
+   "huella_original": "7689004e7ce1ea0cd521129be3ca03e3deead04e8c1e9663a9d440e9b1b0b534"
   },
   {
    "qualname": "star_rows",
-   "huella_sin_docstring": "2d18905d66c2aa658635a405349ae0bbdcad5c223797a14391e0a75c197d4b2f",
-   "docstring": "Filas ★ (se anuncian antes de responder): las de orden impar (1.ª, 3.ª, 5.ª… de la muestra)."
+   "huella_canonica": "122cb17840cfbcac27f1ac87dac80d56e2134ee1048be04d0f3a50ae2f30592a",
+   "huella_original": "ca84a8960f72dfedc2898e5add6738da72d9773daa1fed0bdb81705c2b837ea1"
   },
   {
    "qualname": "stat_matrix",
-   "huella_sin_docstring": "91c95f7a660e7ae0ea3dcc951e8016c95e589eb7b4ede868d2c037db65ec53ce",
-   "docstring": "Estadísticas aditivas por ítem para `metric` (fila de ceros si no hay salida) y máscara de ítems con salida."
+   "huella_canonica": "7923c280340d472018e79b2532b28bd3536b605d18848c79c4f7d3d6998a32ab",
+   "huella_original": "ae735e595081efd0677613900576c52d4caa46ee7bbbcee19ebef9a4451a55d0"
   },
   {
    "qualname": "state_of",
-   "huella_sin_docstring": "d7f1d0c16c15d86bd442edace81400d800becec3a4b86a68123558dd5f9c2b8b",
-   "docstring": null
+   "huella_canonica": "9880c63e3ecfbc98ad8478a38c616e544b759ad0cbedcf916963604ea9b1feee",
+   "huella_original": "7af1d3bf3145d83299a7e0f0555b7fd51cb73ae2eeb4b77164836eb62f52ea2e"
   },
   {
    "qualname": "steps_for",
-   "huella_sin_docstring": "b5159da3b9307fafe4a2777114538bef757c5afc67f13ecd0c1e7a9edf4a5c28",
-   "docstring": null
+   "huella_canonica": "50064b78034a505dff11c204912f23fbaf5a15cdf7b57eef8c76a9dca3bd6492",
+   "huella_original": "8ac193fd6d1420166c61b1d22cd6e2d2b22ddb7c34735a14f580b85ddbb0fbff"
   },
   {
    "qualname": "story_links",
-   "huella_sin_docstring": "8dcecf84a665a37e8b4510883f7e416154a3906cfa2f7c9090bf842b9bd59b7c",
-   "docstring": "Para cada artículo de b, artículos de a de la misma noticia (criterios de la auditoría XS-06)."
+   "huella_canonica": "11ba87a2e8e8085536ebf8c8ab09ecad6c18efb65708f1ee6afa2620b59ed400",
+   "huella_original": "c8e83f22a7539b34a03fff4920f7370a9ea8587ab4d6ef5318a541a755283b15"
   },
   {
    "qualname": "stratified_sample",
-   "huella_sin_docstring": "b488cb1b52c1a747e698edf1ae3703df8cc50482317f78c96e86aae5ace8b0d1",
-   "docstring": "Muestreo de D12b: en cada estrato (orden fijo OBJ → SUBJ), recorre una permutación con la semilla y toma la\n    oración si su artículo y su grupo de noticia no están ya en la muestra. Devuelve la muestra, con el peso N_h/n_h,\n    en un orden aleatorio que mezcla los estratos (orden del libro de anotación)."
+   "huella_canonica": "d3fd9ee710483fef184bd2f23cdd09f9af0839448621d0c6025dae29df7e7ac0",
+   "huella_original": "7d314c28c9a404542dc6ca6b1fa6ad87c9b0361d11dde7638e84398d09436dfa"
   },
   {
    "qualname": "strip_cf",
-   "huella_sin_docstring": "cd1c1b744f10218ff24d2069239339b06b9f9a9759baff0124899ea042b6fdfc",
-   "docstring": "Quita caracteres de formato invisibles (categoría Cf)."
+   "huella_canonica": "92863332d142009b663bfcf68a026a1bc156603beb554e5ce0f67aa7af47d71a",
+   "huella_original": "878d2a58c8d61b14939009963bb161b91242fef0bf48bc0c25c09533d1dbb82f"
   },
   {
    "qualname": "style_axis",
-   "huella_sin_docstring": "80899436ebbcf34911bf210df69c1eeda2832d785cbb94054b9aea00d59b75c6",
-   "docstring": "Ejes discretos: rejilla horizontal suave, sin bordes superiores ni derechos."
+   "huella_canonica": "a76f8cbfbbb11fcd9a623c9060319ed2c16ece2455d1acade60acd9e9789ca58",
+   "huella_original": "b6f805673f0478d657b8a38d94d21fcb4d445334d208c1cdbc13030f3d113f8b"
   },
   {
    "qualname": "test_rows",
-   "huella_sin_docstring": "4e87c0049ae6a18a124c426ea9b825977123473149b5bfeea90d17144686c2d1",
-   "docstring": "Metadatos de §5.5 por oración: WNC (inglés, referencia humana) o MBBMD (español, sin referencia de frase)."
+   "huella_canonica": "9b20a48836dd8cbfd77bd87622dccfd00e0c5d3afb7b2e7464cfd6fe8a5c386b",
+   "huella_original": "5d018e2e290d2bb99793bab6055735b494880915073d460179f08582aadf81df"
   },
   {
    "qualname": "tidy",
-   "huella_sin_docstring": "79ec3fcd5e66d1e6950d9bd9659eb1e584153b1a0bd93afc2aa25de5109c4430",
-   "docstring": "Ejes sobrios: título a la izquierda, rejilla suave y sin bordes superior ni derecho."
+   "huella_canonica": "3b1e656347f3f0418ad5edbd021eee76e13b705ce1200a65d394949887276e89",
+   "huella_original": "ac77ba412b2e3ffc16297f9278c6a60edf365436b6be9cd33ff4679dfe72c193"
   },
   {
    "qualname": "tiny_a",
-   "huella_sin_docstring": "61e36c065847d717f6e9aca5a1ca2d606bfef81a05131ce9d39694e0d8b14497",
-   "docstring": null
+   "huella_canonica": "2a67d2864245dd3aa24d1a10aa013ed75dec52748d726dcc73e2e2914d89cca0",
+   "huella_original": "ca96494994238423a6599c3517dfe8b93da7bc673a5aa02bdb226c6c2f0605af"
   },
   {
    "qualname": "token_f1",
-   "huella_sin_docstring": "a3542336477d5143f39304e48f14e95275bd900cb976b3a6c8391bb16a782417",
-   "docstring": "Token-F1 por oración al estilo SQuAD sobre multiconjuntos de unidades léxicas; ambos vacíos = 1, solo uno = 0."
+   "huella_canonica": "273e882eabe8c87f4f211e8d19e9d7b8eb8f1b1d13621a27ff8d47904eb9eac8",
+   "huella_original": "92a85b79c83239f36069612d4e609ebab798c2b05abb2211eac450aaef5cb3e2"
   },
   {
    "qualname": "token_window",
-   "huella_sin_docstring": "babaa0844e77969e88fb954db0f0dc9d2c785a4cb90cc8205bf7c8af08d8db30",
-   "docstring": "¿`needle` aparece seguida dentro de `haystack`? (unidades de métricas)."
+   "huella_canonica": "51d2b3e72717adf6aeb687eb0ff2711da4ff0ff13a93520a07acc346516ec580",
+   "huella_original": "ebbc313e17d42d2357226e0f1c3d399bff064b77ae369aabe20049e8f66504c9"
   },
   {
    "qualname": "train_a",
-   "huella_sin_docstring": "722d34acb97c793bd2a09ebf25a7a8b9bf931059022ba40c87e50c74adaac951",
-   "docstring": "D12h: AdamW (sin decaimiento en sesgos y LayerNorm), calentamiento lineal, bf16 en el paso hacia delante, recorte\n    de gradiente; pérdida solo en el primer subtoken de cada unidad. Corren todas las épocas y se queda la de mejor AP\n    de DELETE en dev compatible (sin umbral). Una pérdida no finita detiene el entrenamiento (diagnóstico de D12h)."
+   "huella_canonica": "1847946ae88bc19b85e25d82305c7abaeae8209d8f39ffd0e1acd71647eee68f",
+   "huella_original": "1fb2f9fa511dc2c1a2f594fb26955e3c7175a822da20f81c88fd6a2ac1636dba"
   },
   {
    "qualname": "train_b1",
-   "huella_sin_docstring": "6b7108a010dce3748c6fc35c6dec5a32eb4c8456b2085c748b536358e8d90304",
-   "docstring": "D12h: AdamW (sin decaimiento en sesgos y LayerNorm), calentamiento lineal, bf16, recorte de gradiente y\n    evaluación en dev por época; se queda con la mejor época por macro-F1 a 0,50 (paciencia `patience`). Una pérdida\n    no finita detiene el entrenamiento (diagnóstico de D12h)."
+   "huella_canonica": "40df45c82830859c3c62565bfba8058c4623270167eb7b04574bee803f72da0d",
+   "huella_original": "3731cfd08595ac952d8a11b9def222daba5786df483624b10a9e70c097e3b16e"
   },
   {
    "qualname": "transfer_metrics",
-   "huella_sin_docstring": "42d5c8efda6c528c139c8254e3413dc69cebb184fcfcb80afc4322ad48b8acde",
-   "docstring": null
+   "huella_canonica": "4f1eaf542f5b510f3f8877e68bcc2ae540701d7524030274f3dcca03449596d8",
+   "huella_original": "af526c4acf5027ce768970b7ff0465a6d6e242d505ff6ba61b6e60c15ddfbb9a"
   },
   {
    "qualname": "typo_map",
-   "huella_sin_docstring": "506b6f9d05222454e76e7892cc8d9b00b2189fa750a9e96f145646891f636751",
-   "docstring": "Mapa tipográfico 1:1 declarado (comillas, apóstrofos, guiones, espacios Unicode). Solo comparación/métricas."
+   "huella_canonica": "939d0e751b2d86c5eb31af88074d79875b4a8487d469f152133b2ddf34824f06",
+   "huella_original": "ffb6485231e9fb62f5b4f09a14964d235b6fe90fa7f1fac254abb67f16d3306b"
   },
   {
    "qualname": "unescape_v1",
-   "huella_sin_docstring": "7c7488f3b84b5cae0921d61635eaaf17a899e7054489c0720f19b277d581a0b2",
-   "docstring": "Deshace el escape CSV solo en V1; V2 y comillas impares son genuinas y se conservan."
+   "huella_canonica": "bfc72b7df10e3736da32b1bc62dc0b8330010cf73e97093288de521f302d5255",
+   "huella_original": "5ce77055ec1ada9882ce0cd4d2011c2911a7ef255d78be725adf47fae6dc20dd"
   },
   {
    "qualname": "unique_ids",
-   "huella_sin_docstring": "fd4b9eec99704a1e4150a2ed5e1b0eb1887523b9dad62f620bdd7ee6d7dc071a",
-   "docstring": "Añade '#2', '#3'… a los IDs repetidos (p. ej., un sentence_id duplicado con otro texto)."
+   "huella_canonica": "908adec0f576cce5fa02af62d8644ed8d26a07a94a975c0159fb53e76e7d4639",
+   "huella_original": "892e74fbbd60e26b261df3e154865089c9a133cd9f1163da7bc12f143d3fcfb9"
   },
   {
    "qualname": "unit_key",
-   "huella_sin_docstring": "976cfdcdfe1b9a260ea9817ec359a316a537f11530683c3408dcbf0c3b69827f",
-   "docstring": "Unidad comparable: sin diferencias de mayúsculas, comillas tipográficas ni caracteres invisibles."
+   "huella_canonica": "af5775985eaf0288d8514bbf0336c929f0eba9382ef222ad4094bc749a7e5df1",
+   "huella_original": "3868760e79415bee007193d3145da9d12d91b682b9bb6db5cb11cc71c7df25e2"
   },
   {
    "qualname": "unit_metrics",
-   "huella_sin_docstring": "4ad8a5f095d545bfacc2af817691c2d467733a3a983eb38cc9ebecc1ee46429a",
-   "docstring": "Métricas por unidad en pares compatibles: AP de DELETE (sin umbral) y, con τ, P/R/F1 de DELETE y de KEEP."
+   "huella_canonica": "03116914c59a83b335b2d2ea66e35446036526d563b97d15110e56866fbe31a4",
+   "huella_original": "d6de7daf6c79bf044fc9d23bf75b329c368f103d2f40f01477e8e3507a033cc3"
   },
   {
    "qualname": "unit_texts",
-   "huella_sin_docstring": "20bebd26c6ddf5818327babb82dbcb8cd369db9a918c167823ce8227b51d7968",
-   "docstring": null
+   "huella_canonica": "0de2f473cfec44752ae471d9b1cc099445ac3bb09d52603d88eaf84cdbf19f65",
+   "huella_original": "fcd423980fc8895e3d36277e8e1b419bd7a27696eefe8e1f9d7bf7b5c744a3b9"
   },
   {
    "qualname": "units",
-   "huella_sin_docstring": "8cac435bfdcb0fec75a01f61cd5ce8f5f743b766cb3d31eb114fd93720fb477c",
-   "docstring": "Unidades léxicas (texto, inicio, fin) con offsets sobre el texto recibido."
+   "huella_canonica": "2a4b7654315b41230359df6eed230a7655cb6fdaee53af06c5909d612788177c",
+   "huella_original": "afc9be992d7838f944517d60cb9924b26c760dd417f5dcc07aa8c404e17b5b6a"
   },
   {
    "qualname": "units_block",
-   "huella_sin_docstring": "41183c925f7bdaf9db489fa4cca478205b05732956048bd872fdc6a257a8beaf",
-   "docstring": "X segmentada con la tokenización compartida (2.1a) e indexada desde 1, una unidad por línea."
+   "huella_canonica": "ff308fb84266a723686115e0f818d708d7c753e69745de801750462a00fc71ee",
+   "huella_original": "96948b982c44feebe551cf59264cd5644c8e063ff4bcab3eb71977998749a872"
   },
   {
    "qualname": "v1_columns",
-   "huella_sin_docstring": "720836ed6e438a5da4e6d1581e99fe8c09891cf706fe3c8306b352b991c30f6b",
-   "docstring": null
+   "huella_canonica": "5c559d8786e049e11690343af6c1af2a5344771a0aab8a4d0e2c26aa126a8f1a",
+   "huella_original": "0dd39ade4aa7576fa1ad5e6206ad64d6ea1dc7fac406ef7861284cf4990d3e87"
   },
   {
    "qualname": "validate_record",
-   "huella_sin_docstring": "70818d2105def27f820b4a9edf49d65e3f93511cfadad7ab5f8e9a28c0c0cb67",
-   "docstring": "Problemas de un registro de resultados (lista vacía = válido): campos, enumeraciones y coherencia de §2.4."
+   "huella_canonica": "78de976b94b6b24218795ba4bc05c65033350b4398b5494733efc0ff6721fb4b",
+   "huella_original": "343359132592c92be842e63b798cf14be0700af1ef6a35732b39ea7f0aad9dac"
   },
   {
    "qualname": "verify_manifest",
-   "huella_sin_docstring": "2eeb0e7c198733955a9f0bc7431e7f003eeb6fd7f11fd0c8490ef35aa120c279",
-   "docstring": "Compara cada archivo del manifiesto con lo que hay en disco: ok, distinto o faltante."
+   "huella_canonica": "066b1e8df39f32831b951a8714cd3f9353f7f8f623da205e98d8abeb4629e593",
+   "huella_original": "e38090c24d51832de043c9c8755b5724954c430e6e4e588b390a205bba6d166e"
   },
   {
    "qualname": "weighted_metric",
-   "huella_sin_docstring": "de4b2794f89159114220e5c1d6cc66042c4160b0f4a2cc32628aae8a6ace8a78",
-   "docstring": "Métrica de corpus (D12k) con pesos por oración sobre sus estadísticas aditivas; NaN si no hay salidas."
+   "huella_canonica": "42a60467d316f12d7167a1779a8445655d13ab876c58385a399f201dfff19061",
+   "huella_original": "44025b82d857ab016753b76c7cd1eaf94cf53dadc330ba6c58e46e8cb66927c3"
   },
   {
    "qualname": "within_split_duplicates",
-   "huella_sin_docstring": "cc33f70ab6367d6fcc76a71bc664db1bab75691ca2a47bc08d75bfcd897a9c6e",
-   "docstring": "Filas cuyo texto normalizado repite otro del mismo split (y del mismo 'scope')."
+   "huella_canonica": "6b44c07425701797fcc741e0d91f51a058a95810515894f02f1e04b37ba8cf19",
+   "huella_original": "fc6110aacade761e5b0c372a3325d7f2b1cb801c8cbd3c4511c18720c5487acf"
   },
   {
    "qualname": "wnc_full_contains",
-   "huella_sin_docstring": "1587effab6afda8cc92a8ee774db2bacbaa7730008e09366bbcb1def100261f0",
-   "docstring": "Pares (X, R) de biased.full y cuántos pares de una palabra de cada split están contenidos en él."
+   "huella_canonica": "c81fb3d7322c18b749b5062b445aa47d0a1e10a1440e175c6ffd2b21dba72e7d",
+   "huella_original": "a323f6eed1e8299eb7d43d67c7178459646d75b80ce4db38c5c32b32f4bf4783"
   },
   {
    "qualname": "wnc_rows",
-   "huella_sin_docstring": "7b0fa33f345f4e30c87c6b0814edf07cdfa8c35863523aa28c71a70abd5c170e",
-   "docstring": "Salidas congeladas de A (E06, Y reconstruida con R1 desde su máscara), B y C (E07) en los 684 pares de dev."
+   "huella_canonica": "5f0a48f34a76cf3d2b3e2f1445fb53b8628d5f076ef006cca28b1f43ac388775",
+   "huella_original": "d2edfd536b653d06848eaeff20bebebd17847089442c47b69956057798b6f35f"
   },
   {
    "qualname": "wnc_rows.<locals>.output",
-   "huella_sin_docstring": "812c5ff4d601810bd3f0406822c52a77f733efe003e8233b0f43586a5d7cee78",
-   "docstring": null
+   "huella_canonica": "0adb7221024435341910973e99b20c60bb595f3a5f91d2268a8aa61b9d59b80a",
+   "huella_original": "15a2d9edb2660f2d073312dfef79682f5ac01ec3d7ade6e7fc8322dd68d19d50"
   },
   {
    "qualname": "wnc_rows.<locals>.output",
-   "huella_sin_docstring": "e1552ab7b95598f02b4d746d15068008e83854a8a82d96469e3c7113d843cff2",
-   "docstring": null
+   "huella_canonica": "2e8b5351a9b2a16696aa2607c5acd64ad4b45cabb48700e3a5cf315a2264f278",
+   "huella_original": "d28b764bc4a478809f3c239542b21d35431295cc5ffcbd69868f2e7ba3f6e2e6"
   },
   {
    "qualname": "word_count",
-   "huella_sin_docstring": "21cf984770f0b81b184a16b2f4d61dcdef7b42dde3abebe2e10ec423ec2f4da3",
-   "docstring": null
+   "huella_canonica": "3b6f8a807da17d26e1958972db8e2305fbfa1247987321945a7aa286cb85df13",
+   "huella_original": "546cb27a240941c1e73f718337f8dcc84270dbc9597542f89a7ab037fc2a72f3"
   },
   {
    "qualname": "word_keys",
-   "huella_sin_docstring": "0adea3f6ea2a8e82de82cfc0c3a3f17131ee742d271902be7c51e157c7d5ad8f",
-   "docstring": null
+   "huella_canonica": "5a5d2daba5be8b8c3bd1adace4652cfff00906311c997cc565c5e4202b6e7d47",
+   "huella_original": "e15d45bc6826dca608974c93edfc1344d27c0096d0ed894e8f3af7b01d5857bc"
   },
   {
    "qualname": "word_lengths",
-   "huella_sin_docstring": "21273c8b1b093c678879843ae521743e5fbb742aa0d29549a964f406dbc89fcb",
-   "docstring": "Número de palabras separadas por espacios."
+   "huella_canonica": "9e98674010fb76a26c21d7ad9ea3f9627fe8a32c49e9e924ad837d0dd58b277d",
+   "huella_original": "7344123e0748ef3594548e4704983ed0b80c26e89f447480ec33bec0e9599318"
   },
   {
    "qualname": "write_e01_test_artifacts",
-   "huella_sin_docstring": "ad51fe4e0d939976d1b1f91cb0c58c13bb2f2e7fadef5ca9179fea24f48feb5d",
-   "docstring": "Crea la carpeta de prueba (JSON pequeño + archivo grande), escribe el manifiesto al final y anota el RUN_ID."
+   "huella_canonica": "5fdf7106f8d027ac635e880908584a6e24254f2c42af73ec500f089459b6b638",
+   "huella_original": "6124844d2997979a1ae69a91b9ed5c7eaa3889f09024208f0823468b340098ff"
   },
   {
    "qualname": "write_json_atomic",
-   "huella_sin_docstring": "cf15545239446b01adff0d407756350c2f9448bdb34aa99938f86ed9da82c781",
-   "docstring": "Escribe JSON en un temporal y lo renombra: nunca deja un archivo a medias."
+   "huella_canonica": "be3b1fe0114947963f5a35287682017397c846e2a6b53cdea55b711cd40da725",
+   "huella_original": "f89b9d4816b19d751d4b65121745dc9030803d809bb4259561a73cf7b1361795"
   },
   {
    "qualname": "write_jsonl_atomic",
-   "huella_sin_docstring": "c5a1a6b0667700de503d98c7050607a9d4ce6796598a62dd3750381f4325ef24",
-   "docstring": "Escribe una fila JSON por registro en un temporal y lo renombra (nunca deja un archivo a medias)."
+   "huella_canonica": "481987aa9563695d162005d1c8a3e72d7767f0dd7a198b266095d3e0fe2ccca6",
+   "huella_original": "69c5178911590fc12ed52ca6e883884547f674bbccd0c3b5cce7c53a49a7e71e"
   },
   {
    "qualname": "write_manifest",
-   "huella_sin_docstring": "a775d5cb9d6e87269601cdee3c9560f69a911aa56ffbb93399693562f08782e9",
-   "docstring": "Guarda tamaño y checksum de cada archivo. Se escribe al final: su presencia marca el artefacto como completo."
+   "huella_canonica": "8de7470e3b5da10d93ab1b5e5b2411b9c04ea0d727bb04be369f40c11115b14f",
+   "huella_original": "1230d55522949c278a0cacb58affe6f3401acd7dd3c15163fb360af8ebbdbb90"
   },
   {
    "qualname": "write_reply",
-   "huella_sin_docstring": "8f5983f29f096926c552f3e6c81aa55bb4851f84ce3aa06821e303659bd111c3",
-   "docstring": "Guarda una respuesta simulada del agente y devuelve su hash (lo que se anota en el registro)."
+   "huella_canonica": "44514a9d17d5d2d65861a25bda25537c1895c84a1191cd3773a68002d3f35b4f",
+   "huella_original": "a385ca51d051924bea1cb6e2592694b3eea18f97f4b7adcaaf834295ac79c45e"
   },
   {
    "qualname": "write_synthetic_file",
-   "huella_sin_docstring": "24d8ef1a689843ab7b227097a5d380f8e6d0e11cf46521538432d2b143f3cea0",
-   "docstring": "Escribe bytes pseudoaleatorios reproducibles (no comprimibles, como los pesos de un modelo)."
+   "huella_canonica": "910a965ebd6b5fdebe0ce250a2990a658db525601c777c835974492be38c6573",
+   "huella_original": "8e736a0fb3ee549640decf166d295920f77f69850981173684305b0ea7a97f07"
   },
   {
    "qualname": "xlsum_rows",
-   "huella_sin_docstring": "7180d8f66c6f46d27487ac05ddc6a2589cf439e331dc2556079522e8be62d348",
-   "docstring": "Las 50 oraciones de XL-Sum val de E07 (sin referencia), con B y C de E07 y A calculado en 3.5d."
+   "huella_canonica": "e662102f3a991d8b4b90714abf6ab1a7affba9bb22f0cab753c9d9cd3788d851",
+   "huella_original": "cd9fb6b510ee5a4908e20e52423548ee377aca609406e15b54ab3a8c782ebda1"
   },
   {
    "qualname": "xs_b5_summary",
-   "huella_sin_docstring": "38dd6251b897495c9731fa50af592bb70f1176f317126350e679523763757101",
-   "docstring": null
+   "huella_canonica": "f8ce0916d8c88cf98d88c1e97d2f56a07714ded820a71ffcb9f533ec87d8f021",
+   "huella_original": "c1b6f49c5958f0269d0e2782033c705ac5bff6dcf4862c4a19e0604fef7d1183"
   },
   {
    "qualname": "xs_flow",
-   "huella_sin_docstring": "e98417f2c317b9700aaceaea5e0a6aa9ee6a6466b48e96d896a966a954e3f3b4",
-   "docstring": "OBJ → copia literal; SUBJ → el rescatador `flow` (flow_outputs de 4.2c). Se guarda xlsum_{flow}.jsonl y, si ya\n    existe con los mismos IDs, se reutiliza sin regenerar."
+   "huella_canonica": "2aedf30380f8451314a7ea14eb172b3c591a8a3941d94234f7e17aeaa7729f80",
+   "huella_original": "87df5a023f583a7d3fe69101db21e7b5fb72110ba941eea5ecc49e86f5f2988d"
   },
   {
    "qualname": "xs_rows",
-   "huella_sin_docstring": "d152cc4d3085a4a9177b4170d3460b003871e5d3f34979b3b107522cc58d63e2",
-   "docstring": "Filas de §5.5 del flujo integrado, en el orden de la muestra; la ruta de B1 es la misma para A, B y C."
+   "huella_canonica": "f32d1083ffd4628cc6b6f4588cc602a8b5c4e6546996a204a15640d9b0a77819",
+   "huella_original": "129798ebde34a37d61136c6126ca768ce2d0b7bb3e7f4a0ac9c5d8f343e3a29a"
   }
- ]
+ ],
+ "excluidas": {
+  "qualnames": [
+   "load_xlsum"
+  ],
+  "motivo": "constantes frozenset: su huella depende de PYTHONHASHSEED; ninguna entra en una clave (lo comprueba infra/verificar_d34.py)"
+ }
 }

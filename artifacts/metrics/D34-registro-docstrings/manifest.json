@@ -1,12 +1,12 @@
 {
   "stage": "E10",
   "kind": "registro_docstrings_D34",
-  "created_utc": "2026-12-03T22:23:24+00:00",
+  "created_utc": "2026-12-03T22:30:59+00:00",
   "files": [
     {
       "name": "registro.json",
-      "bytes": 71500,
-      "sha256": "54d472a90f6c668d86055b81b3841757444ec23c9ea81c99217d145598987e73"
+      "bytes": 59965,
+      "sha256": "caf94f1466f34586b530e6c29ebca45bae9e7aae7567e839447500b68e3dd78d"
     }
   ],
   "complete": true

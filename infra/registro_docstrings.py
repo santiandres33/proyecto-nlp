@@ -1,18 +1,20 @@
-"""Registro de docstrings de D34: congela la docstring de cada función del notebook antes de la limpieza.
+"""Registro de D34: congela la huella original de cada función del notebook antes de la limpieza.
 
 Las claves de los artefactos aprobados (p. ej. `E05-b1-55502714e5ae`) incluyen una huella del código hecha con
 `code_digest` (celda 2.1a), que en Python 3.12 incluye la docstring (co_consts[0]). Para documentar el código sin
-cambiar esas claves, `code_digest` usa la docstring registrada aquí mientras el resto del código de la función siga
-idéntico. Cualquier cambio de lógica cambia la huella sin docstrings, no encuentra el registro y cambia la clave.
+cambiar esas claves, `code_digest` devuelve la huella original registrada aquí mientras el código canónico
+de la función siga idéntico. Cualquier cambio de lógica cambia la huella canónica, no encuentra el registro y cambia la clave.
 
-El registro se indexa por (qualname, huella del código sin docstrings). Guarda también la ausencia de docstring
-(None). El script falla si dos funciones con el mismo índice tienen docstrings distintas.
+El registro guarda la huella original de cada función, indexada por (qualname, huella canónica). La huella canónica
+recorre las instrucciones con sus argumentos resueltos, así que no cambia al añadir o editar docstrings (ni siquiera
+cuando añadir una docstring reordena los índices de co_consts). El script falla si un índice es ambiguo.
 
 Uso, desde la raíz del repositorio y con el notebook ANTERIOR a la limpieza:
     python infra/registro_docstrings.py proyecto_nlp.ipynb
 """
 from __future__ import annotations
 
+import dis
 import hashlib
 import inspect
 import json
@@ -30,13 +32,28 @@ def has_doc_slot(code) -> bool:
     return bool(code.co_flags & inspect.CO_OPTIMIZED) and not code.co_name.startswith("<")
 
 
-def digest_without_docstrings(code) -> bytes:
-    """Huella como la de `code_digest`, con las docstrings propia y anidadas sustituidas por una marca fija."""
-    consts = list(code.co_consts)
-    if has_doc_slot(code) and consts:
-        consts[0] = "<docstring>"
+def canonical_digest(code) -> bytes:
+    """Huella del código que no depende de las docstrings (propia ni anidadas).
+
+    Recorre las instrucciones con sus argumentos ya resueltos (valores, no índices de co_consts): así no la alteran
+    ni la docstring, que ninguna instrucción carga, ni el cambio de índices que provoca añadirla.
+    """
+    def value(arg):
+        if inspect.iscode(arg):
+            return canonical_digest(arg).hex()
+        if isinstance(arg, frozenset):
+            return "frozenset" + repr(sorted(repr(x) for x in arg))
+        return repr(arg)
+    parts = [repr((code.co_argcount, code.co_posonlyargcount, code.co_kwonlyargcount, code.co_names, code.co_varnames,
+                   code.co_freevars, code.co_cellvars))]
+    parts += [f"{ins.opname} {value(ins.argval)}" for ins in dis.get_instructions(code)]
+    return hashlib.sha256("\n".join(parts).encode()).digest()
+
+
+def original_digest(code) -> bytes:
+    """`code_digest` tal como era antes de D34: incluye las docstrings (co_consts) y los índices del bytecode."""
     parts = [code.co_code, repr(code.co_names).encode(), repr(code.co_varnames).encode()]
-    parts += [digest_without_docstrings(c) if inspect.iscode(c) else repr(c).encode() for c in consts]
+    parts += [original_digest(c) if inspect.iscode(c) else repr(c).encode() for c in code.co_consts]
     return hashlib.sha256(b"".join(parts)).digest()
 
 
@@ -66,18 +83,30 @@ def notebook_functions(nb_path: Path) -> list:
     return found
 
 
+EXCLUDED: set[str] = set()
+
+
+def has_set_constant(code) -> bool:
+    """True si la función (o una anidada) tiene un frozenset entre sus constantes, cuyo repr cambia entre procesos."""
+    return any(isinstance(c, (set, frozenset)) or (inspect.iscode(c) and has_set_constant(c)) for c in code.co_consts)
+
+
 def build_registry(nb_path: Path) -> dict:
-    """Registro {(qualname, huella sin docstrings): docstring} de las funciones del notebook.
+    """Registro {(qualname, huella canónica): huella original} de las funciones del notebook.
 
     Raises:
-        ValueError: si un mismo índice tiene dos docstrings distintas (registro ambiguo).
+        ValueError: si un mismo índice tiene dos huellas originales distintas (registro ambiguo).
     """
-    entries: dict[tuple[str, str], str | None] = {}
+    entries: dict[tuple[str, str], str] = {}
     for code in notebook_functions(nb_path):
-        key = (code.co_qualname, digest_without_docstrings(code).hex())
-        if key in entries and entries[key] != code.co_consts[0]:
+        if has_set_constant(code):  # su huella original depende de PYTHONHASHSEED: no se puede congelar
+            EXCLUDED.add(code.co_qualname)
+            continue
+        key = (code.co_qualname, canonical_digest(code).hex())
+        digest = original_digest(code).hex()
+        if key in entries and entries[key] != digest:
             raise ValueError(f"registro ambiguo: {key[0]}")
-        entries[key] = code.co_consts[0]
+        entries[key] = digest
     return entries
 
 
@@ -88,8 +117,10 @@ if __name__ == "__main__":
     data = {"descripcion": "Docstrings anteriores a la limpieza (D34); las usa code_digest en 2.1a.",
             "notebook_sha256": hashlib.sha256(nb_path.read_bytes()).hexdigest(), "commit": commit,
             "python": sys.version.split()[0],
-            "funciones": [{"qualname": q, "huella_sin_docstring": h, "docstring": d}
-                          for (q, h), d in sorted(registry.items())]}
+            "funciones": [{"qualname": q, "huella_canonica": h, "huella_original": d}
+                          for (q, h), d in sorted(registry.items())],
+            "excluidas": {"qualnames": sorted(EXCLUDED), "motivo": "constantes frozenset: su huella depende de "
+                          "PYTHONHASHSEED; ninguna entra en una clave (lo comprueba infra/verificar_d34.py)"}}
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     payload = json.dumps(data, ensure_ascii=False, indent=1).encode("utf-8")
     (OUT_DIR / "registro.json").write_bytes(payload)

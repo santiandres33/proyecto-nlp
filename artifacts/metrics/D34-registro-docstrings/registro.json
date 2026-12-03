@@ -1,0 +1,1368 @@
+{
+ "descripcion": "Docstrings anteriores a la limpieza (D34); las usa code_digest en 2.1a.",
+ "notebook_sha256": "5083c719fa1b3565c216570aca1c78995f083d7f94bce909fa8d6f900e1c7eea",
+ "commit": "e896d7c22c04b4954c39a00db5c91aba6c01e785",
+ "python": "3.12.3",
+ "funciones": [
+  {
+   "qualname": "ActionProcessor.__call__",
+   "huella_sin_docstring": "926337a8925acd74f459ba48a0d7e4cb84438521e13c1d4368b3455adeb5fb08",
+   "docstring": null
+  },
+  {
+   "qualname": "ActionProcessor.__init__",
+   "huella_sin_docstring": "28286edab2a513993c1346f332d26fe4008cf3f45797c0733b5ecc06742ce41e",
+   "docstring": null
+  },
+  {
+   "qualname": "ForceTokens.__call__",
+   "huella_sin_docstring": "8bfb0c3767651e004bfcf45755407a8462728a428d03c8e639c5d06bcdc8c092",
+   "docstring": null
+  },
+  {
+   "qualname": "ForceTokens.__init__",
+   "huella_sin_docstring": "255d6b36e18e833c32155b549fbd3dc32ffd624d31ad9d8ea0c06eed8cc52216",
+   "docstring": null
+  },
+  {
+   "qualname": "Push.__call__",
+   "huella_sin_docstring": "b9bbd2bbcb71e44016012d30fd3d42dd9f3a532184475257f6a76227a5ee7b3f",
+   "docstring": null
+  },
+  {
+   "qualname": "Push.__init__",
+   "huella_sin_docstring": "2b9f4318430a2f4848481ec2f545b654b6e51659f75ed42e941753d01ba5416d",
+   "docstring": null
+  },
+  {
+   "qualname": "Spy.__call__",
+   "huella_sin_docstring": "5fb8adf4754fda22b6bbbc707328331b507a02c413a5645466c100934ebde04a",
+   "docstring": null
+  },
+  {
+   "qualname": "Spy.__init__",
+   "huella_sin_docstring": "71d2a81013b679922ee9c66864af49e1cb89dbd7218af6bd9dac0c51bcbb0ecb",
+   "docstring": null
+  },
+  {
+   "qualname": "a_autocast",
+   "huella_sin_docstring": "d61a107482c5592ea6ad8608cd51977fd7c20c7f02bd980768c57e34ec3f7dae",
+   "docstring": null
+  },
+  {
+   "qualname": "a_encode",
+   "huella_sin_docstring": "e9942509ec5fdfd7cb9a52d35ba902709f448ba89c0c0d63ff928314524e491f",
+   "docstring": "Tokeniza unidades ya separadas; devuelve el lote y, por oración, el índice del primer subtoken de cada unidad.\n    Falla si una unidad no recibe token o se trunca: nunca hay acciones de menos (una acción por unidad, §2.1)."
+  },
+  {
+   "qualname": "a_input_view",
+   "huella_sin_docstring": "780dc4f5ca4e8dc1974d561e2ac58587c8e64548f8b892a000e5a47ab376f236",
+   "docstring": "Entrada del modelo A: minúsculas y mapa tipográfico, ambos 1:1 (mismos offsets que X cruda)."
+  },
+  {
+   "qualname": "a_output",
+   "huella_sin_docstring": "0defd3a2be9e09fbbabeef4cbd1e48f02d6fac3567651cdfda2bf2b7c96ad2e3",
+   "docstring": "Salida de A con umbral τ: máscara (D si P(DELETE) ≥ τ), Y por R1 desde X cruda y estado (D13a). Si Y no es\n    subsecuencia de X (límite de R1, D25), FAILED sin reparar."
+  },
+  {
+   "qualname": "a_words",
+   "huella_sin_docstring": "e0524aaaa3a1f2af409edfeba4ea32b4c10eed4fd4cad7401cea73aa0113e559",
+   "docstring": "Unidades de X cruda (2.1a) leídas en la vista de A (minúsculas + typo_map 1:1, mismos offsets; D16)."
+  },
+  {
+   "qualname": "action_slots",
+   "huella_sin_docstring": "6f26030ab5f8fc92a7c07d90146bcf16c76977f1714d77c55e02f5a8028bbb64",
+   "docstring": "Plantilla de la respuesta, paso a paso: None = acción (« K» o « D»); entero = token forzado (índice de F2 o el\n    EOS final). Su longitud es max_new_tokens: en F1, N + 1."
+  },
+  {
+   "qualname": "agent_batch",
+   "huella_sin_docstring": "55856c53fe90c1569444e3015d0e19afbb886f784f77980a9f18eb06f603a82d",
+   "docstring": "Un lote del agente (ronda 1 o 2): escribe el prompt si falta; si ya están las propuestas, exige que el prompt\n    y las propuestas tengan el hash del registro (se guardan antes de validar) y que pasen el validador sin ERROR.\n    blind: formato de test (todas las oraciones, con candidatas). regenerate = False: un lote ya cerrado (el piloto)\n    cuyo prompt se escribió con una guía anterior; vale el registrado por su hash y no se compara con uno nuevo.\n    Devuelve (propuestas o None, mensaje)."
+  },
+  {
+   "qualname": "agent_metrics",
+   "huella_sin_docstring": "9878a085201e202ee3aa37f847ed0dcb274d7d049fb9f00f799fcc62fb5343fb",
+   "docstring": "Test (guía 2.0 §9): coincidencia en T2 entre el agente (propone alguna marca) y el investigador, sobre las\n    oraciones con T1 = si; y candidatas ofrecidas y elegidas en las filas que validó el investigador."
+  },
+  {
+   "qualname": "answer_book",
+   "huella_sin_docstring": "73bea2eca0cf441e98a9976ec4e579b0f861ccbcfae04b807a545ac12893d5ef",
+   "docstring": "Rellena un libro como lo haría el investigador ({hoja: {fila (desde 0): {columna: valor}}}); solo en celdas\n    editables."
+  },
+  {
+   "qualname": "apply_mask",
+   "huella_sin_docstring": "9e396c70bbc0d27a6952a0824ee01dcb35845a19c0a6eb5c9076e0431dcb2776",
+   "docstring": "Reconstrucción compartida (R1, 2.1a) y control de subsecuencia. Si borrar un signo pega dos palabras que en X\n    iban unidas por él sin espacio («and/or» sin «/» → «andor»), Y no es subsecuencia de X: FAILED (not_subsequence),\n    sin reparar. Es un fallo del contrato de borrado compartido con A, no de la estructura de B."
+  },
+  {
+   "qualname": "arrow",
+   "huella_sin_docstring": "d9ed1631b3e449aa79fb11d3ed1dd1021e2b885cee6ad4ad7fce69ea8ccc09fa",
+   "docstring": "Flecha gris con etiqueta opcional sobre el punto medio."
+  },
+  {
+   "qualname": "article_clusters",
+   "huella_sin_docstring": "696bcb30f6d4fcd8907059c414db8a2e7498e1326857e4a9fcf95690bc70a6ed",
+   "docstring": "dep_cluster_id: une artículos del mismo tema con una oración en común o vocabulario con Jaccard ≥ umbral."
+  },
+  {
+   "qualname": "article_clusters.<locals>.find",
+   "huella_sin_docstring": "80fde86656b099b3f2ee08b7d6365705bd66e00d441e4915d869fa0125df1ffe",
+   "docstring": null
+  },
+  {
+   "qualname": "article_signals",
+   "huella_sin_docstring": "4e0e0318a4fdec278ded9270ffd150a354a416cdec256fe9708e0145ab2b80af",
+   "docstring": "Señales por artículo para los grupos de noticia: clave y tokens del título, fecha y slug del id."
+  },
+  {
+   "qualname": "article_signals.<locals>.slug_meta",
+   "huella_sin_docstring": "e2ae5b48b1c16a5967977e79c7dd45d433683d1c433c5dd05553bcbace9da439",
+   "docstring": null
+  },
+  {
+   "qualname": "as_row",
+   "huella_sin_docstring": "1dc4aeb035251ed9ce2332d47d195961f75645ad778c7e555e9924e117c781b1",
+   "docstring": "Resultado de bootstrap_metric / bootstrap_diff (4.1c) con las claves de las tablas de E10."
+  },
+  {
+   "qualname": "assemble_references",
+   "huella_sin_docstring": "944bcd78e5aadf39ff106fcd184737f7f73465412a4cd68039fa77c9bd5a74c4",
+   "docstring": "Una referencia por oración del Libro 1. Solo es congelable si todas quedan en OK o AVISO."
+  },
+  {
+   "qualname": "audit",
+   "huella_sin_docstring": "d1c8f93186e22e4795991d469693e9a728b71db986de566f7c62ce15fe45aa96",
+   "docstring": "B5 de §2.4 para filas con x, y_raw, flow y routing: controles 1–2 (4.1d) y, en las EDITED, el NLI.\n    El NLI se calcula en todas las EDITED, también en las que el control de negación ya rechazó (solo como\n    diagnóstico); su argmax decide únicamente cuando los controles anteriores no lo hicieron."
+  },
+  {
+   "qualname": "audit_checkthat",
+   "huella_sin_docstring": "d55d1913acb6f5912595635416446f63b127624e179911d7c107919eb6926dc2",
+   "docstring": "Etiquetas por idioma/split, etiquetas inesperadas, subconjunto multilingual, duplicados y escapes CSV."
+  },
+  {
+   "qualname": "audit_mbbmd",
+   "huella_sin_docstring": "cd757e75dc74849bd5353c83de9622a102debb9b49dcb91040150c57bde683bb",
+   "docstring": "Manifestaciones por split, marcas de palabra y si se pueden ubicar en el texto (solo recuentos)."
+  },
+  {
+   "qualname": "audit_summary",
+   "huella_sin_docstring": "57ed7c808a60f9c5c95b41b0557c5ed2b86f50508f4f26410890e2bbda67b7f5",
+   "docstring": null
+  },
+  {
+   "qualname": "audit_wnc",
+   "huella_sin_docstring": "981561d94945758c7a506e02f78c88eb929e0b5d5bbfa6fdaa11264a4a13bdb4",
+   "docstring": "Recuentos, identidad X=R, mayúsculas, duplicados, solapes y relación con biased.full."
+  },
+  {
+   "qualname": "audit_xlsum",
+   "huella_sin_docstring": "70e9d929a9cc7f789a53844ed9ae021e2d8f5bdb1e972dd274023996cca77181",
+   "docstring": "Recuentos de artículos, IDs, campos vacíos y solapes entre splits."
+  },
+  {
+   "qualname": "autocast_for",
+   "huella_sin_docstring": "d61a107482c5592ea6ad8608cd51977fd7c20c7f02bd980768c57e34ec3f7dae",
+   "docstring": null
+  },
+  {
+   "qualname": "b1_diagnostics",
+   "huella_sin_docstring": "883668ab978b381dd72ed2ba644c148c0c137bad6d531453c65b27521b0da242",
+   "docstring": "Disparadores de diagnóstico de D12h (no hay búsqueda automática: se reportan y decide el investigador)."
+  },
+  {
+   "qualname": "b1_input",
+   "huella_sin_docstring": "0597048cdf754e8bc5dae193353b84e1c2e3148da062286756cbde63385a7ab1",
+   "docstring": "Vista de entrada de B1 (§3.3). unescape=False para corpus sin escape CSV (MBBMD, XL-Sum)."
+  },
+  {
+   "qualname": "b1_metrics",
+   "huella_sin_docstring": "4ab16077909a7b95d6c7dac983e72437d648b805eb4ed638b2915bc33d203a99",
+   "docstring": "Métricas de §4.2 para B1 a un umbral: macro-F1, P/R/F1 por clase, accuracy, matriz y, con scores, PR/ROC-AUC."
+  },
+  {
+   "qualname": "b5_summary",
+   "huella_sin_docstring": "b46205d75a09281c1b2aaf91362f0af525583a06d3546e4dca93c6c007036a64",
+   "docstring": "Estados y auditoría sobre todas las entradas; diagnósticos sobre las EDITED (BERTScore Y–R, sobre las no vacías)."
+  },
+  {
+   "qualname": "b_fewshot",
+   "huella_sin_docstring": "eeb5c263e48b245e4e80b3adfdc612a0566ee3dc0a7a4bb00a16992356e943f9",
+   "docstring": null
+  },
+  {
+   "qualname": "bertscore",
+   "huella_sin_docstring": "a026aaa600b0224112cc6595951b85149d0cdba0513b8d8cbb0b210ae38084aa",
+   "docstring": "BERTScore P, R y F1 de cada candidata frente a su referencia. Con la salida Y como candidata y X como referencia,\n    R baja si Y omite contenido de X y P si lo añade (diagnóstico, no decide). Solo textos no vacíos: bert-score falla\n    con \"\" en transformers 5, y §4.2 lo limita a salidas no vacías."
+  },
+  {
+   "qualname": "bertscorer",
+   "huella_sin_docstring": "75db9895adad64478087513788813bf6b6189ee1da9079d0fc6175c330031820",
+   "docstring": "D27. En RoBERTa (inglés) el tokenizer se crea con add_prefix_space=True: bert-score lo pide en cada encode(), pero\n    transformers 5 lo ignora ahí y la primera palabra perdería su espacio inicial (comprobado en 3.5b)."
+  },
+  {
+   "qualname": "binary_f1",
+   "huella_sin_docstring": "6da485009f81ef50979f9dee3eabe6f15f11f863d613133b7eb44097f295d46f",
+   "docstring": null
+  },
+  {
+   "qualname": "bootstrap_diff",
+   "huella_sin_docstring": "9b4e530bf28f43161a382aad08769088d8c6046dbb807981823cb4b0eaec5911",
+   "docstring": "Diferencia A − B sobre los IDs con salida en ambos sistemas y los mismos remuestreos (D12d, D13c)."
+  },
+  {
+   "qualname": "bootstrap_metric",
+   "huella_sin_docstring": "643cee604b456f28a49fda18872df0d3b7eaf7a941e4e6bf9e74de5ee6641d07",
+   "docstring": "Métrica de un sistema sobre sus ítems con salida, con IC 95 % y cobertura (D12d, D13c)."
+  },
+  {
+   "qualname": "bootstrap_rate",
+   "huella_sin_docstring": "55e0d68a28a54076ced19f3315e3edd3c426c6e70c1ced2497e8645fea9f1c31",
+   "docstring": "Tasa (fallo, rechazo, abstención, cobertura…) sobre todas las entradas, con IC (D13c)."
+  },
+  {
+   "qualname": "box",
+   "huella_sin_docstring": "c28ada2630f276ccdcfbdd9589199f41dd297fe361d33f1bc12604a10be28e8e",
+   "docstring": "Caja redondeada con título y detalle, borde del color del componente."
+  },
+  {
+   "qualname": "build_agent_prompt",
+   "huella_sin_docstring": "43c8f0f85754757fc4ee5f49fe9ca1d8f3c4f5710d1e2cd1398d67f4d643b438",
+   "docstring": "Prompt completo y determinista: cabecera + extracto de la guía 2.0 + oraciones + formato. Ronda 1: items con\n    sample_id y x (blind: test, todas las oraciones, sin T1/T2 y con candidatas; si no, el formato del piloto).\n    Ronda 2: además marcas_finales, ref_libre_rechazada y nota."
+  },
+  {
+   "qualname": "build_annotation_book",
+   "huella_sin_docstring": "fd62332d59668d86f3629c3fd4074f4e78e84cfb573d4b8c74cdd73c81e0d010",
+   "docstring": "Crea el libro (nunca sobrescribe): una hoja por tarea, X e IDs bloqueados, listas si/no, filas que no aplican\n    en gris y vista previa del borrado con fórmulas de Microsoft 365 (D12m)."
+  },
+  {
+   "qualname": "build_blind_book",
+   "huella_sin_docstring": "ee9b65553571dd01c4b3cc9462f830c5ee8722e3054c60d2ab5c91f290b8aa41",
+   "docstring": "Libro 1 (nunca sobrescribe): T1 y T2 como en 4.1e; C_control con la marca de control por fórmula y vista\n    previa de las marcas propias."
+  },
+  {
+   "qualname": "build_messages",
+   "huella_sin_docstring": "fd15c6a628c5fe3373a311d9b2be13c482c261969287cd543ce48cbb77e7916a",
+   "docstring": "Chat de Qwen: sistema, ejemplos (usuario/asistente con la misma representación) y la oración X."
+  },
+  {
+   "qualname": "build_round2_book",
+   "huella_sin_docstring": "239c4767a390398feda0b14476ba835ef859263de45ae4801e57194e7ce9e41f",
+   "docstring": "Libro de la ronda 2 (nunca sobrescribe): todo bloqueado salvo libre_vale, ref_libre_investigador (copia de X)\n    y notas."
+  },
+  {
+   "qualname": "build_story_groups",
+   "huella_sin_docstring": "2bcf9859f87710bd00a02f912673cab7ab29245a74cecc38a0bdbf2b7b748f98",
+   "docstring": "Grupos de noticia en val ∪ test (unión de vínculos val→test y test→test).\n    5-gramas «raros» = presentes en ≤ 5 artículos de todo el corpus. Devuelve (grupo por artículo,\n    artículos de val vinculados a test, artículos de test vinculados entre sí)."
+  },
+  {
+   "qualname": "build_story_groups.<locals>.find",
+   "huella_sin_docstring": "bfcf5f2d09b8b6819ab9acb05f7d74dc3762e779adfe1f39c8faa7579ed3a101",
+   "docstring": null
+  },
+  {
+   "qualname": "build_validation_book",
+   "huella_sin_docstring": "73d1425590a583583fa6f11daceeacf139dd9bbcf5a65bf709dc3c7f4e87f7be",
+   "docstring": "Libro 2 (nunca sobrescribe): X, IDs, marcas y ref_libre del agente bloqueadas; ok_n, falta, T4 y libre_vale\n    con lista si/no y sin valor; vista previa con las marcas aceptadas + añadidas. Casillas sin objeto, bloqueadas."
+  },
+  {
+   "qualname": "by_language",
+   "huella_sin_docstring": "0b673e4d92b4a20565695b3de9b1c64a58ae1c1190acf4454ca02ab29d99f80a",
+   "docstring": "Diagnóstico por idioma (nunca para fijar umbrales, D12e)."
+  },
+  {
+   "qualname": "c_budget",
+   "huella_sin_docstring": "1074f28d89ec63970b1f9314a5ec1e41a1503e5e73d5d6767ff4686220514d33",
+   "docstring": "max_new_tokens: el doble de los tokens de X más margen; quedarse sin presupuesto es un fallo (truncated)."
+  },
+  {
+   "qualname": "c_fewshot",
+   "huella_sin_docstring": "d2640b54fc81f2d45c729f2a8250f07989a982816c6ef1764e2c62538a7534e6",
+   "docstring": "Los mismos k ejemplos que B, adaptados al formato de C: (X, referencia humana R de WNC) (§2.3)."
+  },
+  {
+   "qualname": "c_messages",
+   "huella_sin_docstring": "98ff89df7793ebe1d6ca82b707b155b9ff37e7722ec1012aeb5356b891cdc845",
+   "docstring": null
+  },
+  {
+   "qualname": "c_prompt_text",
+   "huella_sin_docstring": "4153ecc89075ffe0339357394835542e227aa5c40d49895e77a2f25797c4d515",
+   "docstring": null
+  },
+  {
+   "qualname": "candidate_messages",
+   "huella_sin_docstring": "1d06d132daae72b48121446de4d28e86b5ad3ce5ba9d35f590635f4bc8feb0c3",
+   "docstring": "Candidatas (test): copia literal, en orden, sin solaparse entre sí ni con las marcas, como máximo\n    MAX_MARKS_AND_CANDIDATES entre todo, y las mismas reglas de T3 que una marca (nunca comillas, cifras ni\n    negaciones), porque el investigador puede elegirlas."
+  },
+  {
+   "qualname": "cell_text",
+   "huella_sin_docstring": "e306cfeb8b73471bd10135a6b0a4e16cef3e3a3f1039e77617ce0e2c16532967",
+   "docstring": "Texto de una celda tal como quedó en el libro (vacía → \"\")."
+  },
+  {
+   "qualname": "check_actions",
+   "huella_sin_docstring": "c1c439490255b55892295d8ffdc73390e3ed459518f1bcefe0d036ec42efc054",
+   "docstring": "Validación sin reparar: exactamente la plantilla (acciones válidas, forzados y EOS final). None = válida."
+  },
+  {
+   "qualname": "check_annotation",
+   "huella_sin_docstring": "047df7e60f87f0077aa43ea64f42360fbdcf0c6e0eca2dfe3082f295757c4aef",
+   "docstring": "Valida una oración (campos de las cuatro hojas) y deriva caso y referencias (D12m). ERROR se corrige antes de\n    congelar; AVISO se revisa; PENDIENTE indica tareas sin hacer."
+  },
+  {
+   "qualname": "check_marks_and_free",
+   "huella_sin_docstring": "eb8089a0edf71a0d88c30852e49ac7cd967e1eb99dad10c94580b704ad0f38fd",
+   "docstring": "Reglas de 4.1e para unas marcas y una ref_libre (T4 = no salvo que se indique). Devuelve (nivel, mensaje)."
+  },
+  {
+   "qualname": "check_proposal",
+   "huella_sin_docstring": "9ede2407172daab04c07f9cdc2b25b345d26fb0adf50917d12316d2419a862a0",
+   "docstring": "Comprueba una propuesta de la ronda 1 con las reglas de 4.1e y las del agente: copia literal (subcadena exacta,\n    para la vista previa de Excel), sin solapes y en orden; ref_libre vacía si no hay marcas; candidatas si las hay."
+  },
+  {
+   "qualname": "choose_tau",
+   "huella_sin_docstring": "75a0eee433fd9d9795317a04cec7f06417cf95a7ec678d0f34437f6a794b1b14",
+   "docstring": "τ global sobre P(DELETE) que maximiza el edit-F1 micro (D12k: dónde se edita; criterio elegido por el\n    investigador el 2026-12-03, antes de ver resultados) en los 684 pares de dev, rejilla\n    0,01–0,99 (D12j); empate → el más cercano a 0,50. Los FAILED no cuentan (D13c); se informa cuántos hay."
+  },
+  {
+   "qualname": "choose_threshold",
+   "huella_sin_docstring": "1e215af4d94b4add681d9fca54cccb60fdae0e184639cde7cfe45b0f3acd0d73",
+   "docstring": "D12e: umbral global que maximiza el macro-F1 agregado de dev (empate → el más cercano a 0,50); se adopta solo\n    si en dev_test (sin los 13 solapados) mejora el macro-F1 a 0,50 en al menos 0,01; si no, 0,50."
+  },
+  {
+   "qualname": "ci_point",
+   "huella_sin_docstring": "7b807f1fc151707bcadbb4c9e4ed01a5295f65afa2248b8872b05a4fd09b4200",
+   "docstring": "Punto (estimación) con su IC 95 % como barra horizontal, en la fila `y`."
+  },
+  {
+   "qualname": "ci_stats",
+   "huella_sin_docstring": "23a000bf48ed538815b73df568bf854b8b7bdf6a9fe4b1216a9ba35f0c594381",
+   "docstring": "Estimación finalize(Σ estadísticas) e IC percentil 95 % con los pesos de remuestreo (réplicas 0/0 aparte)."
+  },
+  {
+   "qualname": "ci_stats_diff",
+   "huella_sin_docstring": "a7be99a6f64da44c7c3ebecb2957dcfebdf3882542aed2cb894c4bf2421612da",
+   "docstring": "Diferencia pareada finalize(A) − finalize(B) con los mismos remuestreos."
+  },
+  {
+   "qualname": "class_stats",
+   "huella_sin_docstring": "3b54502388db222744ee94c4f6d9f162d9e875b395ab1c17d583b40dcbd8b201",
+   "docstring": null
+  },
+  {
+   "qualname": "classify_output",
+   "huella_sin_docstring": "4b24bc856ac266b5ed4e0c654833bb0504cf29246e72d3a543467aac41c9580c",
+   "docstring": "Estado de salida (D13a): null = FAILED, \"\" = EMPTY, Y idéntica a X byte a byte = INTACT; si no, EDITED."
+  },
+  {
+   "qualname": "clean_generation_config",
+   "huella_sin_docstring": "6e4a19f498df3d3a30179c2d8082bff039a2ee41e23034c30ebda8525c9cafef",
+   "docstring": "Sustituye la configuración de generación del checkpoint (Qwen trae muestreo y repetition_penalty = 1.05) por una\n    limpia, para que generate() no herede nada al combinarla con la de la llamada. Devuelve la original (registro)."
+  },
+  {
+   "qualname": "cluster_weights",
+   "huella_sin_docstring": "85140033016797de6d72c89b86d8b7d0c0524a67a1337cd10b87b4dc0a6eb054",
+   "docstring": "Pesos de remuestreo (n_boot × n_ítems): cada réplica sortea clústeres con reemplazo y cada ítem hereda las\n    veces que salió su clúster. Se calculan una vez por conjunto y se reutilizan para A, B y C (pareado)."
+  },
+  {
+   "qualname": "code_digest",
+   "huella_sin_docstring": "a49abb2ec2bdfd17cebcc0101e9e1bfdc8c42c37208cd5fe36fd532ef5a27a5d",
+   "docstring": "Resumen determinista de un objeto de código (bytecode, nombres y constantes, recursivo en funciones anidadas)."
+  },
+  {
+   "qualname": "code_fingerprint",
+   "huella_sin_docstring": "049aee3a18871b3b152fda96385dcd8fb3cf698222df66e80f6b0790d6fb950d",
+   "docstring": "Huella del código y las constantes de las que depende un artefacto (clave de compatibilidad)."
+  },
+  {
+   "qualname": "color_of",
+   "huella_sin_docstring": "420df7eadbb278ae488578c4c5d7301bdfbb9378f331c9599aa298de112a7c37",
+   "docstring": "Color de un sistema; la identidad y los baselines van en gris neutro."
+  },
+  {
+   "qualname": "comma",
+   "huella_sin_docstring": "e86466a739027f2056d3fd74a686f76c4b8662c9cbd7ca6a7ada4428a309aecb",
+   "docstring": "Número con `digits` decimales y coma decimal (texto del informe en español)."
+  },
+  {
+   "qualname": "complete_audit",
+   "huella_sin_docstring": "789403c422d3032766eeede024489681d19c0e4df0b24aa24a35588034b20c28",
+   "docstring": "Control 3 (argmax del NLI, solo si falta la decisión) y salida auditada según la tabla de §2.4."
+  },
+  {
+   "qualname": "container_limits",
+   "huella_sin_docstring": "2af217160259d24af5bca8b3f40fbdae2902c77995788b88297157f99e9b94c0",
+   "docstring": "CPU y RAM asignadas al contenedor según cgroup v2 ('n/d' si no hay límite o no aplica)."
+  },
+  {
+   "qualname": "control_flags",
+   "huella_sin_docstring": "8e36c4e1e347f7456c994aa3deab1ea8163bdf0f718c06e97097a16b2e6da96f",
+   "docstring": "Filas de control: ★ con T1 = T2 = si, las CONTROL_MAX primeras (la misma regla que la fórmula)."
+  },
+  {
+   "qualname": "control_metrics",
+   "huella_sin_docstring": "3fb7160c4e6d63b6d3e5a5a330cafefa81cf0284b6e33ffa4b400d8ab0473e53",
+   "docstring": "Control de anclaje (guía 2.0 §9): F1 micro de unidades marcadas (control frente a final y frente a la\n    propuesta; el control hace de referencia) y % de unidades de X borradas (control frente a final)."
+  },
+  {
+   "qualname": "corpus_metric",
+   "huella_sin_docstring": "8be1d0e26ecd17b830f2a130acd0fe613c0380e3760b3983fe9c7d2430897774",
+   "docstring": "Valor de corpus sobre los ítems con salida (D13c)."
+  },
+  {
+   "qualname": "count_embeddings",
+   "huella_sin_docstring": "d314556346cc942895271d4562645f1bbb1ff3bb53c4ad3da5c2e761de9cd447",
+   "docstring": "Número de formas de incrustar 'sub' como subsecuencia de 'seq' (hasta 'cap')."
+  },
+  {
+   "qualname": "d_alignment",
+   "huella_sin_docstring": "8bc89337219d546b1db75b4fa40db2026e93c2f5a2f27858c570082b484c4293",
+   "docstring": "Conteo de las D del sistema por posición relativa a las D de la referencia (como 4.2g)."
+  },
+  {
+   "qualname": "delete_marked",
+   "huella_sin_docstring": "a603bf34da7a60931e7b0ded46ed8b1e5623b5452d312e5fa29b800d5316f43d",
+   "docstring": "Borra de X las unidades completas de cada marca (primera aparición libre, de izquierda a derecha) con la misma\n    reconstrucción que A y B (2.1a). Devuelve la referencia por borrado y, por marca, sus posiciones o None."
+  },
+  {
+   "qualname": "deletion_mask",
+   "huella_sin_docstring": "5cdab0fadea55533f8719fb4b443bc8147e759025ce70f3deb37e2065de7337a",
+   "docstring": "Máscara K/D por emparejamiento voraz desde la izquierda; None si R no es subsecuencia de X."
+  },
+  {
+   "qualname": "deterministic_audit",
+   "huella_sin_docstring": "dd9743ea1809d9c6b49ab68c1a4b412d115283c5ac008a30cc2383b5969e4297",
+   "docstring": "Controles 1–2 de B5 (§2.4). `audit_status` queda None cuando la decisión corresponde al NLI (E08)."
+  },
+  {
+   "qualname": "dev_metrics",
+   "huella_sin_docstring": "e6ae4ae4a3400e7526256981f2d7f8c3c36e0a6301f2444601558509dc3efc1f",
+   "docstring": "Métricas de E03 (D12k) de un sistema sobre las oraciones, con estados y fallos (D13a, D13c)."
+  },
+  {
+   "qualname": "digest_file",
+   "huella_sin_docstring": "712a49f0878c5d361d97205f19782ea7c34509e3892ace03a17713f9b9fb7156",
+   "docstring": "Checksum del archivo con el algoritmo pedido: 'git_blob', 'sha256' o 'md5'."
+  },
+  {
+   "qualname": "distinctive_words",
+   "huella_sin_docstring": "ff59a7a11a659bb6a11bce83081802d7b51d19df600c0820228a4ccd0f5042a1",
+   "docstring": "Palabras más asociadas a cada clase por log-odds con suavizado +1 (minúsculas, frecuencia mínima)."
+  },
+  {
+   "qualname": "download_file",
+   "huella_sin_docstring": "7b95359d89ba628148f5ac56422432123faa143f9a9fb5574dcb7b240cbb392d",
+   "docstring": "Descarga a un temporal y lo renombra al terminar: nunca queda un archivo a medias con el nombre final.\n    Ante 429/5xx reintenta si la espera pedida es corta; si no, falla con la hora a la que conviene reintentar."
+  },
+  {
+   "qualname": "draw_random_numbers",
+   "huella_sin_docstring": "2a888075364bc0b2caef080a5556333d4ad6e90be7fc5c1b9bc45b55c7f8b4f3",
+   "docstring": "Saca un número de cada generador; sirve para comprobar la reproducibilidad."
+  },
+  {
+   "qualname": "draw_xlsum_sample",
+   "huella_sin_docstring": "71af339f1d09bbb5ae79a788f4b265e0132693b506a3f407f3ace03f9f5f7d1f",
+   "docstring": "B1 congelado (fp32, umbral de E07) sobre las candidatas, muestreo de D12b y artefactos en out_dir:\n    rutas de B1 de todas las candidatas, la muestra con estratos y pesos (para el análisis), los IDs en el orden del libro\n    sin la ruta (entrada de la anotación) y la congelación. No imprime textos ni rutas por oración."
+  },
+  {
+   "qualname": "drop_last_word",
+   "huella_sin_docstring": "cfd0712da2415c10c880f0b6f50dc575471b25379438f432e47819b03f85216d",
+   "docstring": "Sistema de prueba: borra la última unidad léxica (reconstrucción R1)."
+  },
+  {
+   "qualname": "edit_analysis",
+   "huella_sin_docstring": "746b2e840c27838230e38e101efdca4acfa53f5ce475c117f8a879d4cd067329",
+   "docstring": "Ediciones de X→Z: posiciones léxicas de X no conservadas (borradas o sustituidas), unidades léxicas\n    insertadas en Z y unidades de solo puntuación editadas (estas últimas se reportan aparte)."
+  },
+  {
+   "qualname": "edit_distance",
+   "huella_sin_docstring": "6a02744e6ded668c2a5150774cf3bd6a8105ee141e81312a6aa281de817616cf",
+   "docstring": "D28: Levenshtein sobre las unidades de métricas de 4.1a (casefold) dividido por máx(|X|, |Y|): 0 = sin cambios,\n    1 = todo cambiado (una salida vacía da 1). Mide intensidad de edición, no fidelidad. FAILED (y = None) → None."
+  },
+  {
+   "qualname": "edit_type",
+   "huella_sin_docstring": "43d8ff5fbf09b6eae6e356910e1f9f47f6120cf56afe7752ef1013b6fbdc764d",
+   "docstring": "Clase descriptiva de la edición X→R sobre unidades léxicas."
+  },
+  {
+   "qualname": "encode",
+   "huella_sin_docstring": "d5c2330e64c98bd2cc499a0479427b7561827f0284ce6a0ae1e309359bd778b2",
+   "docstring": null
+  },
+  {
+   "qualname": "encode_prompt",
+   "huella_sin_docstring": "6b430b03718906e9a8921cbf8dcd0f7c6354be75ca6dd9d38018fec06004d178",
+   "docstring": null
+  },
+  {
+   "qualname": "escape_variant",
+   "huella_sin_docstring": "c3ea47c3ed20232f4d3ebb53cf80b9900c9d0f5b992a5e5e41527df24ceff8ea",
+   "docstring": "V1: envuelta en comillas con todas las internas dobladas (escape CSV); V2: envuelta sin ese patrón."
+  },
+  {
+   "qualname": "fetch_source",
+   "huella_sin_docstring": "ae5288dac79db0287a491f3cc5aedc5c8724173df651f4783f356964eaa1e6f4",
+   "docstring": "Descarga y verifica una fuente (o la reutiliza). El manifiesto se escribe al final, solo si todo coincide."
+  },
+  {
+   "qualname": "fewshot_examples",
+   "huella_sin_docstring": "46f4fbb94e0e3952d2ad358f675572b8c60e2acf784612e9ea422da130e1e45c",
+   "docstring": "Primeros k de dev_fewshot (E03): X y su máscara de WNC (pares compatibles y no ambiguos)."
+  },
+  {
+   "qualname": "fill_sheet",
+   "huella_sin_docstring": "b1c4287f958d38c97c0626bcb178e4e97a1223a5f4af4f9abc8a1c796488391f",
+   "docstring": "Escribe una hoja de datos: valores, fórmulas matriciales, bloqueo, listas si/no y ayuda en los encabezados."
+  },
+  {
+   "qualname": "fit_baselines",
+   "huella_sin_docstring": "ad54818ebb52f0ca58580573608357848e9895b2cda8501c105f9c013b521b69",
+   "docstring": "D07: clase mayoritaria de train (score constante) y TF-IDF de caracteres + regresión logística, solo con train.\n    scikit-learn 1.6.1 pasa a SciPy 1.18 una opción que ya no existe (`iprint`): se silencia solo ese aviso."
+  },
+  {
+   "qualname": "flow_outputs",
+   "huella_sin_docstring": "0a4f00203754af7349c164859c6c276b143d7fc08241b54338b453869bedcf28",
+   "docstring": "Salidas de un bloque: A por lotes (τ congelado), B (F1, k de E07) y C (k de E07) con el Qwen de 3.1c, lote 1."
+  },
+  {
+   "qualname": "fmt",
+   "huella_sin_docstring": "5c1266566330b49e31ffca2d074cf7b9b556c939bd23c3e889e90b298947d60c",
+   "docstring": "«valor [inf, sup]» con coma decimal, como en el informe."
+  },
+  {
+   "qualname": "fmt_ci",
+   "huella_sin_docstring": "44445bae2019aca8ab868106e7310001b2c6102c239a4b4ef448a16be0a10e4a",
+   "docstring": "«valor [inf, sup]» para las tablas."
+  },
+  {
+   "qualname": "frozen",
+   "huella_sin_docstring": "bbeabe4b761b2ab6b12a7da8ac3d39fa21c62e95d5df76d06d35f516220e87c0",
+   "docstring": "Devuelve la carpeta congelada `root/name` tras verificar su manifiesto.\n\n    Raises:\n        AssertionError: si falta algún archivo del manifiesto o su sha256 no coincide.\n    "
+  },
+  {
+   "qualname": "frozen_folder",
+   "huella_sin_docstring": "9af544acd9b100035f90cc3d5533b2ba9ed45133eabe627689ac4b441ab86b25",
+   "docstring": "La única carpeta `prefix*` de `root`, con su manifiesto verificado."
+  },
+  {
+   "qualname": "generate_actions",
+   "huella_sin_docstring": "7551f6b48365c69c2e21a4f5e6cfa7e622f50cf6214de68bdc5a27945c460596",
+   "docstring": "Una generación de B (batch 1, greedy) y su registro. `extra_processors` (solo pruebas) actúan antes de la\n    restricción, como cualquier procesador ajeno. N = 0 se trata antes de generar."
+  },
+  {
+   "qualname": "generate_c",
+   "huella_sin_docstring": "ddd7d6485ed7fd19db7083a8c62be8e6c51d779229c59127cb208fd44ad58965",
+   "docstring": "Una generación de C (lote 1, greedy, sin restricción de tokens) y su registro con el esquema de B.\n    `extra_processors` solo se usa en las pruebas (3.4b)."
+  },
+  {
+   "qualname": "git_blob_sha1",
+   "huella_sin_docstring": "43e50d5c1eaff0d9a2f574bbf5ee2bdbf143c9a7d68816914c074c51ff09a078",
+   "docstring": "SHA-1 que Git asigna al contenido de un archivo (blob): permite verificarlo contra un commit."
+  },
+  {
+   "qualname": "git_blob_sha1",
+   "huella_sin_docstring": "b514ad8bb97bda6738aa96dbf18f49c205cd109866502dc2c36f9ad720f7e07d",
+   "docstring": null
+  },
+  {
+   "qualname": "gray_rows",
+   "huella_sin_docstring": "fc14489daa8579df3c650fe77a97ce4aead588b203afb07225eb2ff125699e31",
+   "docstring": null
+  },
+  {
+   "qualname": "guide2_freeze",
+   "huella_sin_docstring": "5199ac803151358609c0f7c78d017cbf6f9e00ae4520af85849a177ca756fd7f",
+   "docstring": "Guía 2.0 congelada por CM02 en 4.1k (§3.4.6): una sola carpeta CM02-guia-*, manifiesto correcto y la guía sin\n    cambios desde entonces. Sin ella no se sortea."
+  },
+  {
+   "qualname": "guide_extract",
+   "huella_sin_docstring": "e500d1ab58c29abc5477a47eee34c322d58d4f42a87a43ed425e36ece33d05b1",
+   "docstring": "Secciones de la guía 2.0 que recibe el agente, literales y en su orden (hasta el siguiente encabezado del\n    mismo nivel o superior)."
+  },
+  {
+   "qualname": "hardware_info",
+   "huella_sin_docstring": "4575779972e8c05d0b59cce36d60f8d2270bff89059fc34987dc65123851c123",
+   "docstring": "Servidor, sistema, CPU, RAM, espacio libre en disco y GPU del runtime actual."
+  },
+  {
+   "qualname": "ids_hash",
+   "huella_sin_docstring": "bb005bb1381cb341aba2f00a5f9172888b6dcfa0bc0a3a039158fc5618a176ec",
+   "docstring": "Hash de una lista de IDs (orden independiente): congela universos y muestras."
+  },
+  {
+   "qualname": "index_tokens",
+   "huella_sin_docstring": "51a116d9e587ce9c9beb2b643c931c32ba1d85d83dd7e4b0a8b8342690700915",
+   "docstring": "Tokens forzados del índice i en F2: « 12» → [« », «1», «2»] (Qwen separa las cifras)."
+  },
+  {
+   "qualname": "is_lexical",
+   "huella_sin_docstring": "ff66766746007e5df9c12edf5d20b8df4ef49eb347c23b883bc6a8126f109509",
+   "docstring": "La unidad contiene al menos una letra o cifra (las de solo puntuación se reportan aparte, §3.3)."
+  },
+  {
+   "qualname": "is_negation_marker",
+   "huella_sin_docstring": "da0d81ef7b53be4280c2b0c9dc40e0712ba052a252247a33b0f4d52dfc4d9943",
+   "docstring": "Léxico cerrado EN/ES de D08 sobre unidades de métricas; «n't» también como sufijo («didn't»)."
+  },
+  {
+   "qualname": "is_word",
+   "huella_sin_docstring": "c48cd9615c23872b7b90b6c8df5eba0fd45abbfb56a82306fdda0ee6b1946713",
+   "docstring": "La unidad empieza por un carácter de palabra (letra, cifra o _)."
+  },
+  {
+   "qualname": "label",
+   "huella_sin_docstring": "80a5936a456de914772d9c9e8374be5305e3776b9e82678ffc697920362543b1",
+   "docstring": "Valor de lista normalizado («Sí » → «si»)."
+  },
+  {
+   "qualname": "language_guess",
+   "huella_sin_docstring": "003253b3bd1ebc3fa3dcc62d4ce15e252ef875c44b45121fe0ac87f192c141e2",
+   "docstring": "Heurística de D19 (solo diagnóstico): palabras funcionales de español frente a inglés; «?» si no decide."
+  },
+  {
+   "qualname": "lcs_pairs",
+   "huella_sin_docstring": "7757b1799e26d60eef4a152a70100754d2230097050f1d06bdbfcfbddf6ad414",
+   "docstring": "Pares (i, j) de una subsecuencia común máxima (LCS) por programación dinámica. Desempate fijo, el mismo\n    que `deletion_mask` de E02: se recorre desde la izquierda y una igualdad se empareja en cuanto aparece\n    (con palabras repetidas se conserva la primera aparición)."
+  },
+  {
+   "qualname": "length_table",
+   "huella_sin_docstring": "fb4295efd98e0e4ba7d6b9ed0b7e12f5fd6aadb446d8350ed6682c52a79cab09",
+   "docstring": "Percentiles de longitud (palabras) por grupo."
+  },
+  {
+   "qualname": "levenshtein",
+   "huella_sin_docstring": "14762f7b3b4012b7b02a2e77453528c19232536b22a88e334b9184b8077a094a",
+   "docstring": "Distancia de Levenshtein entre secuencias (inserción, borrado y sustitución de coste 1)."
+  },
+  {
+   "qualname": "load_a",
+   "huella_sin_docstring": "5f3a0dd21e9a1b6b7050c3374679e729c56b3ba2eec45e7e245ec4f36d543458",
+   "docstring": "Carga A siempre en fp32 (el checkpoint base está en float16 y transformers 5 usa dtype=\"auto\"; hallazgo de E05)."
+  },
+  {
+   "qualname": "load_annotation_book",
+   "huella_sin_docstring": "0169c3c33bf068a83f4042f1fa69a10fcf7f0924b34555919412b1100ad10db1",
+   "docstring": "Lee el libro, comprueba que filas, IDs y X siguen intactos en las cuatro hojas y valida cada oración. Devuelve\n    la tabla derivada (caso, referencias…), la lista de problemas y los minutos por tarea."
+  },
+  {
+   "qualname": "load_b1",
+   "huella_sin_docstring": "b8d885be9d2d6580f0a934f8fc0e41c28bfa72fef7d12b6de5c695927b950208",
+   "docstring": "Carga B1 siempre en fp32. transformers 5 usa dtype=\"auto\" por defecto y el checkpoint de mDeBERTa-v3-base está\n    guardado en float16: sin esto se entrenaría con pesos fp16 (pérdida no finita, D12j). bf16 solo va en autocast."
+  },
+  {
+   "qualname": "load_blind_book",
+   "huella_sin_docstring": "1f253ffc9eaa5fdee25a0bc1400d04d1abdffc2a57828428c346d26620ecf060",
+   "docstring": "Lee el Libro 1: destino por oración (sin_intervencion, vacio o agente), filas de control y sus marcas\n    (validadas con 4.1e antes de ver propuestas) y estado (OK, AVISO, ERROR, PENDIENTE)."
+  },
+  {
+   "qualname": "load_checkthat",
+   "huella_sin_docstring": "61f9fdb07481281fb2f5b376a642b00cbe99a93c076391a3aa66538c06fcb81c",
+   "docstring": "Archivos por idioma -> tabla canónica; los 'multilingual' se devuelven aparte, solo para verificarlos."
+  },
+  {
+   "qualname": "load_mbbmd",
+   "huella_sin_docstring": "f55855ba087ec7048e97b3fb14853cb6c34388933f926a2505a9cdaa75dd1e0e",
+   "docstring": "Fase 3 (anotación por oración) de train, test y control, leída del zip."
+  },
+  {
+   "qualname": "load_nli",
+   "huella_sin_docstring": "7ac1083dc2fcbf86c8458722bebdc78bf3e0defd1b3821e786f347971e21df12",
+   "docstring": "NLI de B5 (3.2c fija NLI_ID y NLI_REVISION) en fp32: su checkpoint está en fp16 y transformers 5 usa\n    dtype=\"auto\" (hallazgo de E05). Las etiquetas se leen de id2label y se comprueban."
+  },
+  {
+   "qualname": "load_round2_book",
+   "huella_sin_docstring": "ddf4223f9f6d074947491e60ea03150a0c6cb68896245dbdfd2249fba8202106",
+   "docstring": "Lee la ronda 2: referencia = ref_libre del agente si libre_vale = si, o la del investigador si es no."
+  },
+  {
+   "qualname": "load_sat",
+   "huella_sin_docstring": "b3e3380e97de2878b8e7b2a9d89ac94ee830059dd29047aff8fbb36965f3f336",
+   "docstring": "SaT con modelo y tokenizer en revisiones fijas; en GPU con media precisión si hay GPU."
+  },
+  {
+   "qualname": "load_validation_book",
+   "huella_sin_docstring": "c96ec7d8092905a8484f98daa0aaf31a38b53d2cf729b00983aeb9a6736e298a",
+   "docstring": "Lee el Libro 2: comprueba filas, IDs, X, marcas y ref_libre del agente byte a byte; deriva por oración las\n    marcas finales (con su origen), el caso, la referencia y el estado (OK, AVISO, ERROR, PENDIENTE, RONDA_2)."
+  },
+  {
+   "qualname": "load_wnc",
+   "huella_sin_docstring": "d20590c521c0c8f577e0d586240a7399aa4ef6dd71f11b16da4f8a8b0f950ae4",
+   "docstring": "Subconjunto oficial de una palabra (biased.word.train/dev/test): oración original X y referencia R."
+  },
+  {
+   "qualname": "load_xlsum",
+   "huella_sin_docstring": "0e7d1d5540efdecdd3ef2bb99a3ed06bdc87cc823581c07a17421d65ad0781aa",
+   "docstring": "Artículos de XL-Sum en español (train/val/test), leídos del tar.bz2 en un solo recorrido."
+  },
+  {
+   "qualname": "locate_mark",
+   "huella_sin_docstring": "d399f8f723a355029699d840f1b14c0a65b00391ca7aba005e05282f5e262407",
+   "docstring": "Estado de una marca y sus índices de unidad (solo si aparece una vez y cubre unidades completas)."
+  },
+  {
+   "qualname": "locate_marks",
+   "huella_sin_docstring": "f48f3d47ecdb9e8241a041ab997e74151d6495cd22f20994dea27407aaa6af2f",
+   "docstring": "Para cada marca: 'única' (aparece una vez, literal), 'múltiple', 'solo_sin_mayúsculas' o 'ausente'."
+  },
+  {
+   "qualname": "lower_1to1",
+   "huella_sin_docstring": "04baf3a8e47a7ed46a541729d17b8505bb4f214594bb2f4b1d9a7e73861beb22",
+   "docstring": "Minúsculas carácter a carácter; conserva el original si su minúscula cambia de longitud (no mueve offsets)."
+  },
+  {
+   "qualname": "macro_f1_present",
+   "huella_sin_docstring": "e8467c7cae1a20dda6a990e570c41605a3d18940bcd54ec2af8eab6cb94e57aa",
+   "docstring": null
+  },
+  {
+   "qualname": "make_text_clean",
+   "huella_sin_docstring": "893d596865724e12f20da039d52e8a854aa09131fc2176391ee379258cebfce7",
+   "docstring": "Quita el widget (y un espacio adyacente). Devuelve text_clean, spans crudos quitados y cortes forzados (en clean)."
+  },
+  {
+   "qualname": "map_mbbmd_marks",
+   "huella_sin_docstring": "b14fe83e82825a987095da836844e9e139c60d4b9b2f4e7d183cceaec183f76a",
+   "docstring": "Para cada fila: detalle de marcas (fenómeno, estado, unidades) y unión de unidades marcadas aceptadas."
+  },
+  {
+   "qualname": "mark_candidates",
+   "huella_sin_docstring": "2599d73073e78d9ecf807e8370c23c4f115291cadb21bcd1c69fca3e9dab5cb8",
+   "docstring": "Marcas booleanas (arreglos bool explícitos) y candidatas: test = muestra integrada; val = reserva de desarrollo.\n    Clave de solape: test frente a oraciones, títulos y resúmenes de train/val; val frente a train/test."
+  },
+  {
+   "qualname": "marked_units",
+   "huella_sin_docstring": "42cdc5ef31bebf691dcff684f437e8772c7f8928cb04dbe9128694902bf8778a",
+   "docstring": null
+  },
+  {
+   "qualname": "marks_of",
+   "huella_sin_docstring": "fe1fab9d1aa0c284c79fc5524636b281aa8920490d0ed5257b78cd1d0a3c229c",
+   "docstring": null
+  },
+  {
+   "qualname": "match_key",
+   "huella_sin_docstring": "3717ff6a105917fb1a214eafd93dc34cb7f46445a943986ea739fc47f0926f34",
+   "docstring": "Clave de comparación para duplicados y fuga: NFC → casefold → typo_map → sin Cf ni puntuación → espacios."
+  },
+  {
+   "qualname": "mbbmd_intervention",
+   "huella_sin_docstring": "43610d80e483024b6b39cfdedc98b0c4f25d8f9a82254f2a610d49b71f4e5a56",
+   "docstring": "Unidades léxicas de X intervenidas por Y (borradas o sustituidas): las no conservadas en la alineación LCS de\n    unidades (2.1a) con typo_map y casefold, la misma para A, B y C. Un cambio solo de mayúsculas no es intervención\n    y se cuenta aparte (D19); las unidades léxicas nuevas de Y (inserciones y sustitutos) también se cuentan aparte.\n    Vacía = todas; FAILED (None) → None."
+  },
+  {
+   "qualname": "mbbmd_item_stats",
+   "huella_sin_docstring": "8d609c88de6a4d246973844ec4bc06c3396c5db7a524d97473120b5bb68f0a6c",
+   "docstring": null
+  },
+  {
+   "qualname": "mbbmd_metrics",
+   "huella_sin_docstring": "493dfd9812be2e78ce9afe9ab4cde4362713693b1affeb8fae64146c33f6aec1",
+   "docstring": "D29, micro en el corpus sobre las salidas no FAILED: cobertura de marcas = Σ|I∩M| / Σ|M|; marcas tocadas (alguna\n    unidad intervenida) por fenómeno; precisión proxy = Σ|I∩M| / Σ|I|; F1 proxy; intervención fuera de marcas =\n    Σ|I\\M| / Σ|L\\M| y % de oraciones con alguna; % de oraciones intervenidas (EDITED o EMPTY); mayúsculas e\n    inserciones aparte. M = unidades léxicas de las marcas principales (todas con alineación única en E02). Los estados\n    se cuentan sobre todas las filas; las tasas, sobre las que tienen salida en la pista evaluada."
+  },
+  {
+   "qualname": "mean_of",
+   "huella_sin_docstring": "87f7963a569d9d9b46836773018ffea1a2df8493fe83a02396470af57659fea1",
+   "docstring": "Media desde (suma, n)."
+  },
+  {
+   "qualname": "metric_tokens",
+   "huella_sin_docstring": "9f4778f3bc26ea97c49b07b0dcac012be79fde23d4cd3d7d28e51c21f4a6dd94",
+   "docstring": "Única entrada de las métricas (D12c): `metric_units` de 2.1a (sin cambios: forma parte de la clave de E02)\n    más uniones simétricas para X, Y y R: «did n't» → «didn't», «it 's» → «it's», «so - called» → «so-called»,\n    «…» y «...» → una unidad «...». Los espacios redundantes no cuentan: las unidades no los incluyen."
+  },
+  {
+   "qualname": "metric_units",
+   "huella_sin_docstring": "c985a19c2a0fa0f8286ec0c939cb8b824b7a3912a9ce648f84fceb8448a65b67",
+   "docstring": "Vista de métricas: NFC → typo_map → sin Cf → casefold → unidades léxicas."
+  },
+  {
+   "qualname": "micro_f1",
+   "huella_sin_docstring": "5279a99e13f0d165a3ababc1f18c601bcc958f3a9ae2e2b6284ed4892997905d",
+   "docstring": "F1 micro desde (TP, FP, FN) sumados; 0/0 → N/A (NaN)."
+  },
+  {
+   "qualname": "model_dir",
+   "huella_sin_docstring": "f937b0e688a85e712a841da2eb3610dc1cced86113793f89c64b6f300bda5868",
+   "docstring": "Snapshot de una revisión fija en el caché del volumen (se descarga la primera vez)."
+  },
+  {
+   "qualname": "n_mark_columns",
+   "huella_sin_docstring": "a041e79e9274e3ef99d025e3eb3880500e9996e2c17a7d06b5ba831de882cd74",
+   "docstring": null
+  },
+  {
+   "qualname": "negation_check",
+   "huella_sin_docstring": "6168822d4b210b3da4d298d0d3d1d6e7fcd2bc86bb0a609d2e1242741eb5a655",
+   "docstring": "Control 2 de B5: diferencia de multiconjuntos de unidades léxicas de métricas entre X e Y.\n    Solo marcadores → ('negation_only', True); marcadores y otras unidades → ('', True); sin marcadores → ('', False)."
+  },
+  {
+   "qualname": "new_book",
+   "huella_sin_docstring": "cbfe00cb6a74c057f3d8195c7bcf1e4f812359aa5196c283f4ba9cd4a3903fbf",
+   "docstring": "Libro nuevo con la hoja de instrucciones: minutos editables y prueba de fórmulas de Microsoft 365."
+  },
+  {
+   "qualname": "nfc",
+   "huella_sin_docstring": "759b57273f4124929cc9088624fe81c66581aa6c217413837750c82ec202814f",
+   "docstring": "Forma canónica NFC (NFKC está prohibido: altera caracteres y offsets)."
+  },
+  {
+   "qualname": "ngram_set",
+   "huella_sin_docstring": "33f60d7d872fd13dbdb53d6b4aee01d181a12fee7c870806910638bda25d100a",
+   "docstring": null
+  },
+  {
+   "qualname": "nli_probs",
+   "huella_sin_docstring": "8d4aa3e5d4a57966e309c4b1449f9d18cab4ba9121e73db17f84df5f475d118a",
+   "docstring": "Probabilidades del NLI con premisa X e hipótesis Y en texto crudo (sin normalizar), en fp32 y por lotes ordenados\n    por longitud; el resultado sigue el orden de entrada. Un par más largo que NLI_MAX_LENGTH es un error."
+  },
+  {
+   "qualname": "normalize_for_matching",
+   "huella_sin_docstring": "f7d60db1ce83f3f42e9dadd6a419a23781a57fb6977891345e44107d0372dcf0",
+   "docstring": "Copia normalizada solo para comparar textos: NFC, espacios colapsados y minúsculas."
+  },
+  {
+   "qualname": "overlap_flags",
+   "huella_sin_docstring": "997e101dce3375d28a84bc0f155681ff15850a23a69067f0b2ebc88e6d5d0eb4",
+   "docstring": "True si la X o la R de cada fila de 'query' coincide (match_key) o casi coincide con alguna X o R de 'reference'."
+  },
+  {
+   "qualname": "overlap_flags.<locals>.near",
+   "huella_sin_docstring": "3bca573c7d8b4d29fa9e26727fbf1c6d68944497da3824a47e03200805534b9a",
+   "docstring": null
+  },
+  {
+   "qualname": "overlap_messages",
+   "huella_sin_docstring": "252fbb1074dbaa5e8e8806fba446529fd0159e562443abf28a26adcad2c54bda",
+   "docstring": "Marcas que están en X por separado pero no juntas: se solapan (p. ej., comparten una coma). 4.1e solo diría\n    «no está en X»; este mensaje dice la causa."
+  },
+  {
+   "qualname": "package_versions",
+   "huella_sin_docstring": "202a64ce1329031727c9a7246636ff40052014e07daa14230adc35171e2051ea",
+   "docstring": "Versión instalada de cada paquete, o 'no instalado'."
+  },
+  {
+   "qualname": "parse_agent_reply",
+   "huella_sin_docstring": "a323274f4af048f675361ba7d42e616523c9b8ed620bd8ff0b846baa12a57871",
+   "docstring": "JSON del agente → lista validada en forma (mismos IDs y orden; tipos correctos). No repara nada."
+  },
+  {
+   "qualname": "parse_c",
+   "huella_sin_docstring": "c6176c5ad20cf1d8d9165a7e045d0097eb75f03310035756c7c2db707377afbe",
+   "docstring": "D13b: (y, código de error, detalle). Válida solo si termina en <|im_end|> sin otros tokens especiales y es una\n    sola línea; «[EMPTY]» exacto = vacío. Nunca repara ni convierte un fallo en vacío."
+  },
+  {
+   "qualname": "parse_mbbmd_cell",
+   "huella_sin_docstring": "1f2f62bfaf5a047e00243b45cf2a05166a5e5546f610e4896d388d3976d2a596",
+   "docstring": "'False' / 'True' / dict literal {'value': True, 'wording': '…'} -> (presente, expresión marcada o None)."
+  },
+  {
+   "qualname": "percentile_ci",
+   "huella_sin_docstring": "e844dfcdd3d0ab514bc456fd663928e299e3bf5c891709cf900676b8404c3212",
+   "docstring": "Intervalo percentil (D12j); las réplicas sin valor (0/0) se descartan y se cuentan aparte."
+  },
+  {
+   "qualname": "pick",
+   "huella_sin_docstring": "795628075803c394d6dddb9082618145d1ec6354898692e7bad9f25666de9006",
+   "docstring": null
+  },
+  {
+   "qualname": "pick_k",
+   "huella_sin_docstring": "4b628deefebf7dd8965982b23cac798e83bb34078c55f2ed6c23816c9097cfe3",
+   "docstring": null
+  },
+  {
+   "qualname": "plot_checkthat_lengths",
+   "huella_sin_docstring": "fd3e99349e0c243a813b6a8c18e528324d57fecb9f0e2c45e859e3af8fec12f3",
+   "docstring": "Histogramas (líneas) de longitud por clase en train+dev, un panel por idioma."
+  },
+  {
+   "qualname": "plot_single_lengths",
+   "huella_sin_docstring": "575b7018cded90c0bee9f0f9f51cb375b9d66d0d686e1f1ea44b5a9cc606d9b5",
+   "docstring": "Un histograma por panel, una sola serie (sin leyenda: el título del panel la nombra). Cajas de ancho entero."
+  },
+  {
+   "qualname": "pppl",
+   "huella_sin_docstring": "e0d19532c790aceef6804bbaf20abcf8d4badc49dfe083358e7f456f28e81f9d",
+   "docstring": null
+  },
+  {
+   "qualname": "pppl",
+   "huella_sin_docstring": "ff16c481734632a51996086758ddfc145387ef3bc58dc8fba5376cd6ca99203a",
+   "docstring": "PPPL por oración = exp(media de −log P por token), con la variante within_word_l2r de Kauf e Ivanova (2023):\n    al predecir un subtoken se enmascaran también los siguientes de la misma palabra. Solo en español (D08)."
+  },
+  {
+   "qualname": "pppl_by_hand",
+   "huella_sin_docstring": "402293904d20dd34ff8877a234b92b0f2dac6569ecce2e30bf435e8bb4d13efa",
+   "docstring": "Kauf e Ivanova (2023): para cada subtoken, se enmascaran él y los siguientes de su palabra; PPPL = exp(media NLL)."
+  },
+  {
+   "qualname": "pppl_scorer",
+   "huella_sin_docstring": "c1e1fa43efda2b6c4e5dc68973471feb404246c7fd1ad663ee4886178ebbb947",
+   "docstring": "D24: BETO en fp32 con minicons (MaskedLMScorer)."
+  },
+  {
+   "qualname": "predict_delete_probs",
+   "huella_sin_docstring": "a3b8bc9f2088a459598aef2b272e307843a9567d61c180de35a4ebf734bf35c5",
+   "docstring": "P(DELETE) por unidad (softmax en el primer subtoken), en fp32 y sin autocast: no depende del lote (E05)."
+  },
+  {
+   "qualname": "predict_scores",
+   "huella_sin_docstring": "34bcbc0445d0de611b8cc5b93da52ff9df5cc3983d51f12807ef2412083fcdd7",
+   "docstring": "P(SUBJ) por oración (softmax), en el orden recibido; lotes ordenados por longitud para no rellenar de más.\n    En fp32, sin autocast: con bf16 el score de una oración cambiaba según con qué otras compartía lote (relleno),\n    hasta 0,19 con el modelo real. El entrenamiento sigue en bf16 (D12h); evaluar y puntuar, en fp32."
+  },
+  {
+   "qualname": "prepare_wnc",
+   "huella_sin_docstring": "32c4d46af9980ddb065f5d5cd83a5486383016ca8d166bb58ac82c0ec6fc7811",
+   "docstring": "Columnas derivadas de WNC: unidades, compatibilidad, máscara, ambigüedad, tipo de edición, marcas y solapes."
+  },
+  {
+   "qualname": "preview_formula",
+   "huella_sin_docstring": "f1b41847d262bb420e8ab0a352d7a8bbc57c24e696b11d2a0f3972af0a85c007",
+   "docstring": "X sin las marcas, como en 4.1e (primera aparición, de izquierda a derecha)."
+  },
+  {
+   "qualname": "process_rates",
+   "huella_sin_docstring": "1c61642f28d14904dc26fc2ed19895afc7509765c56cd7e1a7381b272c183d62",
+   "docstring": "Tasas del proceso (guía 2.0 §9)."
+  },
+  {
+   "qualname": "prompt_hash",
+   "huella_sin_docstring": "e8f9c04bc9bcad33aa404eee66659a4628cc8232ac485a45541bf1ca313b3ac0",
+   "docstring": "Huella del prompt (texto fijo, formato y ejemplos), para la clave de compatibilidad de las predicciones."
+  },
+  {
+   "qualname": "prompt_text",
+   "huella_sin_docstring": "92fd0df2cb426013a09b12f30d7569a77e176afc59d3f88a0538ec73645d9286",
+   "docstring": "Plantilla de chat de Qwen con el turno del asistente ya iniciado en «Actions:»."
+  },
+  {
+   "qualname": "ratio",
+   "huella_sin_docstring": "f5a94f1dd22466bd2d8ccf2d17b2516fbc32a52f868daf054ab1a2464cad07fb",
+   "docstring": "finalize para Σ columna i / Σ columna j (0/0 → NaN)."
+  },
+  {
+   "qualname": "read_checkthat_tsv",
+   "huella_sin_docstring": "c485e10b4348e4d5b219c88ea2b63fa33ed7145b872f8f70ffada2859a8b9ff4",
+   "docstring": "TSV de CheckThat! como lo leen el scorer y el baseline oficiales (sin comillas como delimitadores)."
+  },
+  {
+   "qualname": "read_json",
+   "huella_sin_docstring": "2afb32f1141e9d59931480ce1951ebfd72c4daa9e1d655a4ffe9e1bf0f58e263",
+   "docstring": "Lee un archivo JSON en UTF-8."
+  },
+  {
+   "qualname": "read_jsonl",
+   "huella_sin_docstring": "25774d63285e8b4733f4620df7347a21376638838c4db3a179c98dea3235c807",
+   "docstring": null
+  },
+  {
+   "qualname": "read_sheet",
+   "huella_sin_docstring": "dac0cf124ede705bb62ee5cf74c5c12c1cded147e096f8ede34b738c9ba872c1",
+   "docstring": "Hoja como DataFrame de texto; exige columnas en su sitio y filas, IDs y X intactos."
+  },
+  {
+   "qualname": "reconstruct",
+   "huella_sin_docstring": "522453ded600651248a45fd6974baee8935018ec79026c6bc443274121262650",
+   "docstring": "Regla R1: une las unidades K, cada una con el hueco que la precedía en X; todo K → X exacto; todo D → ''.\n    Salvaguarda: si un borrado dejaría pegadas dos palabras que en X estaban separadas, se conserva ese espacio\n    (pegarlas crearía una palabra nueva, prohibido por el contrato de borrado estricto, §2.1)."
+  },
+  {
+   "qualname": "render_answer",
+   "huella_sin_docstring": "66df9a6930bafaaab9d5b07c933247cda16b3845b76efd60e3aa954cca406c4e",
+   "docstring": "Respuesta en el formato del prompt (para los ejemplos few-shot): «Actions: K D» o «Actions: 1 K 2 D»."
+  },
+  {
+   "qualname": "repair_c1",
+   "huella_sin_docstring": "5bb334bea2bc5fdfc58a82633b872c98eb2f4104f059d83d07a3e67fb49a44cb",
+   "docstring": "Caracteres de control C1 (cp1252 leído como Latin-1) → carácter cp1252; los no definidos se conservan."
+  },
+  {
+   "qualname": "repair_c1.<locals>.fix",
+   "huella_sin_docstring": "6200207218a8cf3dad7c47245ce1d407f7a210917846bcc37328187d37bb84ac",
+   "docstring": null
+  },
+  {
+   "qualname": "replicate_values",
+   "huella_sin_docstring": "9fffd161c9aaf47797657631034cd50b2b0ee8727786003c1e4692a648eaa230",
+   "docstring": "Valor de la métrica en cada réplica (las estadísticas son aditivas: suma ponderada y luego `finalize`)."
+  },
+  {
+   "qualname": "restoration_checks",
+   "huella_sin_docstring": "f78b149e0ac6d6d7d3170a9cfb230de85d4526adc4df7101c90586c792d01bd2",
+   "docstring": "Checksums del artefacto, pod distinto del que lo escribió y semillas reproducidas en este pod."
+  },
+  {
+   "qualname": "round2_items",
+   "huella_sin_docstring": "d6bec6e90be47c6e572f46805b06e1f4b637a91d8ad9b89c8fc927d55111c792",
+   "docstring": "Entrada de la ronda 2: filas RONDA_2 del Libro 2 con sus marcas finales, la ref_libre rechazada y la nota."
+  },
+  {
+   "qualname": "run_b5",
+   "huella_sin_docstring": "6f9c6580585a4dd2cb2b3921f6e7efead2529330ed9ed8bc375b7666a18a48b0",
+   "docstring": "B5 y diagnósticos para filas con los campos de §5.5 que ya traen los flujos (sample_id, dataset, split, x,\n    reference, flow, routing, mask, y_raw, …). Devuelve registros completos, validados con validate_record (4.1d).\n    BERTScore y PPPL se calculan sobre salidas no vacías (INTACT y EDITED; §4.2); la distancia, también en EMPTY."
+  },
+  {
+   "qualname": "run_pass",
+   "huella_sin_docstring": "87794b384992e52754d52b8c84f9ebb9a1181b9950ada4ea0d16f806c9b2aa1b",
+   "docstring": "Una pasada completa (B o C con k ejemplos) sobre `frame`, persistida en JSONL y reutilizada si su archivo está\n    en el manifiesto con el mismo hash. La clave de la carpeta fija código, prompts, IDs y versiones."
+  },
+  {
+   "qualname": "run_test_flow",
+   "huella_sin_docstring": "8d985047021547d3dc7b7359cba99ff146a0d05fc65b3d4f2ce8cd88e45784a4",
+   "docstring": "Una pasada completa: bloques ya terminados se reutilizan (mismo ID y orden); al final se unen en\n    {dataset}_{flow}.jsonl y se borran los bloques. Nunca se regenera una salida terminada."
+  },
+  {
+   "qualname": "sari_add",
+   "huella_sin_docstring": "5fc4d4b74ef6bd272a9479aae801161ac4c3a22ea81b4d4429b588df9c53ea0a",
+   "docstring": null
+  },
+  {
+   "qualname": "sari_delete",
+   "huella_sin_docstring": "5442f819073c49a22f686e24c5c6956d7299fb80d6d381773e196909fec9cbf8",
+   "docstring": null
+  },
+  {
+   "qualname": "sari_from_stats",
+   "huella_sin_docstring": "f3fe69ed639af6121131361d87127863c6545a9961a992275389328ffdb1d42e",
+   "docstring": "SARI (0–100) y sus componentes desde estadísticas sumadas (D12i: precisión en DELETE; 0/0 = 0 como EASSE)."
+  },
+  {
+   "qualname": "sari_keep",
+   "huella_sin_docstring": "df8bb50f6684c9010cb805b8f0bca012e3dbe36075cfe2a1cf952f36a730af42",
+   "docstring": null
+  },
+  {
+   "qualname": "sari_stats",
+   "huella_sin_docstring": "9e9b64e2d391f8a91d5c8a6a4c2d4678c74db984403ed63648e31999f742324a",
+   "docstring": "Estadísticas suficientes de SARI de una oración con el código de EASSE (9 conteos × órdenes 1–4).\n    Son conteos enteros que se suman entre oraciones: la suma reproduce `corpus_sari` y sirve para el bootstrap."
+  },
+  {
+   "qualname": "sari_total",
+   "huella_sin_docstring": "c998b267eb45943501e54630e6681c52de95502b8901d3478962518a4c6dbd9d",
+   "docstring": null
+  },
+  {
+   "qualname": "sat_spans",
+   "huella_sin_docstring": "9537b71df38e2ee467b54bcc10db1a1a70d7e8a29f2d145a2a6c68e1af633350",
+   "docstring": "Spans (inicio, fin) sin espacios en los bordes de cada oración de cada fragmento; marcador de lista final → siguiente."
+  },
+  {
+   "qualname": "save_audit_tables",
+   "huella_sin_docstring": "891da899f2cf9ae3f550f4d1dc3855c0df0618acae029e44a3af9d39c2014f26",
+   "docstring": "Guarda cada tabla como CSV y los escalares en un JSON; el manifiesto se escribe al final."
+  },
+  {
+   "qualname": "save_book",
+   "huella_sin_docstring": "71ccd75b84a0c643ecfd07146373d118cf83c1971189638f8e7b91600826da94",
+   "docstring": null
+  },
+  {
+   "qualname": "save_figure",
+   "huella_sin_docstring": "7e5793327a590274526f7607185e274229a9058cbb7007be12c57ae67b5c1115",
+   "docstring": "Guarda la figura en PNG (sin metadatos de versión, para que sea reproducible) y la muestra."
+  },
+  {
+   "qualname": "seeds_reproduced",
+   "huella_sin_docstring": "b718b3e8d23e7e8905b31505136a840642d504cf1051f2ce3304300cf518c4e8",
+   "docstring": "Repite los números aleatorios con la semilla guardada y los compara con los originales."
+  },
+  {
+   "qualname": "segment_xlsum",
+   "huella_sin_docstring": "b82644549428707734615b7c008de41fef87d2efe5b50611d879c415909b9944",
+   "docstring": "Oraciones de cada artículo con offsets sobre el texto crudo; ninguna cruza el widget."
+  },
+  {
+   "qualname": "sentence_level",
+   "huella_sin_docstring": "80a9160497df7239229a544e82848557041ee051c4134759868c7e23733dfd6c",
+   "docstring": "Métricas de E03 (D12k) sobre las oraciones: SARI y componentes, EM, Token-F1 y edit-F1, más estados."
+  },
+  {
+   "qualname": "sentence_reasons",
+   "huella_sin_docstring": "4c838189b9f1921a25771e3b0e6f9e4d2a78a3edb5f5ab5281ca3c5dbcd2e469",
+   "docstring": "Motivos de exclusión de una oración candidata (auditoría XS-05/XS-09; definidos con train/val)."
+  },
+  {
+   "qualname": "sentence_scores",
+   "huella_sin_docstring": "bc35108254991426356c5d58c9424fb3745e88d66f340e0b7f0886f36029d7e2",
+   "docstring": "Métricas por oración (D12k) frente a una o varias referencias. None si no hay salida (FAILED o y=null):\n    nunca se imputa como copia ni como vacío (D13a, D13c). EM y Token-F1 toman la mejor referencia; las\n    ediciones se cuentan frente a la referencia con mejor F1 de edición (empate: la primera)."
+  },
+  {
+   "qualname": "set_seed",
+   "huella_sin_docstring": "81cd86e6fc2c81fa27dc26d4374bb628ad0e956f79574239e7ba9d693f37aef6",
+   "docstring": "Fija las semillas de random, NumPy y PyTorch (CPU y todas las GPU)."
+  },
+  {
+   "qualname": "sha256_file",
+   "huella_sin_docstring": "5b0dc7e05bb8c12e65d3d08ff32d45f52f0ad4336a1b311c48eed35e1561e579",
+   "docstring": "Checksum SHA-256 de un archivo, leído por bloques (sirve para archivos grandes)."
+  },
+  {
+   "qualname": "sheet_frame",
+   "huella_sin_docstring": "5c048adb16fca093733d1e2d8e83db596f5a131c00cd348ae0de9afe85e377fe",
+   "docstring": "Hoja como DataFrame de texto; exige que las columnas sigan en su sitio (se permiten columnas extra al final)."
+  },
+  {
+   "qualname": "shingle_hashes",
+   "huella_sin_docstring": "f077228bb46ddff27b5a36f23ca2134d66a68d821052d42682945f23a4311bca",
+   "docstring": null
+  },
+  {
+   "qualname": "show",
+   "huella_sin_docstring": "4bfdf4f9e2a3047bc4196ebac57ecd098162990b37b3da62b8af3427158d87f3",
+   "docstring": null
+  },
+  {
+   "qualname": "show_examples",
+   "huella_sin_docstring": "af611396fd80a5d6895ac5936c353680bd22c7ea1373a7640612076bd156950c",
+   "docstring": "Sortea k de `items` (ordenados por sample_id) con la semilla e imprime sus campos de texto."
+  },
+  {
+   "qualname": "show_table",
+   "huella_sin_docstring": "bd56cad15981e5f7e89f4edf4f6d9e89ffc0eedf290aac45f5dd151f7afd9a50",
+   "docstring": "Muestra la tabla en Markdown y, si `save`, la guarda en CSV y .md junto a las figuras."
+  },
+  {
+   "qualname": "single_folder",
+   "huella_sin_docstring": "e51455b88db1a03e783837dddf28cd18347ccfe1a8a1b90969e4732ff1d94527",
+   "docstring": "La única carpeta congelada `prefix*` de artifacts/metrics, con su manifiesto verificado."
+  },
+  {
+   "qualname": "source_is_complete",
+   "huella_sin_docstring": "8aafec9a3460e70dba90c789fdc4ddf2e60ef1a99174023df74857a6705fa11b",
+   "docstring": "Reutilizable solo si el manifiesto está completo, es de la misma referencia y sus checksums coinciden."
+  },
+  {
+   "qualname": "split_overlaps",
+   "huella_sin_docstring": "258bb1c7a98124f0ed586c9379651631725c745e91a984df0bb1fd915ff8a94c",
+   "docstring": "Para cada par de splits: textos normalizados, source_id y group_id comunes (dentro de 'scope', p. ej. idioma)."
+  },
+  {
+   "qualname": "star_rows",
+   "huella_sin_docstring": "2d18905d66c2aa658635a405349ae0bbdcad5c223797a14391e0a75c197d4b2f",
+   "docstring": "Filas ★ (se anuncian antes de responder): las de orden impar (1.ª, 3.ª, 5.ª… de la muestra)."
+  },
+  {
+   "qualname": "stat_matrix",
+   "huella_sin_docstring": "91c95f7a660e7ae0ea3dcc951e8016c95e589eb7b4ede868d2c037db65ec53ce",
+   "docstring": "Estadísticas aditivas por ítem para `metric` (fila de ceros si no hay salida) y máscara de ítems con salida."
+  },
+  {
+   "qualname": "state_of",
+   "huella_sin_docstring": "d7f1d0c16c15d86bd442edace81400d800becec3a4b86a68123558dd5f9c2b8b",
+   "docstring": null
+  },
+  {
+   "qualname": "steps_for",
+   "huella_sin_docstring": "b5159da3b9307fafe4a2777114538bef757c5afc67f13ecd0c1e7a9edf4a5c28",
+   "docstring": null
+  },
+  {
+   "qualname": "story_links",
+   "huella_sin_docstring": "8dcecf84a665a37e8b4510883f7e416154a3906cfa2f7c9090bf842b9bd59b7c",
+   "docstring": "Para cada artículo de b, artículos de a de la misma noticia (criterios de la auditoría XS-06)."
+  },
+  {
+   "qualname": "stratified_sample",
+   "huella_sin_docstring": "b488cb1b52c1a747e698edf1ae3703df8cc50482317f78c96e86aae5ace8b0d1",
+   "docstring": "Muestreo de D12b: en cada estrato (orden fijo OBJ → SUBJ), recorre una permutación con la semilla y toma la\n    oración si su artículo y su grupo de noticia no están ya en la muestra. Devuelve la muestra, con el peso N_h/n_h,\n    en un orden aleatorio que mezcla los estratos (orden del libro de anotación)."
+  },
+  {
+   "qualname": "strip_cf",
+   "huella_sin_docstring": "cd1c1b744f10218ff24d2069239339b06b9f9a9759baff0124899ea042b6fdfc",
+   "docstring": "Quita caracteres de formato invisibles (categoría Cf)."
+  },
+  {
+   "qualname": "style_axis",
+   "huella_sin_docstring": "80899436ebbcf34911bf210df69c1eeda2832d785cbb94054b9aea00d59b75c6",
+   "docstring": "Ejes discretos: rejilla horizontal suave, sin bordes superiores ni derechos."
+  },
+  {
+   "qualname": "test_rows",
+   "huella_sin_docstring": "4e87c0049ae6a18a124c426ea9b825977123473149b5bfeea90d17144686c2d1",
+   "docstring": "Metadatos de §5.5 por oración: WNC (inglés, referencia humana) o MBBMD (español, sin referencia de frase)."
+  },
+  {
+   "qualname": "tidy",
+   "huella_sin_docstring": "79ec3fcd5e66d1e6950d9bd9659eb1e584153b1a0bd93afc2aa25de5109c4430",
+   "docstring": "Ejes sobrios: título a la izquierda, rejilla suave y sin bordes superior ni derecho."
+  },
+  {
+   "qualname": "tiny_a",
+   "huella_sin_docstring": "61e36c065847d717f6e9aca5a1ca2d606bfef81a05131ce9d39694e0d8b14497",
+   "docstring": null
+  },
+  {
+   "qualname": "token_f1",
+   "huella_sin_docstring": "a3542336477d5143f39304e48f14e95275bd900cb976b3a6c8391bb16a782417",
+   "docstring": "Token-F1 por oración al estilo SQuAD sobre multiconjuntos de unidades léxicas; ambos vacíos = 1, solo uno = 0."
+  },
+  {
+   "qualname": "token_window",
+   "huella_sin_docstring": "babaa0844e77969e88fb954db0f0dc9d2c785a4cb90cc8205bf7c8af08d8db30",
+   "docstring": "¿`needle` aparece seguida dentro de `haystack`? (unidades de métricas)."
+  },
+  {
+   "qualname": "train_a",
+   "huella_sin_docstring": "722d34acb97c793bd2a09ebf25a7a8b9bf931059022ba40c87e50c74adaac951",
+   "docstring": "D12h: AdamW (sin decaimiento en sesgos y LayerNorm), calentamiento lineal, bf16 en el paso hacia delante, recorte\n    de gradiente; pérdida solo en el primer subtoken de cada unidad. Corren todas las épocas y se queda la de mejor AP\n    de DELETE en dev compatible (sin umbral). Una pérdida no finita detiene el entrenamiento (diagnóstico de D12h)."
+  },
+  {
+   "qualname": "train_b1",
+   "huella_sin_docstring": "6b7108a010dce3748c6fc35c6dec5a32eb4c8456b2085c748b536358e8d90304",
+   "docstring": "D12h: AdamW (sin decaimiento en sesgos y LayerNorm), calentamiento lineal, bf16, recorte de gradiente y\n    evaluación en dev por época; se queda con la mejor época por macro-F1 a 0,50 (paciencia `patience`). Una pérdida\n    no finita detiene el entrenamiento (diagnóstico de D12h)."
+  },
+  {
+   "qualname": "transfer_metrics",
+   "huella_sin_docstring": "42d5c8efda6c528c139c8254e3413dc69cebb184fcfcb80afc4322ad48b8acde",
+   "docstring": null
+  },
+  {
+   "qualname": "typo_map",
+   "huella_sin_docstring": "506b6f9d05222454e76e7892cc8d9b00b2189fa750a9e96f145646891f636751",
+   "docstring": "Mapa tipográfico 1:1 declarado (comillas, apóstrofos, guiones, espacios Unicode). Solo comparación/métricas."
+  },
+  {
+   "qualname": "unescape_v1",
+   "huella_sin_docstring": "7c7488f3b84b5cae0921d61635eaaf17a899e7054489c0720f19b277d581a0b2",
+   "docstring": "Deshace el escape CSV solo en V1; V2 y comillas impares son genuinas y se conservan."
+  },
+  {
+   "qualname": "unique_ids",
+   "huella_sin_docstring": "fd4b9eec99704a1e4150a2ed5e1b0eb1887523b9dad62f620bdd7ee6d7dc071a",
+   "docstring": "Añade '#2', '#3'… a los IDs repetidos (p. ej., un sentence_id duplicado con otro texto)."
+  },
+  {
+   "qualname": "unit_key",
+   "huella_sin_docstring": "976cfdcdfe1b9a260ea9817ec359a316a537f11530683c3408dcbf0c3b69827f",
+   "docstring": "Unidad comparable: sin diferencias de mayúsculas, comillas tipográficas ni caracteres invisibles."
+  },
+  {
+   "qualname": "unit_metrics",
+   "huella_sin_docstring": "4ad8a5f095d545bfacc2af817691c2d467733a3a983eb38cc9ebecc1ee46429a",
+   "docstring": "Métricas por unidad en pares compatibles: AP de DELETE (sin umbral) y, con τ, P/R/F1 de DELETE y de KEEP."
+  },
+  {
+   "qualname": "unit_texts",
+   "huella_sin_docstring": "20bebd26c6ddf5818327babb82dbcb8cd369db9a918c167823ce8227b51d7968",
+   "docstring": null
+  },
+  {
+   "qualname": "units",
+   "huella_sin_docstring": "8cac435bfdcb0fec75a01f61cd5ce8f5f743b766cb3d31eb114fd93720fb477c",
+   "docstring": "Unidades léxicas (texto, inicio, fin) con offsets sobre el texto recibido."
+  },
+  {
+   "qualname": "units_block",
+   "huella_sin_docstring": "41183c925f7bdaf9db489fa4cca478205b05732956048bd872fdc6a257a8beaf",
+   "docstring": "X segmentada con la tokenización compartida (2.1a) e indexada desde 1, una unidad por línea."
+  },
+  {
+   "qualname": "v1_columns",
+   "huella_sin_docstring": "720836ed6e438a5da4e6d1581e99fe8c09891cf706fe3c8306b352b991c30f6b",
+   "docstring": null
+  },
+  {
+   "qualname": "validate_record",
+   "huella_sin_docstring": "70818d2105def27f820b4a9edf49d65e3f93511cfadad7ab5f8e9a28c0c0cb67",
+   "docstring": "Problemas de un registro de resultados (lista vacía = válido): campos, enumeraciones y coherencia de §2.4."
+  },
+  {
+   "qualname": "verify_manifest",
+   "huella_sin_docstring": "2eeb0e7c198733955a9f0bc7431e7f003eeb6fd7f11fd0c8490ef35aa120c279",
+   "docstring": "Compara cada archivo del manifiesto con lo que hay en disco: ok, distinto o faltante."
+  },
+  {
+   "qualname": "weighted_metric",
+   "huella_sin_docstring": "de4b2794f89159114220e5c1d6cc66042c4160b0f4a2cc32628aae8a6ace8a78",
+   "docstring": "Métrica de corpus (D12k) con pesos por oración sobre sus estadísticas aditivas; NaN si no hay salidas."
+  },
+  {
+   "qualname": "within_split_duplicates",
+   "huella_sin_docstring": "cc33f70ab6367d6fcc76a71bc664db1bab75691ca2a47bc08d75bfcd897a9c6e",
+   "docstring": "Filas cuyo texto normalizado repite otro del mismo split (y del mismo 'scope')."
+  },
+  {
+   "qualname": "wnc_full_contains",
+   "huella_sin_docstring": "1587effab6afda8cc92a8ee774db2bacbaa7730008e09366bbcb1def100261f0",
+   "docstring": "Pares (X, R) de biased.full y cuántos pares de una palabra de cada split están contenidos en él."
+  },
+  {
+   "qualname": "wnc_rows",
+   "huella_sin_docstring": "7b0fa33f345f4e30c87c6b0814edf07cdfa8c35863523aa28c71a70abd5c170e",
+   "docstring": "Salidas congeladas de A (E06, Y reconstruida con R1 desde su máscara), B y C (E07) en los 684 pares de dev."
+  },
+  {
+   "qualname": "wnc_rows.<locals>.output",
+   "huella_sin_docstring": "812c5ff4d601810bd3f0406822c52a77f733efe003e8233b0f43586a5d7cee78",
+   "docstring": null
+  },
+  {
+   "qualname": "wnc_rows.<locals>.output",
+   "huella_sin_docstring": "e1552ab7b95598f02b4d746d15068008e83854a8a82d96469e3c7113d843cff2",
+   "docstring": null
+  },
+  {
+   "qualname": "word_count",
+   "huella_sin_docstring": "21cf984770f0b81b184a16b2f4d61dcdef7b42dde3abebe2e10ec423ec2f4da3",
+   "docstring": null
+  },
+  {
+   "qualname": "word_keys",
+   "huella_sin_docstring": "0adea3f6ea2a8e82de82cfc0c3a3f17131ee742d271902be7c51e157c7d5ad8f",
+   "docstring": null
+  },
+  {
+   "qualname": "word_lengths",
+   "huella_sin_docstring": "21273c8b1b093c678879843ae521743e5fbb742aa0d29549a964f406dbc89fcb",
+   "docstring": "Número de palabras separadas por espacios."
+  },
+  {
+   "qualname": "write_e01_test_artifacts",
+   "huella_sin_docstring": "ad51fe4e0d939976d1b1f91cb0c58c13bb2f2e7fadef5ca9179fea24f48feb5d",
+   "docstring": "Crea la carpeta de prueba (JSON pequeño + archivo grande), escribe el manifiesto al final y anota el RUN_ID."
+  },
+  {
+   "qualname": "write_json_atomic",
+   "huella_sin_docstring": "cf15545239446b01adff0d407756350c2f9448bdb34aa99938f86ed9da82c781",
+   "docstring": "Escribe JSON en un temporal y lo renombra: nunca deja un archivo a medias."
+  },
+  {
+   "qualname": "write_jsonl_atomic",
+   "huella_sin_docstring": "c5a1a6b0667700de503d98c7050607a9d4ce6796598a62dd3750381f4325ef24",
+   "docstring": "Escribe una fila JSON por registro en un temporal y lo renombra (nunca deja un archivo a medias)."
+  },
+  {
+   "qualname": "write_manifest",
+   "huella_sin_docstring": "a775d5cb9d6e87269601cdee3c9560f69a911aa56ffbb93399693562f08782e9",
+   "docstring": "Guarda tamaño y checksum de cada archivo. Se escribe al final: su presencia marca el artefacto como completo."
+  },
+  {
+   "qualname": "write_reply",
+   "huella_sin_docstring": "8f5983f29f096926c552f3e6c81aa55bb4851f84ce3aa06821e303659bd111c3",
+   "docstring": "Guarda una respuesta simulada del agente y devuelve su hash (lo que se anota en el registro)."
+  },
+  {
+   "qualname": "write_synthetic_file",
+   "huella_sin_docstring": "24d8ef1a689843ab7b227097a5d380f8e6d0e11cf46521538432d2b143f3cea0",
+   "docstring": "Escribe bytes pseudoaleatorios reproducibles (no comprimibles, como los pesos de un modelo)."
+  },
+  {
+   "qualname": "xlsum_rows",
+   "huella_sin_docstring": "7180d8f66c6f46d27487ac05ddc6a2589cf439e331dc2556079522e8be62d348",
+   "docstring": "Las 50 oraciones de XL-Sum val de E07 (sin referencia), con B y C de E07 y A calculado en 3.5d."
+  },
+  {
+   "qualname": "xs_b5_summary",
+   "huella_sin_docstring": "38dd6251b897495c9731fa50af592bb70f1176f317126350e679523763757101",
+   "docstring": null
+  },
+  {
+   "qualname": "xs_flow",
+   "huella_sin_docstring": "e98417f2c317b9700aaceaea5e0a6aa9ee6a6466b48e96d896a966a954e3f3b4",
+   "docstring": "OBJ → copia literal; SUBJ → el rescatador `flow` (flow_outputs de 4.2c). Se guarda xlsum_{flow}.jsonl y, si ya\n    existe con los mismos IDs, se reutiliza sin regenerar."
+  },
+  {
+   "qualname": "xs_rows",
+   "huella_sin_docstring": "d152cc4d3085a4a9177b4170d3460b003871e5d3f34979b3b107522cc58d63e2",
+   "docstring": "Filas de §5.5 del flujo integrado, en el orden de la muestra; la ruta de B1 es la misma para A, B y C."
+  }
+ ]
+}

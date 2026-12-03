@@ -31,3 +31,6 @@ et-xmlfile==2.0.0  # dependencia de openpyxl
 sentencepiece==0.2.3  # tokenizer de mDeBERTa-v3 (B1, E05): el repo solo trae spm.model
 protobuf==7.36.2  # lo exige la conversión de spm.model en transformers 5
 # easse se instala aparte en 0.0, desde GitHub @ 6a4352ec y con --no-deps (sus dependencias declaradas no se usan).
+bert-score==0.3.13  # BERTScore diagnóstico de B5 (E08, D27); con transformers 5 ver 3.5a (prefijo de espacio en RoBERTa)
+minicons==0.3.41  # PPPL within_word_l2r de B5 (E08, D24); pide transformers>=5.5
+wonderwords==3.0.1  # dependencia de minicons (la importa al cargar el scorer)

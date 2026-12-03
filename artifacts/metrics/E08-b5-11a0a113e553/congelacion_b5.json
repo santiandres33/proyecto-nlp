@@ -1,0 +1,321 @@
+{
+  "key": "11a0a113e553b77fcac13e117a8315e2af0263b7b04e98cccb2ab534f6633e83",
+  "run_id": "E08-20261203-051145",
+  "host": "ea3363f0d059",
+  "dispositivo": "cuda",
+  "gpu": "NVIDIA RTX PRO 4000 Blackwell",
+  "controles": [
+    "1 estructura (A/B subsecuencia; OBJ = X)",
+    "2 negación (léxico cerrado; solo negación → REJECT)",
+    "3 NLI X→Y por argmax (entailment → PASS; contradiction → REJECT; neutral → UNCERTAIN)"
+  ],
+  "nli": {
+    "modelo": "MoritzLaurer/mDeBERTa-v3-base-mnli-xnli",
+    "revision": "8adb042d524ecd5c26d3e3ba0e3fbcf7e2d0864c",
+    "id2label": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "dtype": "float32",
+    "max_length": 512,
+    "entrada": "premisa X, hipótesis Y, texto crudo",
+    "nli_en_negacion_sola": "se calcula y se guarda, no decide"
+  },
+  "negacion": [
+    "jamás",
+    "neither",
+    "never",
+    "ni",
+    "no",
+    "nor",
+    "not",
+    "nunca",
+    "n't",
+    "sin",
+    "tampoco",
+    "without"
+  ],
+  "distancia": "Levenshtein sobre metric_tokens (4.1a, casefold) / máx(|X|, |Y|); vacía = 1; FAILED = null (D28)",
+  "bertscore": {
+    "en": {
+      "modelo": "FacebookAI/roberta-large",
+      "revision": "722cf37b1afa9454edce342e7895e588b6ff1d59",
+      "capa": 17,
+      "idf": false,
+      "reescalado": false,
+      "add_prefix_space": true,
+      "hash": "<cache>/huggingface/hub/models--FacebookAI--roberta-large/snapshots/722cf37b1afa9454edce342e7895e588b6ff1d59_L17_no-idf_version=0.3.12(hug_trans=5.22.1)"
+    },
+    "es": {
+      "modelo": "FacebookAI/xlm-roberta-large",
+      "revision": "c23d21b0620b635a76227c604d44e43a9f0ee389",
+      "capa": 17,
+      "idf": false,
+      "reescalado": false,
+      "add_prefix_space": false,
+      "hash": "<cache>/huggingface/hub/models--FacebookAI--xlm-roberta-large/snapshots/c23d21b0620b635a76227c604d44e43a9f0ee389_L17_no-idf_version=0.3.12(hug_trans=5.22.1)"
+    }
+  },
+  "bertscore_paquete": "0.3.13",
+  "bertscore_uso": "candidata Y, referencia X (P, R, F1) y referencia R (F1); solo salidas no vacías (§4.2)",
+  "pppl": {
+    "modelo": "dccuchile/bert-base-spanish-wwm-cased",
+    "revision": "c4d86612f51b4f46759c8390d1798c2febe71b93",
+    "metrica": "within_word_l2r",
+    "minicons": "0.3.41",
+    "dtype": "float32",
+    "valor": "exp(media de −log P por token)",
+    "uso": "solo español; X y salidas no vacías (D24)"
+  },
+  "versiones": {
+    "transformers": "5.22.1",
+    "torch": "2.13.0+cu129",
+    "bert-score": "0.3.13",
+    "minicons": "0.3.41",
+    "wonderwords": "3.0.1"
+  },
+  "pruebas": {
+    "nli_id2label": [
+      "entailment",
+      "neutral",
+      "contradiction"
+    ],
+    "casos_b5": 15,
+    "casos_nli_por_etiqueta": {
+      "contradiction": 4,
+      "entailment": 7,
+      "neutral": 1
+    },
+    "nli_invariante_al_lote_max_dif": 2.384185791015625e-07,
+    "distancia_oraculo_torchaudio": 300,
+    "bertscore_en_invariante_al_lote_max_dif": 1.7881393432617188e-07,
+    "bertscore_en_hash": "<cache>/huggingface/hub/models--FacebookAI--roberta-large/snapshots/722cf37b1afa9454edce342e7895e588b6ff1d59_L17_no-idf_version=0.3.12(hug_trans=5.22.1)",
+    "bertscore_es_invariante_al_lote_max_dif": 3.5762786865234375e-07,
+    "bertscore_es_hash": "<cache>/huggingface/hub/models--FacebookAI--xlm-roberta-large/snapshots/c23d21b0620b635a76227c604d44e43a9f0ee389_L17_no-idf_version=0.3.12(hug_trans=5.22.1)",
+    "pppl_minicons_vs_a_mano_max_dif_rel": 1.3955361115591813e-06,
+    "pppl_invariante_al_lote_max_dif_rel": 9.536747711536009e-07,
+    "pppl_ejemplos": {
+      "Estaban intentando copular con pingüinos.": 8.63,
+      "El gobierno aprobó la reforma de las pensiones.": 2.51,
+      "pensiones las de reforma la aprobó gobierno El.": 6976.74,
+      "Estaban intentando copular con.": 111.25
+    }
+  },
+  "b1_rutas_xlsum_val": {
+    "candidatas": 127887,
+    "articulos": 4721,
+    "noticias": 4721,
+    "umbral": 0.5,
+    "segundos_b1": 137.6,
+    "pct_SUBJ": {
+      "oración": 16.6,
+      "artículo": 13.3,
+      "noticia": 13.3
+    },
+    "n50_SUBJ_esperadas": 6.7,
+    "n50_SUBJ_intervalo_95": [
+      2,
+      12
+    ],
+    "histograma_score": {
+      "0.0–0.1": 99126,
+      "0.1–0.2": 3327,
+      "0.2–0.3": 1745,
+      "0.3–0.4": 1326,
+      "0.4–0.5": 1140,
+      "0.5–0.6": 1060,
+      "0.6–0.7": 1191,
+      "0.7–0.8": 1552,
+      "0.8–0.9": 2660,
+      "0.9–1.0": 14760
+    },
+    "articulos_sin_SUBJ_pct": 26.1,
+    "articulos_todo_SUBJ_pct": 0.0
+  },
+  "resumen": {
+    "wnc_dev|A": {
+      "n": 684,
+      "INTACT": 126,
+      "EDITED": 556,
+      "EMPTY": 0,
+      "FAILED": 2,
+      "PASS": 548,
+      "REJECT": 1,
+      "UNCERTAIN": 7,
+      "%PASS_editadas": 98.6,
+      "neg_sola": 0,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 0,
+      "NLI_E/N/C": "548/7/1",
+      "dist_edit": 0.0471,
+      "BS_F1_XY_edit": 0.9906,
+      "BS_R_XY_edit": 0.9873,
+      "BS_F1_YR": 0.9917,
+      "PPPL_Y/X_edit_mediana": null
+    },
+    "wnc_dev|B": {
+      "n": 684,
+      "INTACT": 540,
+      "EDITED": 143,
+      "EMPTY": 0,
+      "FAILED": 1,
+      "PASS": 137,
+      "REJECT": 5,
+      "UNCERTAIN": 1,
+      "%PASS_editadas": 95.8,
+      "neg_sola": 1,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 1,
+      "NLI_E/N/C": "137/1/5",
+      "dist_edit": 0.1033,
+      "BS_F1_XY_edit": 0.9756,
+      "BS_R_XY_edit": 0.9706,
+      "BS_F1_YR": 0.9867,
+      "PPPL_Y/X_edit_mediana": null
+    },
+    "wnc_dev|C": {
+      "n": 684,
+      "INTACT": 185,
+      "EDITED": 499,
+      "EMPTY": 0,
+      "FAILED": 0,
+      "PASS": 497,
+      "REJECT": 0,
+      "UNCERTAIN": 2,
+      "%PASS_editadas": 99.6,
+      "neg_sola": 0,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 3,
+      "NLI_E/N/C": "497/2/0",
+      "dist_edit": 0.0803,
+      "BS_F1_XY_edit": 0.9873,
+      "BS_R_XY_edit": 0.9837,
+      "BS_F1_YR": 0.9875,
+      "PPPL_Y/X_edit_mediana": null
+    },
+    "xlsum_val|A": {
+      "n": 50,
+      "INTACT": 26,
+      "EDITED": 24,
+      "EMPTY": 0,
+      "FAILED": 0,
+      "PASS": 24,
+      "REJECT": 0,
+      "UNCERTAIN": 0,
+      "%PASS_editadas": 100.0,
+      "neg_sola": 0,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 0,
+      "NLI_E/N/C": "24/0/0",
+      "dist_edit": 0.0457,
+      "BS_F1_XY_edit": 0.9916,
+      "BS_R_XY_edit": 0.9885,
+      "BS_F1_YR": null,
+      "PPPL_Y/X_edit_mediana": 1.011
+    },
+    "xlsum_val|B": {
+      "n": 50,
+      "INTACT": 44,
+      "EDITED": 6,
+      "EMPTY": 0,
+      "FAILED": 0,
+      "PASS": 6,
+      "REJECT": 0,
+      "UNCERTAIN": 0,
+      "%PASS_editadas": 100.0,
+      "neg_sola": 0,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 1,
+      "NLI_E/N/C": "6/0/0",
+      "dist_edit": 0.3411,
+      "BS_F1_XY_edit": 0.9397,
+      "BS_R_XY_edit": 0.9244,
+      "BS_F1_YR": null,
+      "PPPL_Y/X_edit_mediana": 3.173
+    },
+    "xlsum_val|C": {
+      "n": 50,
+      "INTACT": 25,
+      "EDITED": 25,
+      "EMPTY": 0,
+      "FAILED": 0,
+      "PASS": 25,
+      "REJECT": 0,
+      "UNCERTAIN": 0,
+      "%PASS_editadas": 100.0,
+      "neg_sola": 0,
+      "neg_sola_NLI_entail": 0,
+      "neg_cambiada": 1,
+      "NLI_E/N/C": "25/0/0",
+      "dist_edit": 0.1224,
+      "BS_F1_XY_edit": 0.9817,
+      "BS_R_XY_edit": 0.9769,
+      "BS_F1_YR": null,
+      "PPPL_Y/X_edit_mediana": 1.1
+    }
+  },
+  "pistas_wnc_dev": [
+    {
+      "flujo": "A",
+      "pista": "y_raw",
+      "cobertura_%": 99.7,
+      "sari": 68.0139,
+      "em": 0.4487,
+      "token_f1": 0.964,
+      "edit_f1": 0.6629
+    },
+    {
+      "flujo": "A",
+      "pista": "y_audited",
+      "cobertura_%": 98.5,
+      "sari": 67.968,
+      "em": 0.4525,
+      "token_f1": 0.9646,
+      "edit_f1": 0.6585
+    },
+    {
+      "flujo": "B",
+      "pista": "y_raw",
+      "cobertura_%": 99.9,
+      "sari": 42.8512,
+      "em": 0.0161,
+      "token_f1": 0.9428,
+      "edit_f1": 0.064
+    },
+    {
+      "flujo": "B",
+      "pista": "y_audited",
+      "cobertura_%": 99.0,
+      "sari": 42.9592,
+      "em": 0.0162,
+      "token_f1": 0.9439,
+      "edit_f1": 0.0606
+    },
+    {
+      "flujo": "C",
+      "pista": "y_raw",
+      "cobertura_%": 100.0,
+      "sari": 48.2882,
+      "em": 0.174,
+      "token_f1": 0.9395,
+      "edit_f1": 0.3363
+    },
+    {
+      "flujo": "C",
+      "pista": "y_audited",
+      "cobertura_%": 99.7,
+      "sari": 48.2534,
+      "em": 0.173,
+      "token_f1": 0.9394,
+      "edit_f1": 0.3356
+    }
+  ],
+  "entradas": {
+    "E05": "E05-b1-55502714e5ae",
+    "E06": "E06-a-84c08f9fba0c",
+    "E07": "E07-dev-14dcf456f9c0",
+    "A_tau": 0.59,
+    "B1_umbral": 0.5
+  }
+}

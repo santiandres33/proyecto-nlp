@@ -1,0 +1,50 @@
+{
+  "stage": "E08",
+  "kind": "b5_auditoria_dev_y_rutas_val",
+  "key": "11a0a113e553b77fcac13e117a8315e2af0263b7b04e98cccb2ab534f6633e83",
+  "host": "ea3363f0d059",
+  "created_utc": "2026-12-03T05:15:31+00:00",
+  "files": [
+    {
+      "name": "auditoria_wnc_dev_A.jsonl",
+      "bytes": 1096244,
+      "sha256": "aacf84eaee9e9fc76c2550c29de6c0421fc115ca122fe33a5940904129bc3f4c"
+    },
+    {
+      "name": "auditoria_wnc_dev_B.jsonl",
+      "bytes": 1058067,
+      "sha256": "970e312dfc994847b566976798357074d7e878c25e5b2b2bb94623cc9fc87d11"
+    },
+    {
+      "name": "auditoria_wnc_dev_C.jsonl",
+      "bytes": 1081046,
+      "sha256": "4929abdcbc90e879a33264c42e6b23a68174a4a08487083d59ae109d8ae19687"
+    },
+    {
+      "name": "auditoria_xlsum_val_A.jsonl",
+      "bytes": 69576,
+      "sha256": "09e8a5aeb2f0bb4fafe715efd576f3017df937187c60ca38fe40a1416d88c6a0"
+    },
+    {
+      "name": "auditoria_xlsum_val_B.jsonl",
+      "bytes": 67781,
+      "sha256": "8f9ece1c7e6ecab61c54ddd9e4739e826ef8d170b02f93b5af66a2165a8a01fe"
+    },
+    {
+      "name": "auditoria_xlsum_val_C.jsonl",
+      "bytes": 68813,
+      "sha256": "1723b7ff4854f30615a655125eaa40ef0a29b7ff756ca90a460c2ff4bd8450e9"
+    },
+    {
+      "name": "b1_rutas_xlsum_val.parquet",
+      "bytes": 1557614,
+      "sha256": "f9b2cb831e74bca7b70a5afa87742ea0b998e27d8aeb73d09df3cc00a1322b5b"
+    },
+    {
+      "name": "congelacion_b5.json",
+      "bytes": 8558,
+      "sha256": "11ce54d77228cb4ac24d6626106833e905e63e64f28cc128379a4205ed7a9d2b"
+    }
+  ],
+  "complete": true
+}

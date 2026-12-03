@@ -6,6 +6,9 @@
 # `pip check` sin conflictos en el pod 2. bitsandbytes se añadirá en E04 si se usa.
 torch==2.13.0
 transformers==5.22.1
+huggingface-hub==1.33.0  # dependencia de transformers; fijada para reproducir descargas (E10)
+tokenizers==0.23.3  # dependencia de transformers (E10)
+safetensors==0.8.0  # dependencia de transformers (E10)
 datasets==4.8.5
 accelerate==1.15.0
 numpy==2.4.6

@@ -1,67 +1,127 @@
-# Proyecto NLP · Fase 1
+# Proyecto NLP · Fase 1: subjetividad y rescate por edición a nivel de oración
 
-Detección de subjetividad a nivel de oración (B1) y comparación de tres estrategias de rescate por edición (A, B y C), con auditoría independiente (B5). La especificación, las decisiones y el estado de cada etapa están en [`MASTER_PLAN.md`](MASTER_PLAN.md).
+Muchas oraciones de noticias mezclan hechos con valoraciones del autor. Este proyecto:
+- detecta las oraciones subjetivas con **B1**, un mDeBERTa-v3 entrenado en CheckThat! 2025;
+- compara tres estrategias para «rescatarlas», editando lo mínimo para quitar la carga valorativa sin tocar los hechos:
+  - **A:** un etiquetador mDeBERTa-v3 que decide qué palabras borrar, entrenado con WNC;
+  - **B:** Qwen2.5-7B-Instruct con decodificación restringida a borrar;
+  - **C:** Qwen2.5-7B-Instruct con edición mínima libre;
+- audita cada edición con **B5** (estructura, negación y NLI).
 
-> Esqueleto creado en E01. Las secciones marcadas *por completar* se llenan solo con evidencia real.
+Todo el trabajo está en un solo notebook, [`proyecto_nlp.ipynb`](proyecto_nlp.ipynb). Las decisiones (Dxx), el protocolo y el registro de cada ejecución están en [`MASTER_PLAN.md`](MASTER_PLAN.md): §8.1 para decisiones y §9 para el registro.
 
-## Estructura de carpetas
+## Resultados principales
+
+Estimación con IC 95 % por bootstrap (10.000 réplicas, semilla 38); detalles en la sección 5 del notebook.
+
+| Sistema | WNC test SARI | WNC edit-F1 | XL-Sum SUBJ SARI (n = 25) | MBBMD cobertura de marcas |
+|---|---|---|---|---|
+| identidad (copiar) | 31,8 [31,8; 31,9] | 0,000 | 25,3 [20,8; 28,7] | — |
+| A | **67,1** [65,4; 68,8] | **0,640** [0,610; 0,670] | **56,8** [44,5; 65,7] | **0,264** [0,148; 0,404] |
+| B | 42,5 [40,9; 44,3] | 0,089 [0,069; 0,110] | 43,6 [33,6; 55,5] | 0,019 [0,000; 0,056] |
+| C | 47,5 [45,9; 49,1] | 0,317 [0,289; 0,345] | 44,8 [31,8; 58,7] | 0,170 [0,054; 0,308] |
+
+- **B1:** macro-F1 de 0,699 [0,678; 0,721] en el test oficial multilingüe de CheckThat! 2025, con el evaluador oficial. Supera al baseline oficial en 8 de 9 archivos.
+- **Figuras y tablas del informe:** en [`artifacts/figures/E10/`](artifacts/figures/E10/).
+
+## Estructura del repositorio
 
 ```text
-MASTER_PLAN.md          plan operativo, decisiones y registro de etapas
-proyecto_nlp.ipynb      notebook único del proyecto
+proyecto_nlp.ipynb      notebook único: 0 configuración · 1 datos · 2 preprocesamiento · 3 modelado · 4 evaluación · 5 análisis
+MASTER_PLAN.md          plan, decisiones (§8.1) y registro de ejecución (§9)
 README.md
-requirements.txt        versiones fijas sobre la imagen de RunPod
-.gitignore
-infra/pod.ps1           control del pod de RunPod desde el PC (start, stop, status, migrate)
-references/             documentos académicos originales (solo lectura)
-data/raw/               datos originales descargados (fuera de Git)
-data/processed/         datos preparados (fuera de Git)
-artifacts/models/       pesos y tokenizadores entrenados (fuera de Git)
-artifacts/predictions/  predicciones completas (fuera de Git)
-artifacts/metrics/      métricas y tablas de resultados
+requirements.txt        versiones fijas de los paquetes (sobre PyTorch 2.13.0)
+requirements-lock.txt   pip freeze del entorno real (referencia exacta)
+infra/pod.ps1           control del pod de RunPod desde Windows (solo para el entorno original)
+references/             documentos del curso
+anotaciones/            guías y evidencia de las referencias de XL-Sum (CM02)
+data/raw/               datos originales descargados ............................ en el zip de datos
+data/processed/         datos preparados (E02) ...................................... en el zip de datos
+artifacts/models/       pesos de B1 y A ........................................... en Hugging Face
+artifacts/predictions/  salidas por oración de E07–E09 (con textos) ................. en el zip de datos
+artifacts/metrics/      tablas de métricas, congelaciones y manifiestos (en Git)
+artifacts/figures/      figuras y tablas del informe (en Git)
 ```
 
-## Entorno de ejecución (RunPod)
+Cada carpeta de `artifacts/` y `data/processed/` lleva un `manifest.json` con el sha256 de cada archivo. Las celdas lo verifican antes de reutilizar nada. Los nombres terminan en una clave (p. ej., `E05-b1-55502714e5ae`) calculada a partir del código, los datos y la configuración: si algo cambia, cambia la clave y no se reutiliza.
 
-Todo el proyecto vive en un *network volume* de RunPod montado en `/workspace` (`/workspace/proyecto`). Los pods (servidores con GPU) son temporales: se crean al empezar a trabajar y se terminan al acabar; el volumen persiste. El código tiene respaldo en un repositorio privado de GitHub.
+## Datos
 
-- **Imagen:** `runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404` (Secure Cloud, datacenter `EU-RO-1`, Rumanía).
-- **GPU:** la primera disponible, en orden de precio, entre RTX A4500 (20 GB), RTX 4000 Ada (20 GB), RTX PRO 4000 (24 GB), L4 (24 GB), RTX PRO 4500 (32 GB) y RTX 4090 (24 GB); entre 0,25 y 0,89 USD/h. La GPU real de cada ejecución queda en la tabla de entorno del notebook; la GPU de las etapas comparativas se fija en E04/E07.
+| Conjunto | Uso | Fuente (versión fija) | Licencia |
+|---|---|---|---|
+| CheckThat! 2025 Task 1 | B1: entrenamiento, umbral y test oficial | GitLab `checkthat_lab/clef2025-checkthat-lab`, task1 @ `ca6c69e0` | CC BY-NC-SA 4.0 |
+| WNC (Wiki Neutrality Corpus) | A: entrenamiento; B y C: ejemplos; test de A, B y C | `bias_data.zip` de `rpryzant/neutralizing-bias` | MIT |
+| MBBMD v2.0.0 | Evaluación en español (proxy D29) | Zenodo, doi:10.5281/zenodo.19160881 | CC BY 4.0 |
+| XL-Sum (español) | Evaluación integrada (50 oraciones de test) | `csebuetnlp/xlsum` @ `30fece42`, `data/spanish` | CC BY-NC-SA 4.0 |
 
-### Preparación (una sola vez, en el PC con Windows)
-
-1. Cuenta de RunPod con crédito y clave de la API en la variable de entorno de usuario `RUNPOD_API_KEY` (nunca en archivos).
-2. Network volume `proyecto-nlp` en el datacenter indicado en `infra/pod.ps1`.
-3. Clave SSH dedicada `~/.ssh/runpod_ed25519`, sin contraseña y solo para RunPod. Se crea desde Git Bash con `ssh-keygen -t ed25519 -f ~/.ssh/runpod_ed25519 -N "" -C runpod-proyecto-nlp`; desde PowerShell, las comillas vacías pueden quedar como contraseña literal. `pod start` registra la clave pública en RunPod si falta. Si se le pone contraseña, hay que cargarla en el ssh-agent de Windows.
-4. VS Code con las extensiones **Remote - SSH**, **Python** y **Jupyter**.
-5. Copiar `infra/pod.ps1` a `$HOME\runpod\pod.ps1` y definir en el perfil de PowerShell: `function pod { & "$HOME\runpod\pod.ps1" @args }`.
-
-### Cada sesión de trabajo
-
-1. En PowerShell: `pod start`. Crea el pod, apunta el alias SSH `runpod` a su IP y puerto, y lo prepara. Si no hay capacidad, reintenta cada 15 s hasta 15 minutos sin cobrar nada (`pod start -WaitMin 30` para esperar más).
-2. En VS Code: `Remote-SSH: Connect to Host` → `runpod` → abrir `/workspace/proyecto`.
-3. En el notebook: elegir el Python que indicó `pod start` y ejecutar la celda 0.0 (paquetes) en cada pod nuevo.
-4. Al terminar: guardar, cerrar la ventana remota y `pod stop` (termina el pod; el volumen no se toca). `pod status` muestra si queda algún pod cobrando.
-
-## Instalación
-
-Los paquetes se instalan desde el notebook (celda 0.0) con las versiones fijas de `requirements.txt`. PyTorch viene en la imagen y se fija en esa misma versión.
-
-## Ejecución
-
-- Un solo notebook. Las secciones van en orden: 0 Configuración → 1 Carga de datos → 2 Preprocesamiento → 3 Modelado → 4 Evaluación → 5 Análisis.
-- Las rutas son relativas a `PROJECT_ROOT` (la carpeta del notebook). La caché de modelos de Hugging Face está en `/workspace/.cache`, fuera del repositorio.
-
-## Hardware y tiempo de ejecución
-
-*Por completar con evidencia real (E01 y etapas de entrenamiento e inferencia).*
+- **Zip de datos (D35):** incluye los datos originales y procesados, las anotaciones y las predicciones. Enlace: **PENDIENTE**, se añade al publicarlo.
+- **Descarga desde el notebook:** las celdas 1.1a–1.1c descargan los originales desde sus fuentes y verifican sus checksums. Las secciones 1–2 los transforman.
+- **Licencias:** los derivados de CheckThat! y XL-Sum conservan su licencia CC BY-NC-SA 4.0, que exige uso no comercial y compartir igual.
 
 ## Pesos entrenados
 
-*Por completar (medio de respaldo y para compartirlos a decidir en E05).*
+Están en Hugging Face (D22, D32). Los repositorios se hacen públicos al entregar.
+
+| Modelo | Repositorio | Carpeta local esperada |
+|---|---|---|
+| B1 | `santiandres33/proyecto-nlp-b1` | `artifacts/models/E05-b1-55502714e5ae` |
+| A | `santiandres33/proyecto-nlp-a` | `artifacts/models/E06-a-84c08f9fba0c` |
+
+Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solos desde Hugging Face, con la revisión fijada en el notebook.
+
+## Hardware y tiempos
+
+- **Entorno usado:**
+  - GPU NVIDIA RTX PRO 4000 Blackwell de 24 GB (bf16 nativo), 10 vCPU y 29 GiB de RAM.
+  - Python 3.12.3, PyTorch 2.13.0 + CUDA 12.9.
+  - Imagen de RunPod `runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404`.
+- **Mínimo recomendado:** GPU con al menos 20 GB y bf16, y unos 30 GB de disco. Qwen 7B en bf16 ocupa unos 15 GB en memoria y otros tantos en la caché de Hugging Face; los datos y los pesos de B1 y A suman unos 3 GB.
+
+| Parte (sección del notebook) | Tiempo de GPU medido |
+|---|---|
+| Segmentación de XL-Sum (2.5b) | 10 min |
+| Prueba de concepto de B con Qwen (3.1c–3.1e) | 6 min |
+| Entrenamiento de B1, 8 épocas (3.2d) | 7 min |
+| Entrenamiento de A, 5 épocas (3.3c) | 11 min |
+| B y C en WNC dev con k ∈ {4, 8, 16} (3.4c–3.4d) | 82 min |
+| B5 en dev y rutas de B1 en val (3.5c–3.5d) | 6 min |
+| Test: B1, A, B y C en WNC, MBBMD y XL-Sum, y B5 (4.2a–4.2i) | 2,5 h |
+| Análisis, figuras y tablas (sección 5, sin GPU) | 3 min |
+| **Todo desde cero** | **unas 4,4 h de cómputo** (≈ 2,50 USD a 0,57 USD/h) |
+| **Reutilizando datos, pesos y predicciones** | **PENDIENTE** (se mide en 5.9) |
+
+## Instalación
+
+1. Clonar el repositorio y entrar en la carpeta. Todas las rutas del notebook son relativas a ella (`PROJECT_ROOT`).
+2. Tener Python 3.12 y PyTorch 2.13.0 con CUDA. En RunPod vienen en la imagen indicada arriba.
+3. Instalar los paquetes. Es lo que hace la celda 0.0 del notebook, una vez por máquina:
+   ```bash
+   pip install -r requirements.txt
+   pip install --no-deps "easse @ git+https://github.com/feralvam/easse.git@6a4352ec299ed03fda8ee45445ca43d9c7673e89"
+   ```
+   EASSE se instala sin dependencias a propósito: sus dependencias declaradas romperían las versiones fijadas. Para replicar el entorno exacto, `requirements-lock.txt` tiene el `pip freeze` del pod.
+4. Datos y pesos, para no recalcular:
+   - descomprimir el zip de datos en la raíz del repositorio;
+   - descargar los pesos:
+     ```bash
+     huggingface-cli download santiandres33/proyecto-nlp-b1 --local-dir artifacts/models/E05-b1-55502714e5ae
+     huggingface-cli download santiandres33/proyecto-nlp-a  --local-dir artifacts/models/E06-a-84c08f9fba0c
+     ```
+
+## Ejecución
+
+- **Orden:** el notebook se ejecuta de arriba abajo, sección por sección. **PENDIENTE:** el procedimiento final de la ejecución completa y las celdas que solo aplican al entorno original se documentan en 5.9.
+- **Reutilización:** cada celda costosa reutiliza su artefacto si existe y su clave coincide, con el manifiesto verificado. Así no se reentrena ni se regenera nada. Si falta el artefacto, la celda lo recalcula y lo guarda en una carpeta con su clave.
+- **Solo figuras y tablas, sin GPU:** 0.1 → 0.4a → 5.7a … 5.7g regenera F1–F7 y T1–T6 a partir de las tablas congeladas de `artifacts/metrics/`, que están en Git. T6 necesita además las predicciones del zip. Los IC de 5.1–5.6 siguen el orden indicado al inicio de la sección 5.
+- **Test:** se ejecutó una sola vez (E09), con todo lo ajustable fijado antes en dev. Sus resultados oficiales están congelados en `artifacts/metrics/E09-*`.
 
 ## Reproducibilidad
 
-- Semilla global `SEED = 38` para `random`, NumPy y PyTorch (CPU y GPU), fijada en la sección 0.2 del notebook.
-- Imagen de contenedor y versiones de paquetes fijas; la tabla de entorno de cada etapa registra GPU, CUDA y versiones reales.
-- En GPU algunas operaciones no son reproducibles bit a bit; se registran configuración y tolerancias.
+- **Semilla:** `SEED = 38` para `random`, NumPy y PyTorch (sección 0.2), y también para el bootstrap y los ejemplos sorteados.
+- **Versiones fijadas:** paquetes, imagen, modelos base y revisiones de Hugging Face. La tabla de entorno registra la GPU y las versiones reales de cada ejecución.
+- **Manifiestos y claves:** cada resultado reutilizado se verifica por sha256. En la sección 5, 5.6a vuelve a calcular las tablas y comprueba que coinciden con las congeladas.
+- **Límite de la GPU:** algunas operaciones no son reproducibles bit a bit. Por ejemplo, la segmentación SaT en otra GPU cambió 1–2 oraciones por split. Por eso los resultados oficiales son los congelados, y las recomputaciones se comparan con tolerancia.
+
+## Entorno original (RunPod)
+
+El proyecto se ejecutó en pods temporales de RunPod con un *network volume* montado en `/workspace`, y desde VS Code por Remote-SSH. `infra/pod.ps1` crea, prepara y termina los pods desde Windows: `pod start`, `pod status` y `pod stop`. Necesita la variable `RUNPOD_API_KEY` y una clave SSH dedicada. Esto no es necesario para reproducir en otra máquina.

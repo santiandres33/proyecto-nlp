@@ -1,0 +1,34 @@
+{
+  "run_id": "E09-20261203-155148",
+  "diseno": {
+    "estratos": {
+      "OBJ": 25,
+      "SUBJ": 25
+    },
+    "semilla": 38,
+    "unidad": "oración candidata de test",
+    "restriccion": "como máximo una oración por artículo y por grupo de noticia",
+    "dentro_de_estrato": "aleatorio simple (permutación con la semilla; se saltan artículos o grupos repetidos)",
+    "pesos": "N_h / n_h",
+    "orden_del_libro": "aleatorio con la misma semilla, sin la ruta"
+  },
+  "umbral_b1": 0.5,
+  "b1": "E05-b1-55502714e5ae",
+  "guia_2": {
+    "carpeta": "CM02-guia-970205d418cd",
+    "key": "970205d418cd5a7c6f099db6382cdc41037132ece9bb52578eb328aea51ac69c",
+    "guia_2_sha256": "9ad0f73eb144d1fc5d77c7ddcabaf673d70507408a2758ecc160122932e30d08"
+  },
+  "candidatas": 127125,
+  "ids_candidatas": "47c059c197be2fc7a1a20d24fca1317ebc68a2ca6b086493194fcd866930383f",
+  "N_h": {
+    "OBJ": 106002,
+    "SUBJ": 21123
+  },
+  "pct_SUBJ": 16.6,
+  "segundos_b1": 135.7,
+  "ids_hash": "87846dc31503e764e8300eb4e7c8f511487fb01cff28d7ddabc481e2c2baa647",
+  "articulos_distintos": 50,
+  "grupos_distintos": 50,
+  "created_utc": "2026-12-03T15:54:10+00:00"
+}

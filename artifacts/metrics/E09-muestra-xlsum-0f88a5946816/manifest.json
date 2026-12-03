@@ -1,0 +1,29 @@
+{
+  "stage": "E09",
+  "kind": "muestra_test_xlsum",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T15:54:10+00:00",
+  "files": [
+    {
+      "name": "b1_rutas_xlsum_test.parquet",
+      "bytes": 1411920,
+      "sha256": "ecf03937e76ea14771d2e4324f53331a33b279bf39bf256f8162094dbb159c69"
+    },
+    {
+      "name": "muestra_test_estratos.parquet",
+      "bytes": 9073,
+      "sha256": "ce4329e619d93b6014c5336f8cfd4adb935ae5efb4d258b266e361950e3fc50b"
+    },
+    {
+      "name": "muestra_test_ids.json",
+      "bytes": 2842,
+      "sha256": "100596496d0f9d218ee44739d292a0ee733e79dc819e001e6b32479fe5340c0e"
+    },
+    {
+      "name": "congelacion_muestra.json",
+      "bytes": 1144,
+      "sha256": "6c2b20d341e94df9a67b57b0ee3d29bf768c18dca84a174b55c73a598f733e31"
+    }
+  ],
+  "complete": true
+}

@@ -1,0 +1,16 @@
+{
+  "stage": "E09",
+  "kind": "metricas_xlsum",
+  "key": "447bd714a376c896b7e5fe2cceffd81e8d09685368a8d0d1a570ae7313d44ac0",
+  "predicciones": "E09-xlsum-447bd714a376",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T18:44:43+00:00",
+  "files": [
+    {
+      "name": "metricas_xlsum.json",
+      "bytes": 17864,
+      "sha256": "ac88dc6d6f54914f0ee4dd92a7d21cf205610490ba08b2a0ee8711516dfbe927"
+    }
+  ],
+  "complete": true
+}

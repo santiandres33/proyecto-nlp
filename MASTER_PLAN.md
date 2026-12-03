@@ -323,8 +323,8 @@ Orden por riesgo, no por orden del diagrama. Cada etapa debe tener aprobación e
 | E06 | A: entrenamiento y evaluación dev | E02–E05 | APROBADA (2026-12-03) |
 | E07 | B/C: prompts y ejecución dev | E04–E06 | APROBADA (2026-12-03) |
 | E08 | B5: auditoría y validación | E03–E07 | APROBADA (2026-12-03) |
-| E09 | Integración y ejecución de test | E02–E08 | EN_CURSO (autorizada 2026-12-03) |
-| E10 | Análisis y reproducibilidad | E09 | PENDIENTE |
+| E09 | Integración y ejecución de test | E02–E08 | APROBADA (2026-12-03) |
+| E10 | Análisis y reproducibilidad | E09 | EN_CURSO (autorizada 2026-12-03) |
 
 **E00 — Congelación.** Revisar el MASTER_PLAN contra acuerdos, definir IDs y alcance. Aprobar decisiones abiertas necesarias para iniciar E01 (almacenamiento, autonomía y etapas). No resolver parámetros que dependen de datos por especulación. Criterio: investigador aprueba plan inicial y se registran incertidumbres. Evidencia: decisiones fechadas y versión inicial Git. No escribir código de modelos.
 
@@ -425,10 +425,11 @@ Regla del investigador (2026-12-02): las decisiones que dependen de salidas de u
 | D27 | Modelo de BERTScore de B5 por idioma (diagnóstico, D08) | APROBADA 2026-12-03 (E08), mixto: inglés `FacebookAI/roberta-large` @ 722cf37b1afa, capa 17 (el modelo por defecto de bert-score); español `FacebookAI/xlm-roberta-large` @ c23d21b0620b, capa 17 (bert-score no tiene modelo para español y usa mBERT por omisión; en su propia tabla, con WMT16 hacia inglés, XLM-R large correlaciona 0,694 frente a 0,668 de mBERT, y es de otra familia que B1, A y el NLI). bert-score 0.3.13, F1 sin idf ni reescalado, fp32; Y como candidata frente a X (P, R, F1) y frente a R (F1). Con transformers 5, el tokenizer de RoBERTa se crea con `add_prefix_space=True` (bert-score lo pide al codificar y transformers 5 lo ignora). Descartadas: los valores por defecto del paquete (mBERT en español) y XLM-R large en ambos idiomas | E08 | — |
 | D28 | Distancia de edición normalizada de B5 (diagnóstico de intensidad, no de fidelidad) | APROBADA 2026-12-03 (E08): Levenshtein sobre las unidades de métricas de 4.1a (casefold) dividido por máx(|X|, |Y|); 0 = sin cambios, 1 = todo cambiado; salida vacía = 1, FAILED = null. Ejemplo: «the brutal regime fell .» → «the regime fell .» = 0,20. Comprobada frente a `torchaudio.functional.edit_distance`. Descartadas: dividir por |X| y Levenshtein por caracteres | E08 | — |
 | D29 | Fórmulas de las métricas de MBBMD para A/B/C (D10, D12f: «fórmulas en E03», que no llegaron a implementarse) | APROBADA 2026-12-03 (E09), la propuesta completa, antes de generar salidas. Universo train+test (1.760; test como sensibilidad; control fuera). M = unidades léxicas de las marcas principales (49 marcas en 41 oraciones; todas con alineación única en E02). I = unidades léxicas de X no conservadas en la alineación LCS de unidades con typo_map y casefold, la misma para A, B y C (vacía = todas; FAILED fuera, con cobertura). Métricas: cobertura de marcas Σ\|I∩M\| / Σ\|M\|; marcas tocadas por fenómeno; precisión proxy Σ\|I∩M\| / Σ\|I\|; F1 proxy; intervención fuera de marcas Σ\|I∖M\| / Σ\|L∖M\| y % de oraciones; % de oraciones intervenidas; aparte, cambios solo de mayúsculas (D19) y unidades nuevas de Y. En las pistas `y_raw` (principal) e `y_audited`. IC por clúster `dep_cluster_id` en E10 | E09 | Las marcas no son exhaustivas: la precisión cuenta como error toda valoración no marcada (proxy) |
+| D30 | Total ponderado de SARI y edit-F1 en XL-Sum integrado (D12b fija los pesos N_h/n_h para las tasas, no la agregación de métricas no lineales) | PENDIENTE (E10; detectado al ver los resultados de E09, sin efecto en el orden de los sistemas). 4.2i pondera las estadísticas aditivas de cada oración (estimador combinado del SARI de corpus de las 127.125 candidatas). Con DELETE por precisión y 0/0 = 0, las copias OBJ no aportan borrados del sistema, y el total queda por encima de los dos estratos: A total 61,7 frente a SUBJ 56,8 y OBJ 32,5. Alternativa: media de los estratos con W_h = N_h/N (OBJ 0,834); A 36,5, B 34,4, C 34,6, identidad 31,3. En EM, Token-F1 y tasas, las dos coinciden. | E10 | (b) Métrica principal por estrato. En el total, solo EM, Token-F1 y tasas ponderadas. SARI y edit-F1 totales se dan con las dos agregaciones y esta nota; ninguna se omite. |
 
 ## 9. Registro de ejecución y cambios (actualizar sin burocracia)
 
-**Última etapa aprobada:** E08 (2026-12-03; B5 congelado en `artifacts/metrics/E08-b5-11a0a113e553/`; D12b, D24, D27 y D28 aprobadas; commit `07ce629`, en origin/main). Anterior: E07 (2026-12-03; B y C con Qwen congelados en `artifacts/metrics/E07-dev-14dcf456f9c0/congelacion.json`: B = F1 con k = 8, SARI 42,9 en WNC dev; C con k = 16, SARI 48,3; commit `ae90253`, en origin/main). Anterior: E06 (2026-12-03; A en WNC, SARI 68,0 en dev; commit `896b0a7`, en origin/main). Anterior: E05 (2026-12-03; B1 en CheckThat!, macro-F1 de 0,748 en dev y 0,717 en dev_test; commit `623bc49`, en origin/main). Anterior: E04 (2026-12-02; PoC de B, run E04-20261202-233801; commit `40a2875`, en origin/main). Anterior: E03 (2026-12-02; protocolo `artifacts/metrics/E03-protocolo-f0cab43fce73/`, guía de referencias 1.0 congelada; commit `e14c593`, en origin/main); anteriores: E02 (`2e1217d`) y E01 (`f039bce`). **Etapa activa:** E09 `EN_CURSO` (autorizada 2026-12-03); primer paso: sortear la muestra de test de XL-Sum (D12b) en cuanto CM02 congele la guía 2.0. E07 APROBADA: D13b, D19 y D26 (a) aprobadas; prompts B 797d3ad28e32 y C 74683db029fa. E06 APROBADA: A = `artifacts/models/E06-a-84c08f9fba0c/` con τ = 0,59 (SARI 68,0 en WNC dev frente a 31,9 de la identidad; HF santiandres33/proyecto-nlp-a @ 28f6f1b9ed14). E05 APROBADA: B1 = `artifacts/models/E05-b1-55502714e5ae/` con umbral 0,50 (HF santiandres33/proyecto-nlp-b1 @ 6836d6de6bbb). E04 APROBADA (PoC de B en `artifacts/metrics/E04-poc-b75d601762fe/`; D11 resto, D20, D21 y D25 aprobadas). El investigador copió el pod.ps1 con `-GpuFija` al PC. E02: partes 1 y 2 ejecutadas oficialmente, incluido XL-Sum (run E02-20261202-122006). D10, D11 (parte léxica), D16 y D17 están APROBADAS. **Artefactos** (todos con manifiesto): `artifacts/e01_pruebas/E01-20261201-191148`; datos crudos en `data/raw/<dataset>/`; auditorías en `artifacts/metrics/E02-20261201-201922/`, `artifacts/metrics/E02-20261202-020816/` y `artifacts/metrics/E02-auditoria-limpieza-20261201/`; preparación en `data/processed/E02-prep-b66a47cb8156/` y `data/processed/E02-xlsum-f1fb4b539f47/`. Las tablas de recuentos de `artifacts/metrics/E02-20261201-201922/` y `E02-20261202-020816/` están también en Git; los JSON de `E02-auditoria-limpieza-20261201/` quedan solo en el volumen. **Decisiones de protocolo** D07, D08, D12c–j, D13a, D13c y D22 APROBADAS y congeladas (2026-12-02; registro abajo). **Pendiente inmediato:** E09: congelación de la guía 2.0 (CM02) → sorteo de la muestra de test de XL-Sum (D12b) → anotación de las 50 referencias (CM02) → salidas de test; CM02 (referencias de XL-Sum, guía 2.0) avanza en otra sesión y sus cambios en este archivo van en su propio commit. **Bloqueos:** ninguno técnico. **Continuidad:** si se cambia de cuenta de Claude Code, la sesión nueva parte de este archivo y de la memoria en `/workspace/.home/.claude` (en el volumen); usar el prompt de continuación de §11.
+**Última etapa aprobada:** E09 (2026-12-03; test final, una sola pasada: CheckThat! macro-F1 de B1 0,699 en el multilingüe con el evaluador oficial; WNC test SARI A 67,1, B 42,5, C 47,5; MBBMD cobertura de marcas A 0,264, B 0,019, C 0,170; XL-Sum integrado, SARI en SUBJ A 56,8, B 43,6, C 44,8; tablas en `artifacts/metrics/E09-test-4b210915f223/`, `E09-muestra-xlsum-0f88a5946816/` y `E09-xlsum-447bd714a376/`; commits 850d5c2 (avance) y el de cierre, en origin/main). CM02 cerrada: referencias silver en `CM02-referencias-test-208f2c41112f` (commits 9603d7b, bd77d5e y 87051e1). Anterior: E08 (2026-12-03; B5 congelado en `artifacts/metrics/E08-b5-11a0a113e553/`; D12b, D24, D27 y D28 aprobadas; commit `07ce629`, en origin/main). Anterior: E07 (2026-12-03; B y C con Qwen congelados en `artifacts/metrics/E07-dev-14dcf456f9c0/congelacion.json`: B = F1 con k = 8, SARI 42,9 en WNC dev; C con k = 16, SARI 48,3; commit `ae90253`, en origin/main). Anterior: E06 (2026-12-03; A en WNC, SARI 68,0 en dev; commit `896b0a7`, en origin/main). Anterior: E05 (2026-12-03; B1 en CheckThat!, macro-F1 de 0,748 en dev y 0,717 en dev_test; commit `623bc49`, en origin/main). Anterior: E04 (2026-12-02; PoC de B, run E04-20261202-233801; commit `40a2875`, en origin/main). Anterior: E03 (2026-12-02; protocolo `artifacts/metrics/E03-protocolo-f0cab43fce73/`, guía de referencias 1.0 congelada; commit `e14c593`, en origin/main); anteriores: E02 (`2e1217d`) y E01 (`f039bce`). **Etapa activa:** E10 `EN_CURSO` (autorizada 2026-12-03): análisis (IC por bootstrap D12d, D30, D26, errores reales), reproducibilidad e informe; primer paso: plan de E10 para aprobación. E07 APROBADA: D13b, D19 y D26 (a) aprobadas; prompts B 797d3ad28e32 y C 74683db029fa. E06 APROBADA: A = `artifacts/models/E06-a-84c08f9fba0c/` con τ = 0,59 (SARI 68,0 en WNC dev frente a 31,9 de la identidad; HF santiandres33/proyecto-nlp-a @ 28f6f1b9ed14). E05 APROBADA: B1 = `artifacts/models/E05-b1-55502714e5ae/` con umbral 0,50 (HF santiandres33/proyecto-nlp-b1 @ 6836d6de6bbb). E04 APROBADA (PoC de B en `artifacts/metrics/E04-poc-b75d601762fe/`; D11 resto, D20, D21 y D25 aprobadas). El investigador copió el pod.ps1 con `-GpuFija` al PC. E02: partes 1 y 2 ejecutadas oficialmente, incluido XL-Sum (run E02-20261202-122006). D10, D11 (parte léxica), D16 y D17 están APROBADAS. **Artefactos** (todos con manifiesto): `artifacts/e01_pruebas/E01-20261201-191148`; datos crudos en `data/raw/<dataset>/`; auditorías en `artifacts/metrics/E02-20261201-201922/`, `artifacts/metrics/E02-20261202-020816/` y `artifacts/metrics/E02-auditoria-limpieza-20261201/`; preparación en `data/processed/E02-prep-b66a47cb8156/` y `data/processed/E02-xlsum-f1fb4b539f47/`. Las tablas de recuentos de `artifacts/metrics/E02-20261201-201922/` y `E02-20261202-020816/` están también en Git; los JSON de `E02-auditoria-limpieza-20261201/` quedan solo en el volumen. **Decisiones de protocolo** D07, D08, D12c–j, D13a, D13c y D22 APROBADAS y congeladas (2026-12-02; registro abajo). **Pendiente inmediato:** E10: proponer el plan (análisis, D30, ejecución limpia y documentación) y esperar la aprobación del investigador. **Bloqueos:** ninguno técnico. **Continuidad:** si se cambia de cuenta de Claude Code, la sesión nueva parte de este archivo y de la memoria en `/workspace/.home/.claude` (en el volumen); usar el prompt de continuación de §11.
 
 Registro por etapa (una entrada breve, no documentos adicionales):
 
@@ -750,6 +751,87 @@ Ejecución del paso 2 (2026-12-03, RTX PRO 4000 Blackwell, carpetas `E09-test-4b
 - **Paso 2 completo.** Queda en E09 el paso 3, XL-Sum integrado: espera a 4.1k → 4.2a → 4.2b de CM02 y a las 50 referencias congeladas.
 
 Aprobación del investigador (2026-12-03): commit de avance del paso 2, que no cierra E09. Lleva las celdas de E09 con sus salidas (sin la 4.2b de CM02), este registro y las tablas de `E09-test-4b210915f223`; las predicciones con textos quedan fuera de Git.
+
+Muestra y referencias (ejecución del investigador de las 15:51–15:57 y anotación por chat con CM02):
+- **4.1k** congeló la guía 2.0 en `CM02-guia-970205d418cd`. Antes se borró `CM02-guia-432834e4488c`, creada por error por una simulación de CM02.
+- **4.2a** sorteó la muestra `E09-muestra-xlsum-0f88a5946816`:
+  - B1 en 135,7 s sobre las 127.125 candidatas; N_h: OBJ 106.002 y SUBJ 21.123 (16,6 %);
+  - 25 + 25 oraciones, de 50 artículos y 50 grupos distintos; pesos 4.240,08 (OBJ) y 844,92 (SUBJ).
+- **CM02** congeló las 50 referencias en `CM02-referencias-test-208f2c41112f`:
+  - `muestra_ids_hash` igual al `ids_hash` de la muestra;
+  - casos: 23 sin intervención, 13 borrado suficiente, 7 vacío y 7 requiere sustitución.
+  - Commits bd77d5e y 87051e1 de CM02.
+
+Paso 3, XL-Sum integrado: implementado en 4.2h–4.2i, con su markdown, después de 4.2g (116 celdas).
+- **4.2h.**
+  - Comprueba la guía 2.0, la muestra y las referencias: una sola carpeta de cada una, manifiestos verificados, `muestra_ids_hash`, clave de la guía, sha256 de la guía y X de CM02 igual al texto de E02.
+  - Recalcula B1 sobre las 50: mismas puntuaciones (tolerancia 1e-4) y misma ruta.
+  - Ruta OBJ: copia literal (INTACT, sin ejecutar los rescatadores, §2). Ruta SUBJ: A, B y C con el `flow_outputs` de 4.2c.
+  - Salidas reutilizables en `artifacts/predictions/E09-xlsum-<clave>/`.
+- **4.2i.**
+  - B5 (PPPL oración por oración, como 4.2g).
+  - Métricas de E03 frente a la referencia por estrato (SUBJ, OBJ) y en el total con los pesos N_h/n_h de D12b. El total pondera las estadísticas aditivas de cada oración (conteos de SARI, TP/FP/FN, sumas de EM y Token-F1); tasas de estados ponderadas.
+  - Pistas `y_raw` e `y_audited`; diferencias pareadas con su n (SUBJ y total).
+  - Por tipo de caso en SUBJ; cruce ruta de B1 × caso y % que requiere intervención por ruta (fallos de enrutamiento).
+  - Diagnósticos de B5 en las EDITED de SUBJ (distancia, BERTScore X–Y e Y–R, PPPL Y/X, mayúsculas e inserciones aparte, idioma de C); procesos de CM02 (tasas, agente y control, sin el detalle por oración).
+  - Tablas en `artifacts/metrics/E09-xlsum-<clave>/`.
+- **Arnés no oficial** (CPU, sin tocar test): muestra, estratos y referencias simulados con 50 candidatas de XL-Sum val (los 4 casos, incluido el vacío), B1 falso, Qwen diminuto y A real.
+  - Resultado: de 4.2h a 4.2i sin errores. La segunda ejecución reutiliza todo sin regenerar y da tablas idénticas.
+  - En A, B y C, las OBJ quedan como copias NOT_APPLICABLE. La EM ponderada de la identidad coincide con el cálculo a mano.
+- **Tiempo (§5.4).** Unos 10 minutos en la GPU de D21: 25 + 25 generaciones de Qwen, B1 y A en segundos, B5 sobre 150 filas; por debajo de 20 minutos.
+- **Nota.** La celda 4.2b de CM02 redefine `test_rows` (la función de 4.2c) como lista. 4.2h–4.2i no la usan, y el orden de ejecución de 4.2h no pasa por 4.2b.
+
+Ejecución del paso 3 (2026-12-03, 18:4x UTC, RTX PRO 4000 Blackwell, carpetas `E09-xlsum-447bd714a376`). Orden: 0.1 → … → 3.5a → 4.2c → 4.2e → 4.2h → 4.2i, sin errores.
+- **4.2e se ejecutó por error.** Reutilizó los 3 archivos de WNC test sin regenerar: el sha256 del manifiesto de `E09-test-4b210915f223` sigue OK. Su salida en el notebook muestra ahora la reutilización; el registro de la ejecución oficial (2.484 s) está en el commit 850d5c2 y arriba.
+- **Salida de 4.1e.** Guarda un `NameError: E03_CHECKS` de la ejecución de las 15:57 con el orden de CM02, que no pasa por 4.1b. Es cosmético (las definiciones ya se habían ejecutado) y lo regenera la ejecución limpia de E10.
+- **4.2h.**
+  - B1 reproduce las puntuaciones de 4.2a (diferencia máxima 5,5e-7) y las rutas.
+  - B 25 SUBJ en 22 s; C 25 en 31 s.
+  - Estados en SUBJ: A EDITED 8 / INTACT 17; B 11 / 14; C 12 / 13. Sin fallos ni vacíos.
+- **4.2i: B5 en SUBJ.** A 8 PASS; B 10 PASS y 1 REJECT; C 11 PASS y 1 REJECT (por negación sola). El idioma de todas las salidas es español (D19).
+- **SARI `y_raw`, SUBJ (n 25).** Identidad 25,3; A 56,8; B 43,6; C 44,8.
+  - Pares: A−B +13,1, A−C +11,9, B−C −1,2.
+  - edit-F1: A 0,093, B 0,056, C 0,144. EM: identidad 0,24, A 0,24, B 0,16, C 0,16.
+  - El orden A > C > B es el mismo que en WNC test.
+- **SARI `y_raw`, OBJ (n 25).** 32,5 en todos: son copias.
+- **Total ponderado.** EM: identidad y A 0,607, B y C 0,594. Token-F1: 0,92 en todos. El SARI total (A 61,7, B 50,2, C 50,2) queda por encima de los dos estratos por el DELETE por precisión: ver D30, pendiente para E10.
+- **`y_audited`.** Cobertura de 24/25 en SUBJ para B y C; el SARI de SUBJ sube a 45,2 en ambos.
+- **Por caso (SUBJ: 6 sin intervención, 6 borrado suficiente, 6 requiere sustitución, 7 vacío).**
+  - SARI de A en borrado suficiente: 69,6; en requiere sustitución: 53,7.
+  - edit-F1 en borrado suficiente: C 0,32, A 0,20 y B 0,00 (B edita 1 de 6).
+  - Ediciones de más en sin intervención: A 1/6, B 2/6, C 3/6.
+  - Vacío (7): ningún sistema produce EMPTY.
+- **Enrutamiento de B1 frente a las referencias.**
+  - En OBJ, 8 de 25 requieren intervención (7 de borrado y 1 de sustitución): fallos de B1 que la copia arrastra.
+  - En SUBJ, 6 de 25 no la requieren.
+  - Ponderado, el 39,3 % de las candidatas requiere intervención. Es un n pequeño; los IC van en E10.
+- **Diagnósticos en las EDITED de SUBJ** (medianas):
+  - PPPL Y/X: A 1,08, B 1,95, C 1,06. B degrada más la fluidez, como en val (3,17).
+  - BERTScore X–Y (R): A 0,983, B 0,981, C 0,978.
+  - C: 14 unidades insertadas y 1 solo de mayúsculas.
+- **CM02** (sesgos que se declaran en el informe):
+  - Origen de las referencias: 23 = X, 13 borrado, 7 vacío, 5 del agente en la ronda 2, 2 del investigador; 6 con AVISO de la guía.
+  - Control de anclaje: F1 0,73 final frente a 0,211 de la propuesta.
+  - Coincidencia en T2 agente–investigador: 55,8 %. El investigador añadió 28 marcas; el agente propuso 8.
+- **Observación para E10 (texto de D12k).** «El ADD de A/B vale 0 por construcción» no se cumple con n-gramas de orden ≥ 2. Al borrar una palabra se crean n-gramas nuevos en la unión, y cuentan como añadidos correctos si la referencia borra lo mismo: A ADD 29,9 en WNC test y 6,2 en XL-Sum SUBJ. Es correcto según EASSE; se corrige la explicación en el informe.
+
+Cierre propuesto de E09 (criterios de §6, pendiente de aprobación):
+- **Hecho.** B1 en el test oficial con el evaluador oficial; A/B/C directos en WNC y MBBMD; XL-Sum integrado con B1 y B5.
+- **Criterios cumplidos.**
+  - Mismos IDs y universos, con hashes de E02/E03 y de la muestra.
+  - Comprobaciones 1:1 y ningún resultado perdido (filas completas por flujo, manifiestos).
+  - Métricas reproducibles (estadísticas aditivas; B1 recalculado).
+  - Tiempos y GPU registrados: unas 2,6 h de RTX PRO 4000 Blackwell, unos 1,5 USD.
+  - Ningún ajuste con test: la corrección de 4.2g es de implementación (memoria), sin cambio de método, y está documentada.
+- **Para E10.** D30; IC por bootstrap (D12d); D26 (desfase de B); aclaración de D12k; ejecución limpia del notebook.
+
+Aprobación del investigador (2026-12-03): «cierra E09 y autorizo E10». E09 APROBADA.
+- El commit de cierre lleva el notebook (116 celdas, con las salidas de 4.2h–4.2i), este registro y las tablas de la muestra y de XL-Sum integrado.
+- Las predicciones con textos quedan en el volumen.
+- D30 queda PENDIENTE para E10.
+
+Fecha / Etapa / Estado: 2026-12-03 / E10 / EN_CURSO (autorizada por el investigador al cerrar E09)
+Primer paso: plan de E10 para aprobación (análisis con IC, D30, D26, aclaración de D12k, errores reales, costes, ejecución limpia del notebook, README y requirements, acceso a los pesos en HF).
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

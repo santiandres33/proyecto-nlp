@@ -425,7 +425,9 @@ Regla del investigador (2026-12-02): las decisiones que dependen de salidas de u
 | D27 | Modelo de BERTScore de B5 por idioma (diagnóstico, D08) | APROBADA 2026-12-03 (E08), mixto: inglés `FacebookAI/roberta-large` @ 722cf37b1afa, capa 17 (el modelo por defecto de bert-score); español `FacebookAI/xlm-roberta-large` @ c23d21b0620b, capa 17 (bert-score no tiene modelo para español y usa mBERT por omisión; en su propia tabla, con WMT16 hacia inglés, XLM-R large correlaciona 0,694 frente a 0,668 de mBERT, y es de otra familia que B1, A y el NLI). bert-score 0.3.13, F1 sin idf ni reescalado, fp32; Y como candidata frente a X (P, R, F1) y frente a R (F1). Con transformers 5, el tokenizer de RoBERTa se crea con `add_prefix_space=True` (bert-score lo pide al codificar y transformers 5 lo ignora). Descartadas: los valores por defecto del paquete (mBERT en español) y XLM-R large en ambos idiomas | E08 | — |
 | D28 | Distancia de edición normalizada de B5 (diagnóstico de intensidad, no de fidelidad) | APROBADA 2026-12-03 (E08): Levenshtein sobre las unidades de métricas de 4.1a (casefold) dividido por máx(|X|, |Y|); 0 = sin cambios, 1 = todo cambiado; salida vacía = 1, FAILED = null. Ejemplo: «the brutal regime fell .» → «the regime fell .» = 0,20. Comprobada frente a `torchaudio.functional.edit_distance`. Descartadas: dividir por |X| y Levenshtein por caracteres | E08 | — |
 | D29 | Fórmulas de las métricas de MBBMD para A/B/C (D10, D12f: «fórmulas en E03», que no llegaron a implementarse) | APROBADA 2026-12-03 (E09), la propuesta completa, antes de generar salidas. Universo train+test (1.760; test como sensibilidad; control fuera). M = unidades léxicas de las marcas principales (49 marcas en 41 oraciones; todas con alineación única en E02). I = unidades léxicas de X no conservadas en la alineación LCS de unidades con typo_map y casefold, la misma para A, B y C (vacía = todas; FAILED fuera, con cobertura). Métricas: cobertura de marcas Σ\|I∩M\| / Σ\|M\|; marcas tocadas por fenómeno; precisión proxy Σ\|I∩M\| / Σ\|I\|; F1 proxy; intervención fuera de marcas Σ\|I∖M\| / Σ\|L∖M\| y % de oraciones; % de oraciones intervenidas; aparte, cambios solo de mayúsculas (D19) y unidades nuevas de Y. En las pistas `y_raw` (principal) e `y_audited`. IC por clúster `dep_cluster_id` en E10 | E09 | Las marcas no son exhaustivas: la precisión cuenta como error toda valoración no marcada (proxy) |
-| D30 | Total ponderado de SARI y edit-F1 en XL-Sum integrado (D12b fija los pesos N_h/n_h para las tasas, no la agregación de métricas no lineales) | PENDIENTE (E10; detectado al ver los resultados de E09, sin efecto en el orden de los sistemas). 4.2i pondera las estadísticas aditivas de cada oración (estimador combinado del SARI de corpus de las 127.125 candidatas). Con DELETE por precisión y 0/0 = 0, las copias OBJ no aportan borrados del sistema, y el total queda por encima de los dos estratos: A total 61,7 frente a SUBJ 56,8 y OBJ 32,5. Alternativa: media de los estratos con W_h = N_h/N (OBJ 0,834); A 36,5, B 34,4, C 34,6, identidad 31,3. En EM, Token-F1 y tasas, las dos coinciden. | E10 | (b) Métrica principal por estrato. En el total, solo EM, Token-F1 y tasas ponderadas. SARI y edit-F1 totales se dan con las dos agregaciones y esta nota; ninguna se omite. |
+| D30 | Total ponderado de SARI y edit-F1 en XL-Sum integrado (D12b fija los pesos N_h/n_h para las tasas, no la agregación de métricas no lineales) | APROBADA 2026-12-03 (E10), opción (b). Detectado al ver los resultados de E09; no cambia el orden de los sistemas. Cifra principal por estrato (SUBJ, OBJ). En el total, solo EM, Token-F1 y tasas, ponderadas con N_h/n_h. El SARI y el edit-F1 totales se muestran con las dos agregaciones y una nota: estimador combinado sobre las estadísticas ponderadas (A 61,7; supera a los dos estratos porque DELETE es por precisión y las copias OBJ no borran) y media de los estratos con W_h = N_h/N (A 36,5). Ninguna se omite. Descartadas: (a) combinado como principal; (c) media de estratos como principal. | E10 | (b) |
+| D31 | Recomputación completa (reentrenar B1 y A; repetir dev de E07, B5 de E08 y test de E09) además de la reanudación y la prueba pequeña de §5.3 | **OMITIDA 2026-12-03** por decisión del investigador («he decidido omitir la recomputación completa, que es un paso opcional de verificación»). Sin efecto sobre los resultados ni sobre el criterio de E10 (§6): la recuperación desde HF, la reanudación con kernel limpio y la prueba pequeña de recomputación siguen en 5.7. El informe no afirma reproducibilidad por reentrenamiento completo. Texto anterior: APROBADA 2026-12-03 (E10), a petición del investigador: va al final, cuando todo lo demás esté cerrado, y corre mientras se termina el proyecto. Unas 5 h en la GPU de D21 (≈ 2,9 USD). Carpetas e IDs de run nuevos, sin sobrescribir evidencia aprobada. Se compara con tolerancias declaradas, porque la GPU no garantiza resultados idénticos bit a bit; las diferencias se reportan y no reemplazan los resultados oficiales de E09. | E10 | — |
+| D32 | Acceso del profesor a los pesos (D22, §5.4) y comparación con la literatura de CheckThat! | APROBADA 2026-12-03 (E10). Los repos de HF de B1 y A se hacen públicos al entregar; antes, el investigador comprueba que no contienen datos. Se compara B1 con los resultados oficiales publicados de CheckThat! 2025 T1 (mismo test y evaluador oficial), declarando que los participantes pudieron usar otros datos y modelos. | E10 | — |
 
 ## 9. Registro de ejecución y cambios (actualizar sin burocracia)
 
@@ -832,6 +834,61 @@ Aprobación del investigador (2026-12-03): «cierra E09 y autorizo E10». E09 AP
 
 Fecha / Etapa / Estado: 2026-12-03 / E10 / EN_CURSO (autorizada por el investigador al cerrar E09)
 Primer paso: plan de E10 para aprobación (análisis con IC, D30, D26, aclaración de D12k, errores reales, costes, ejecución limpia del notebook, README y requirements, acceso a los pesos en HF).
+
+Plan de E10 (sección 5 del notebook), presentado y aprobado el 2026-12-03:
+- **5.1** IC por bootstrap (D12d): WNC por ejemplo, MBBMD por `dep_cluster_id`, XL-Sum por grupo de noticia dentro de cada estrato y CheckThat! por oración. Por sistema, diferencias pareadas y tasas.
+- **5.2** Análisis específicos: D26 en test, D19 (mayúsculas de C), enrutamiento de B1 y aclaración de D12k.
+- **5.3** Comparación con CheckThat! 2025 (D32).
+- **5.4** Errores reales con ejemplos sorteados con semilla, no elegidos a mano.
+- **5.5** Costes (D12g).
+- **5.6** Tablas finales (por subconjunto, idioma y ruta; D30 b) y congelación.
+- **5.7** Reproducibilidad: recuperación desde HF, recálculo pequeño y ejecución de arriba abajo en reanudación.
+- **5.8** Limitaciones y conclusiones.
+- README y requirements.
+- Al final, la recomputación completa (D31).
+
+Decisiones del investigador (2026-12-03): D30 (b), D31 (al final, en paralelo al cierre) y D32 (pesos públicos al entregar; comparación con la tabla oficial).
+
+Paso 1 de E10, análisis: implementado en la sección 5 del notebook (132 celdas: markdown y celdas 5.1a–5.6a). Solo lee artefactos congelados (manifiestos verificados) y no carga modelos. Orden: dependencias sin 3.1c (Qwen) → 4.2c → 5.1a … 5.6a.
+- **5.1a.**
+  - Entradas: `E09-test-4b210915f223` (métricas y predicciones), `E09-xlsum-447bd714a376`, la muestra y las referencias de CM02.
+  - Estadísticas aditivas por oración: el macro-F1 de CheckThat! promedia las clases presentes en gold o predicción, como `f1_score` del evaluador oficial; D29 por oración; los estratos de XL-Sum.
+  - Remuestreos compartidos entre sistemas: WNC por ejemplo, MBBMD por `dep_cluster_id` (67 clústeres), CheckThat! por oración (sin ID de artículo) y XL-Sum por grupo dentro de cada estrato (semillas 38 y 39).
+- **5.1b–5.1e.** IC 95 % de cada métrica, diferencias pareadas y tasas. Cada estimación puntual se compara con la tabla congelada de E09 (`assert`).
+  - En griego, las 2 «Uncertain» entran en todas las réplicas. Sin eso, las réplicas que no las incluyen pasan a 2 clases y el IC mezcla escalas: [0,474, 0,806] en lugar de [0,475, 0,554].
+  - XL-Sum según D30 (b).
+- **5.2a.** D26 con IC (B: exacta 19,9 % [13,7; 27,8], +1 22,0 % [15,2; 30,6]); D19 (C: 4 oraciones con cambio solo de mayúsculas en WNC y 143 en MBBMD); ADD de D12k (A 29,9 en WNC).
+- **5.3a.** Tabla 3 oficial de CheckThat! 2025 T1 (Ruggeri et al., CEUR-WS Vol-4038, paper 51). Las 135 filas de la celda se comprobaron automáticamente contra el texto del artículo; coinciden con el README de task1 en GitLab y con la Tabla 6 del LNCS.
+  - La tabla oficial de griego también es de 3 clases: el baseline oficial reproducido da 0,4159 sobre 3 clases y 0,6238 sobre 2. Ningún documento de los organizadores menciona «Uncertain».
+- **5.4a.** Ejemplos sorteados con semilla en 6 categorías (fallo de enrutamiento de B1, A en español, C sin necesidad, D26 +1, rechazos de B5 y A fuera de marcas en MBBMD). En el CSV quedan solo los IDs.
+- **5.5a.** Cómputo pesado: 4,29 h ≈ 2,45 USD a 0,57 USD/h. El tiempo de pod sin cómputo sale de la consola de RunPod.
+- **5.6a.** Resumen y congelación en `artifacts/metrics/E10-analisis-<clave>/` (CSV por tabla, `analisis.json` y manifiesto).
+- **Arnés del agente** (CPU, datos congelados reales): de 5.1a a 5.6a sin errores, en unos 2 min tras las dependencias.
+  - Corrección antes de insertar: la clave de E10 incluía funciones lambda (su `repr` cambia entre ejecuciones). Ahora se usa `MB_FINAL_SPEC`.
+- Pendiente en E10: 5.7 reproducibilidad (HF, recálculo pequeño, ejecución de arriba abajo), 5.8 limitaciones y conclusiones, README y requirements, y al final D31.
+
+Revisión previa a la ejecución de E10 (2026-12-03, a petición del investigador): revisión propia y de un revisor independiente sin contexto previo, con el arnés en CPU sobre los datos congelados reales. Sin hallazgos críticos: las estimaciones puntuales siguen iguales a E09 y ningún CSV lleva textos de test. Cambios en el notebook antes de la primera ejecución oficial:
+- **5.6a.** Una carpeta de E10 completa (con manifiesto) ya no se reescribe. Al volver a ejecutar (p. ej., en la reanudación de 5.7) verifica el manifiesto y compara las tablas recalculadas con las guardadas, con tolerancia relativa 1e-9 porque otra CPU puede sumar en otro orden; falla si alguna cambia o si sobran archivos. El manifiesto lista las tablas y `analisis.json` (antes, todo lo que hubiera en la carpeta). Guarda también la tabla resumen (`resumen.csv`) y el sha256 de los manifiestos de entrada. Probado en el arnés: reutiliza, acepta una diferencia de 1e-12 y detecta una de 1e-6 y un archivo de más.
+- **5.1a.** Ya no crea la carpeta; la crea 5.6a al congelar.
+- **5.5a.** Faltaba la PoC de E04 (≈ 6 min de GPU): total 4,39 h ≈ 2,50 USD.
+- **5.1c y 5.1e.** Las tasas se guardan como proporciones con prefijo `prop_` (antes `%_`, con valores entre 0 y 1).
+- **5.1e y 5.2a.** Dos frases impresas no coincidían con las cifras: el estimador combinado supera a ambos estratos solo en el SARI de A, B y C, y el ADD de B en XL-Sum SUBJ es 0.
+- **Clave.** La carpeta será `E10-analisis-58d757cae68d`; el registro anterior del arnés (`3be75f3c60b8`) era de una versión previa de 5.1a. La clave es estable entre procesos.
+- **Markdown y formato.** Tabla de estado de la portada y encabezados de las secciones 2–4 al día; nota de reutilización en 5.6; ids en las celdas nuevas (nbformat 4.5).
+- **Orden de ejecución.** Se añade 4.1e después de 4.1d (0,2 s; solo escribe en un directorio temporal) para sustituir su salida guardada con `NameError` (`E03_CHECKS`), la única salida con error del notebook.
+- **Aviso para 5.7.** Al menos 4.2i reescribe `metricas_xlsum.json` y los manifiestos con `run_id` y fecha nuevos en cada ejecución; la ejecución de arriba abajo debe diseñarse para no alterar evidencia aprobada.
+- Pendiente en E10: 5.7 reproducibilidad (recuperación desde HF, recálculo pequeño y ejecución de arriba abajo), 5.8 limitaciones y conclusiones, README y requirements.
+
+Ejecución oficial del paso 1 de E10 (2026-12-03, ~21:14–21:16 UTC; kernel reiniciado; 0.1 → 0.4a → 2.1a → 2.2a → 2.3a → 4.1a–4.1e → 3.1a → 3.2a → 3.2c → 3.3a → 3.4a → 3.5a → 4.2c → 5.1a … 5.6a; contadores 1–28, sin errores), leída del .ipynb guardado.
+- 4.1e OK (18 casos): desaparece el `NameError` guardado. 5.1b–5.1e: todas las estimaciones puntuales iguales a las congeladas en E09.
+- Artefacto `artifacts/metrics/E10-analisis-58d757cae68d/` (run E10-20261203-211406): 17 CSV sin textos, `analisis.json` y manifiesto. El agente verificó el manifiesto (sha256 18/18) y comprobó que los 17 CSV son idénticos byte a byte a los del arnés en CPU.
+- 3.2b se ejecutó por error y se interrumpió (`KeyboardInterrupt`, contador 13). No escribe artefactos y no afecta a E10 (CSV idénticos a los del arnés, que no la ejecuta). El agente restauró su salida oficial de E05 desde el commit f71cab1 (misma fuente e id de celda).
+- Resultados (y_raw; IC 95 %):
+  - CheckThat!: B1 0,699 [0,678; 0,721] en el multilingüe. B1 − TF-IDF > 0 con IC por encima de 0 en 8 de 9 archivos; en ucraniano, 0,079 [−0,001; 0,157]. Griego 0,516 [0,475; 0,554] (0,780 sin «Uncertain»). Frente a la tabla oficial (D32): supera al baseline oficial en 8 de 9 (no en ucraniano); posición hipotética 1.ª de 14 en griego, 2.ª de 13 en árabe, 7.ª de 14 en el multilingüe.
+  - WNC: SARI A 67,1 [65,4; 68,8], C 47,5 [45,9; 49,1], B 42,5 [40,9; 44,3]. A − B +24,6 [22,3; 26,8], A − C +19,6 [17,7; 21,5], B − C −4,9 [−7,1; −2,8].
+  - MBBMD (D29): cobertura A 0,264 [0,148; 0,404], C 0,170 [0,054; 0,308], B 0,019 [0,000; 0,056]; A − B 0,245 [0,107; 0,400]; A − C 0,094 [−0,054; 0,263]. Fuera de marcas: C 4,7 % de las unidades, A y B 1,3 %.
+  - XL-Sum SUBJ (n = 25): SARI A 56,8 [44,5; 65,7], C 44,8 [31,8; 58,7], B 43,6 [33,6; 55,5]; los tres pares cruzan 0 (A − B +13,1 [−2,1; 26,0]). En OBJ, el 32 % [16; 52] de las oraciones requería intervención (fallos de enrutamiento de B1); total ponderado 39,3 % [24,6; 55,3].
+  - D26: D de B exactas 19,9 % [13,7; 27,8] y +1 22,0 % [15,2; 30,6]; A exactas 92,3 %. Cómputo pesado del proyecto: 4,39 h ≈ 2,50 USD.
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

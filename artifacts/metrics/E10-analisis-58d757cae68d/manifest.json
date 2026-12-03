@@ -1,0 +1,100 @@
+{
+  "stage": "E10",
+  "kind": "analisis",
+  "key": "58d757cae68db515222d1b66c16b8dd29d543e25f24769f0a313b8569fd109c4",
+  "host": "0ce2dd6e29bf",
+  "created_utc": "2026-12-03T21:15:51+00:00",
+  "files": [
+    {
+      "name": "analisis.json",
+      "bytes": 1596,
+      "sha256": "5cb00ca80a01c011a4848df023251bfd6fce2e6d77a6326f5d6f7805bbe319dc"
+    },
+    {
+      "name": "b1_mbbmd.csv",
+      "bytes": 1209,
+      "sha256": "102b23bfe92fb407ba36ccaa131f82691d8319ddaaed6a65d6c9fd65355d69f1"
+    },
+    {
+      "name": "checkthat.csv",
+      "bytes": 2729,
+      "sha256": "30ad5a0ed62b23c723e00e70cd4a006778de3a7b7ff055f469e2656d4e493dc7"
+    },
+    {
+      "name": "checkthat_literatura.csv",
+      "bytes": 870,
+      "sha256": "be13575b2ef5856f57e1e1e29ad6fd0dedc5bfe89fa5b60887da32c16dbf9e20"
+    },
+    {
+      "name": "costes.csv",
+      "bytes": 1107,
+      "sha256": "98f4203bcdc67c2f9bcad442ed5fba313837d5c30dbe2282c4e5043278ee296c"
+    },
+    {
+      "name": "d12k_add.csv",
+      "bytes": 247,
+      "sha256": "95e6cd12e0de0b01ab81162c2890c310bad03b2ea8da124fee767e1020bb55d1"
+    },
+    {
+      "name": "d19.csv",
+      "bytes": 289,
+      "sha256": "a63150a55b2f3cc595e48af8e67c700f52cfb08c10f8cddb58d5f4b82cfcdee2"
+    },
+    {
+      "name": "d26.csv",
+      "bytes": 597,
+      "sha256": "948ddeb74dab70ffd81db571d545bacad4db3a3a6d8e75808a6558c4a2d80dc5"
+    },
+    {
+      "name": "errores_ejemplos.csv",
+      "bytes": 962,
+      "sha256": "ffe860100e024f3fa092337299a2720bae47a1735e2669a1d5bca2b9ef45c8c3"
+    },
+    {
+      "name": "mbbmd.csv",
+      "bytes": 5908,
+      "sha256": "c60645daec042e213b1d35e805cd2f9daa698bbd3a09c1962318f13fe2d4e266"
+    },
+    {
+      "name": "mbbmd_pares.csv",
+      "bytes": 1207,
+      "sha256": "177d56ac00fa2987c5cbf3a97d6db36cf4d393eec7fbcefb4e13e99f483f26cf"
+    },
+    {
+      "name": "resumen.csv",
+      "bytes": 716,
+      "sha256": "b5aabab1948c79c892b85d3a644cf72ec40b61fb9572d67e56921af18c9b14af"
+    },
+    {
+      "name": "wnc.csv",
+      "bytes": 6452,
+      "sha256": "6bb528ff09239d575fa5fd063e9f2bf701af4013f645ff7bfddadd072e22428a"
+    },
+    {
+      "name": "wnc_pares.csv",
+      "bytes": 1074,
+      "sha256": "1f13a9c708df05d97a32b009f4a65cfeda2199d015056113c767a18ae5560739"
+    },
+    {
+      "name": "wnc_tasas.csv",
+      "bytes": 837,
+      "sha256": "cba594cdce21f49f7d0fb2786b787606f26c325a6c663c08f8401e76a4181ec6"
+    },
+    {
+      "name": "xlsum.csv",
+      "bytes": 6608,
+      "sha256": "b77e59f7164321e050e8e923ae21596b88711ca33f2eb096d88af8ffbcc27641"
+    },
+    {
+      "name": "xlsum_pares.csv",
+      "bytes": 542,
+      "sha256": "80caf1efd320a050f4eb1a3d7554464cb15847d5c3790c5778e86e52b5f72188"
+    },
+    {
+      "name": "xlsum_tasas.csv",
+      "bytes": 1351,
+      "sha256": "6119473689d1652ff693e2250c0816873a83cc57726c4c1624e3c27435aef05a"
+    }
+  ],
+  "complete": true
+}

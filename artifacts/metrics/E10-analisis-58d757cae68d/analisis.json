@@ -1,0 +1,49 @@
+{
+  "run_id": "E10-20261203-211406",
+  "key": "58d757cae68db515222d1b66c16b8dd29d543e25f24769f0a313b8569fd109c4",
+  "entradas": {
+    "test": "E09-test-4b210915f223",
+    "pred_test": "E09-test-4b210915f223",
+    "xlsum": "E09-xlsum-447bd714a376",
+    "pred_xlsum": "E09-xlsum-447bd714a376",
+    "muestra": "E09-muestra-xlsum-0f88a5946816",
+    "referencias": "CM02-referencias-test-208f2c41112f"
+  },
+  "manifiestos_entrada_sha256": {
+    "test": "934d2ecb8b21b497f1a67f31944698feede9451051f263bff58cce2f9a5ef3d0",
+    "pred_test": "304ac3c6557b9eb333b650f492e430ba1aaf27a68380224017bfa2d1375d4795",
+    "xlsum": "9c38fbbac929f86c1ca6d6dd83dfac495fbfe404390bdf2f213ac9558a6233e6",
+    "pred_xlsum": "2c2e376f7774f09c8785877690cfe589b276efe1179ef0fd60c05fd69c02fb9a",
+    "muestra": "59e3ccff8960c903eeb2b88a48d39ad326b68cff4bb06bad35f84a2395606982",
+    "referencias": "4d830f85700b977ea576cbdfcb5a7a43e789bf8a88c0790a2618a0979c0ecd5d"
+  },
+  "n_boot": 10000,
+  "semilla": 38,
+  "alfa": 0.05,
+  "tablas": [
+    "b1_mbbmd",
+    "checkthat",
+    "checkthat_literatura",
+    "costes",
+    "d12k_add",
+    "d19",
+    "d26",
+    "errores_ejemplos",
+    "mbbmd",
+    "mbbmd_pares",
+    "resumen",
+    "wnc",
+    "wnc_pares",
+    "wnc_tasas",
+    "xlsum",
+    "xlsum_pares",
+    "xlsum_tasas"
+  ],
+  "remuestreo": {
+    "wnc": "ejemplo",
+    "mbbmd": "dep_cluster_id",
+    "checkthat": "oración",
+    "xlsum": "grupo de noticia dentro de cada estrato (semillas SEED y SEED + 1)"
+  },
+  "d30": "opción (b): por estrato; total solo EM, Token-F1 y tasas; SARI/edit-F1 totales con las dos agregaciones"
+}

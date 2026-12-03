@@ -1,0 +1,7 @@
+categoria,casos,mostrados
+XL-Sum: B1 enruta a OBJ una oración que la referencia corrige,8,"xlsum-140917_economia_mejores_universidades_finde_yv#28, xlsum-noticias-39127792#47, xlsum-noticias-50365695#28"
+XL-Sum SUBJ: ediciones de A (entrenado solo con WNC en inglés),8,"xlsum-150630_deportes_copa_america_messi_argentina_reaccion_amv#39, xlsum-150804_japon_negacionistas_crimenes_sexuales_segunda_guerra_mundial_ac#20, xlsum-150827_economia_beneficios_inmigracion_lf#1"
+XL-Sum SUBJ: C edita donde la referencia no interviene,3,"xlsum-noticias-36947387#36, xlsum-noticias-48841848#26, xlsum-noticias-50525974#33"
+"WNC test: B borra una unidad después de la de la referencia (D26, +1)",41,"wnc-test-00284, wnc-test-00357, wnc-test-00461"
+B5 rechaza o se abstiene (WNC test y XL-Sum),40,"wnc-test-00203, wnc-test-00264, wnc-test-00452"
+"MBBMD: A edita una oración con marcas, pero ninguna de sus unidades marcadas",16,"mbbmd-207002, mbbmd-501001, mbbmd-503024"

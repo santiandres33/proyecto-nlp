@@ -1,0 +1,13 @@
+etapa,proceso,segundos,minutos,USD,origen
+E02,Segmentación SaT de XL-Sum (2.5b),595.0,9.9,0.094,"registro E02, run E02-20261202-122006"
+E04,"PoC de B: carga de Qwen, pruebas y piloto (3.1c–3.1e)",360.0,6.0,0.057,registro E04 (≈ 6 min)
+E05,"Entrenamiento de B1, 8 épocas (3.2d)",440.0,7.3,0.07,"registro E05, 3.2d"
+E06,"Entrenamiento de A, 5 épocas (3.3c)",651.0,10.8,0.103,"registro E06, 3.3c"
+E07,"Pasadas de dev de B y C, k ∈ {4, 8, 16} (3.4c–3.4d)",4920.0,82.0,0.779,registro E07 (≈ 82 min)
+E08,B5 sobre dev y XL-Sum val (3.5d) y B1 en val (3.5c),378.0,6.3,0.06,registro E08 (≈ 4 min + 138 s)
+E09,B1 en CheckThat! test y MBBMD (4.2d),7.0,0.1,0.001,salida de 4.2d
+E09,"A, B y C en WNC test (4.2e)",2484.0,41.4,0.393,salida de 4.2e (commit 850d5c2)
+E09,"A, B y C en MBBMD (4.2f)",5407.0,90.1,0.856,salida de 4.2f
+E09,B5 en WNC test y MBBMD (4.2g),357.0,6.0,0.057,fechas de los archivos (WNC) y salida de 4.2g
+E09,B1 en las 127.125 candidatas de XL-Sum test (4.2a),135.7,2.3,0.021,salida de 4.2a
+E09,XL-Sum integrado: B y C en 25 SUBJ y B5 (4.2h–4.2i),69.0,1.1,0.011,salidas de 4.2h–4.2i

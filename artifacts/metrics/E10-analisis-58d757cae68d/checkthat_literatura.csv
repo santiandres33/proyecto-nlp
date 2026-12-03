@@ -1,0 +1,10 @@
+archivo,visto_en_train,B1,B1_ic,baseline_oficial,primero,mediana_equipos,posicion_hipotetica_B1,B1_supera_baseline
+ar,True,0.6426,"0.643 [0.611, 0.673]",0.5133,CEA-LIST 0.6884,0.5416,2 de 13,True
+it,True,0.762,"0.762 [0.712, 0.809]",0.6941,XplaiNLP 0.8104,0.7139,5 de 14,True
+de,True,0.7752,"0.775 [0.726, 0.820]",0.696,SmolLab_SEU 0.8520,0.7366,4 de 15,True
+en,True,0.7265,"0.726 [0.672, 0.778]",0.537,QU-NLP 0.8052,0.7178,10 de 23,True
+multilingual,multi,0.6992,"0.699 [0.678, 0.721]",0.639,TIFIN INDIA 0.7550,0.6692,7 de 14,True
+pol,False,0.6227,"0.623 [0.570, 0.676]",0.5719,CEA-LIST 0.6922,0.5763,6 de 14,True
+ukr,False,0.5838,"0.584 [0.525, 0.642]",0.6296,CSECU-Learners 0.6424,0.6168,10 de 14,False
+ro,False,0.7528,"0.753 [0.687, 0.815]",0.6461,QU-NLP 0.8126,0.7507,7 de 14,True
+gr,False,0.5163,"0.516 [0.475, 0.554]",0.4159,AI Wizards 0.5067,0.4492,1 de 14,True

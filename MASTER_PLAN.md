@@ -920,6 +920,7 @@ Paquete de entrega (2026-12-04, decisiones del investigador):
 - `anotaciones/piloto_val_validacion_2.xlsx` (sin commit, 2026-12-04 02:18) no era evidencia de CM02: era una copia idéntica de `informe/informe_NOTAS_REVISION_c.md` guardada con otro nombre. Se retiró para que no entre en el zip.
 - README: URL del repositorio (público); descarga del zip y de los pesos con `hf download`, porque `huggingface-cli` ya no funciona con huggingface-hub 1.33.0; estación de trabajo local en el hardware; orden de las secciones; ruta de F1b–F1d; scripts de `infra/`. `.gitignore` ignora lo que el zip deja en la raíz. El investigador hizo públicos los pesos de B1 y A.
 - Zip rearmado con el notebook final, sin subir: 92 archivos, 260 MB, sha256 b3b2522d68d8…
+- Archivos retirados (investigador: «borra los archivos que no apliquen»): `anotaciones/cm02/borradores/` (21 borradores de celdas, copias .orig, arneses y scripts de restauración de CM02; su código está en el notebook y siguen en el historial de Git, commit 6688f7e). El zip ya los excluía: no cambia. Se conservan las guías, la calibración y la evidencia de CM02, `references/` e `informe/` (este, de la sesión del informe).
 - Pendiente: subir el zip (`python infra/publicar_datos.py --subir`) y hacer público el dataset; prueba de un tercero en una carpeta limpia; enlaces en el informe; cierre de E10.
 ```
 

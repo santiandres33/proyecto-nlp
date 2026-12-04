@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "artifacts" / "entrega" / "proyecto_nlp_datos.zip"
 REPO_ID = "santiandres33/proyecto-nlp-datos"
 INCLUDE = ["data/raw", "data/processed", "artifacts/predictions", "anotaciones"]
-EXCLUDE_PARTS = {"borradores", "__pycache__", ".ipynb_checkpoints"}  # borradores de código de CM02: ya están en Git
+EXCLUDE_PARTS = {"borradores", "__pycache__", ".ipynb_checkpoints"}  # borradores de código de CM02: retirados en la entrega (en el historial de Git)
 FIXED_DATE = (2026, 12, 3, 0, 0, 0)
 NOTEBOOK_COPY = "transformacion/proyecto_nlp.ipynb"  # el «script que transforma los datos» (secciones 1–2)
 

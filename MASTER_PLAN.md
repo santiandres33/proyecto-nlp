@@ -921,7 +921,13 @@ Paquete de entrega (2026-12-04, decisiones del investigador):
 - README: URL del repositorio (público); descarga del zip y de los pesos con `hf download`, porque `huggingface-cli` ya no funciona con huggingface-hub 1.33.0; estación de trabajo local en el hardware; orden de las secciones; ruta de F1b–F1d; scripts de `infra/`. `.gitignore` ignora lo que el zip deja en la raíz. El investigador hizo públicos los pesos de B1 y A.
 - Zip rearmado con el notebook final, sin subir: 92 archivos, 260 MB, sha256 b3b2522d68d8…
 - Archivos retirados (investigador: «borra los archivos que no apliquen»): `anotaciones/cm02/borradores/` (21 borradores de celdas, copias .orig, arneses y scripts de restauración de CM02; su código está en el notebook y siguen en el historial de Git, commit 6688f7e). El zip ya los excluía: no cambia. Se conservan las guías, la calibración y la evidencia de CM02, `references/` e `informe/` (este, de la sesión del informe).
-- Pendiente: subir el zip (`python infra/publicar_datos.py --subir`) y hacer público el dataset; prueba de un tercero en una carpeta limpia; enlaces en el informe; cierre de E10.
+- Prueba de un tercero (agente, 2026-12-04, después del push 75e1de5):
+  - Clon anónimo por HTTPS en una carpeta limpia, zip local descomprimido con `unzip -o`: `git status` limpio.
+  - Pesos de B1 y A descargados sin token con `hf download`: archivos idénticos (sha256) a los locales, más el `.gitattributes` de HF, que `verify_manifest` tolera.
+  - Kernel nuevo, en CPU: 0.1 → 0.4a → 5.7a … 5.7g sin errores (14 s); F1–F7 y T1–T5 idénticas byte a byte a Git.
+  - 0.1 → 0.4a → 5.7a → 1.1a … 1.4b sin errores (35 s); descarga reutilizada por manifiesto (4/4); F1b–F1d idénticas byte a byte. Sin 5.7a salen con el estilo por defecto de matplotlib (mismo contenido, unos píxeles distintos), porque el investigador las generó en el kernel de la ruta de figuras. README corregido.
+  - Sin probar: la instalación con pip en una máquina nueva (solo se resolvieron las versiones con `pip install --dry-run`) y la descarga del zip desde HF, que aún no está subido.
+- Pendiente: subir el zip (`python infra/publicar_datos.py --subir`) y hacer público el dataset; enlaces en el informe; cierre de E10.
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

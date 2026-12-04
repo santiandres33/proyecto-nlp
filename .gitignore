@@ -15,6 +15,12 @@ artifacts/metrics/E03-protocolo-83d00941b2a4/
 artifacts/metrics/E05-b1-ff7ac36d6bfa/
 artifacts/metrics/E05-b1-e956cba4a5c1/
 
+# Lo que deja en la raíz el zip de datos al descargarlo y descomprimirlo (README, «Instalación», paso 4)
+/proyecto_nlp_datos.zip
+/DATOS.md
+/manifiesto_zip.json
+/transformacion/
+
 # Caché local de modelos (fuera de RunPod; en RunPod la caché está en /workspace/.cache)
 .cache/
 

@@ -33,6 +33,9 @@ README.md
 requirements.txt        versiones fijas de los paquetes (sobre PyTorch 2.13.0)
 requirements-lock.txt   pip freeze del entorno real (referencia exacta)
 infra/pod.ps1           control del pod de RunPod desde Windows (solo para el entorno original)
+infra/publicar_datos.py arma el zip de datos de forma reproducible (y lo sube a Hugging Face)
+infra/verificar_d34.py  prueba de que las docstrings no cambiaron lógica ni claves (D34; con registro_docstrings.py)
+informe/                artículo: borradores y diagramas de flujo
 references/             documentos del curso
 anotaciones/            guías y evidencia de las referencias de XL-Sum (CM02)
 data/raw/               datos originales descargados ............................ en el zip de datos
@@ -60,7 +63,7 @@ Cada carpeta de `artifacts/` y `data/processed/` lleva un `manifest.json` con el
 
 ## Pesos entrenados
 
-Están en Hugging Face (D22, D32). Los repositorios se hacen públicos al entregar.
+Están en Hugging Face, en repositorios públicos (D22, D32). Los comandos de descarga están en «Instalación», paso 4.
 
 | Modelo | Repositorio | Carpeta local esperada |
 |---|---|---|
@@ -71,10 +74,11 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 
 ## Hardware y tiempos
 
-- **Entorno usado:**
-  - GPU NVIDIA RTX PRO 4000 Blackwell de 24 GB (bf16 nativo), 10 vCPU y 29 GiB de RAM.
-  - Python 3.12.3, PyTorch 2.13.0 + CUDA 12.9.
-  - Imagen de RunPod `runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404`.
+- **Hardware usado:**
+  - Nube (RunPod): GPU NVIDIA RTX PRO 4000 Blackwell de 24 GB (bf16 nativo), 10 vCPU y 29 GiB de RAM, con la imagen `runpod/pytorch:2.2.0-cu1281-torch2130-ubuntu2404`.
+  - Estación de trabajo local: 64 GB de RAM y GPU NVIDIA RTX A2000 de 12 GB.
+- **Software:** Python 3.12.3, PyTorch 2.13.0 + CUDA 12.9.
+- **Tiempos:** los de la tabla se midieron en los pods de RunPod, en las ejecuciones registradas en `MASTER_PLAN.md`, §9.
 - **Mínimo recomendado:** GPU con al menos 20 GB y bf16, y unos 30 GB de disco. Qwen 7B en bf16 ocupa unos 15 GB en memoria y otros tantos en la caché de Hugging Face; los datos y los pesos de B1 y A suman unos 3 GB.
 
 | Parte (sección del notebook) | Tiempo de GPU medido |
@@ -92,6 +96,10 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 ## Instalación
 
 1. Clonar el repositorio y entrar en la carpeta. Todas las rutas del notebook son relativas a ella (`PROJECT_ROOT`).
+   ```bash
+   git clone https://github.com/santiandres33/proyecto-nlp.git
+   cd proyecto-nlp
+   ```
 2. Tener Python 3.12 y PyTorch 2.13.0 con CUDA. En RunPod vienen en la imagen indicada arriba.
 3. Instalar los paquetes. Es lo que hace la celda 0.0 del notebook, una vez por máquina:
    ```bash
@@ -99,20 +107,25 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
    pip install --no-deps "easse @ git+https://github.com/feralvam/easse.git@6a4352ec299ed03fda8ee45445ca43d9c7673e89"
    ```
    EASSE se instala sin dependencias a propósito: sus dependencias declaradas romperían las versiones fijadas. Para replicar el entorno exacto, `requirements-lock.txt` tiene el `pip freeze` del pod.
-4. Datos y pesos, para no recalcular:
-   - descomprimir el zip de datos en la raíz del repositorio;
-   - descargar los pesos:
-     ```bash
-     huggingface-cli download santiandres33/proyecto-nlp-b1 --local-dir artifacts/models/E05-b1-55502714e5ae
-     huggingface-cli download santiandres33/proyecto-nlp-a  --local-dir artifacts/models/E06-a-84c08f9fba0c
-     ```
+4. Datos y pesos, para no recalcular. Desde la raíz del repositorio, con `hf`, la herramienta de línea de comandos que instala `huggingface-hub` en el paso 3:
+   ```bash
+   # Zip de datos (unos 260 MB): recrea data/, artifacts/predictions/ y anotaciones/
+   hf download santiandres33/proyecto-nlp-datos proyecto_nlp_datos.zip --repo-type dataset --local-dir .
+   unzip -o proyecto_nlp_datos.zip
+   # Pesos de B1 y A (unos 1,1 GB cada uno)
+   hf download santiandres33/proyecto-nlp-b1 --local-dir artifacts/models/E05-b1-55502714e5ae
+   hf download santiandres33/proyecto-nlp-a  --local-dir artifacts/models/E06-a-84c08f9fba0c
+   ```
+   - `-o` sobrescribe sin preguntar los archivos de `anotaciones/` que ya trae el repositorio; son los mismos. En Windows, `tar -xf proyecto_nlp_datos.zip` hace lo mismo.
+   - El zip deja también en la raíz `DATOS.md` (fuentes y licencias), `manifiesto_zip.json` y `transformacion/` (copia del notebook). Git los ignora.
 
 ## Ejecución
 
+- **Un solo notebook:** `proyecto_nlp.ipynb`. Sus secciones van en orden, de 0 a 5: configuración, datos, preprocesamiento, modelado, evaluación y análisis. No se usa *Run All*, porque cada sección empieza con el orden de celdas que necesita.
 - **Orden:** el notebook se ejecutó por etapas (E01–E10), cada una con kernel limpio y su orden de dependencias, indicado al inicio de cada sección; el registro está en `MASTER_PLAN.md`, §9. Las salidas guardadas son las de esas ejecuciones oficiales. Para repetir una sección, se ejecutan primero sus dependencias en ese orden.
 - **Celdas del entorno original:** 0.5–0.6 (prueba de que lo que un pod escribe en el volumen lo lee intacto otro pod; ver el protocolo de la sección 0) y 3.2f y 3.3e (respaldo en Hugging Face, que piden un token) solo tienen sentido en el entorno original; no hace falta ejecutarlas para reproducir los resultados.
 - **Reutilización:** cada celda costosa reutiliza su artefacto si existe y su clave coincide, con el manifiesto verificado. Así no se reentrena ni se regenera nada. Si falta el artefacto, la celda lo recalcula y lo guarda en una carpeta con su clave.
-- **Solo figuras y tablas, sin GPU:** 0.1 → 0.4a → 5.7a … 5.7g regenera F1–F7 y T1–T6 a partir de las tablas congeladas de `artifacts/metrics/`, que están en Git. T6 necesita además las predicciones del zip. Los IC de 5.1–5.6 siguen el orden indicado al inicio de la sección 5.
+- **Solo figuras y tablas, sin GPU:** 0.1 → 0.4a → 5.7a … 5.7g regenera F1–F7 y T1–T6 a partir de las tablas congeladas de `artifacts/metrics/`, que están en Git. T6 necesita además las predicciones del zip. Las longitudes de los textos (F1b–F1d, en `artifacts/figures/E02/`) salen de 1.4b, con los datos del zip: 0.1 → 0.4a → 1.1a → 1.1b → 1.1c → 1.2a → 1.2b → 1.4a → 1.4b. Los IC de 5.1–5.6 siguen el orden indicado al inicio de la sección 5.
 - **Test:** se ejecutó una sola vez (E09), con todo lo ajustable fijado antes en dev. Sus resultados oficiales están congelados en `artifacts/metrics/E09-*`.
 
 ## Reproducibilidad

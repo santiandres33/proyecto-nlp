@@ -929,7 +929,8 @@ Paquete de entrega (2026-12-04, decisiones del investigador):
   - Sin probar: la instalación con pip en una máquina nueva (solo se resolvieron las versiones con `pip install --dry-run`) y la descarga del zip desde HF, que aún no está subido.
 - Zip publicado por el investigador (`--subir`) y dataset público. Verificado sin token: `hf download` del dataset da `proyecto_nlp_datos.zip` con sha256 b3b2522d68d8… (idéntico al local) y su README (DATOS.md). Con esto, el README queda verificado de punta a punta, salvo la instalación con pip en una máquina nueva.
 - Informe (`informe/consolidado/`, .md y .tex), §9 Reproducibilidad: los cuatro enlaces ya estaban; se añadió el zip (nombre y tamaño), el README como guía de instalación y ejecución, y la prueba desde un clon limpio.
-- Pendiente: cierre de E10 con aprobación del investigador.
+- Informe: la sesión del informe hizo commit de `informe/consolidado/` (902c327, con el .tex para ACM y los cambios de §9); el guion del video (`informe/guion_video.md`, de otra sesión) se añadió después. No se compiló el .tex en el entorno (sin LaTeX); revisión estática sin errores: citas, referencias, 13 figuras, entornos y caracteres.
+- Pendiente (2026-12-04): (1) el investigador compila en Overleaf; (2) limpiar `informe/` cuando cierre la sesión del informe (recomendación: dejar `consolidado/` y `guion_video.md`; quitar borradores c y g, borrador preliminar, notas, guía, marco y `flujo_*.png` sueltos; añadir la carpeta al README); (3) entrega en Bloque Neón (PDF y los cuatro enlaces); (4) cierre de E10 con aprobación del investigador.
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

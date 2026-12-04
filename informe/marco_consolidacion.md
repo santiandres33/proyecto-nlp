@@ -39,7 +39,7 @@ Por qué: «B1», «B» y «B5» se confunden entre sí. Los editores conservan 
 - **XL-Sum:** noticias en español para probar el sistema completo, con referencias *silver*.
 
 **Términos:**
-- **«Referencia»** es la edición correcta de una oración (de WNC o *silver*). Las fuentes bibliográficas se llaman «trabajos» y se citan como [n].
+- **«Referencia»** es la edición correcta de una oración (de WNC o *silver*). Las fuentes bibliográficas se llaman «trabajos» y se citan como [Autor año] en el borrador; en LaTeX pasan al formato numérico de ACM.
 - **Tipos de salida:** copia (INTACT), edición (EDITED), vacía (EMPTY) o fallo (FAILED).
 - **«Compatible con borrado»:** la referencia se obtiene solo borrando palabras.
 - **Códigos internos** (D##, CM##, E##, R## y nombres de celdas): fuera del cuerpo. Van al Anexo B, para cotejar con el notebook.
@@ -85,6 +85,7 @@ Por qué: «B1», «B» y «B5» se confunden entre sí. Los editores conservan 
 | 15 | «El caso típico es borrar un no o un nunca» | borrador | No hay recuento que lo respalde | Se quita |
 | 16 | Hipérboles («roza la perfección», «restituye el intervalo verdadero») | g | — | Tono neutro |
 | 17 | Códigos internos en el texto (B2-Tag, D26, R09, CM02…) | c, g, borrador | — | Al Anexo B |
+| 18 | «A dejó "por supuesto" como "por" y pasó la auditoría» | c, g, guía | No existe en las predicciones. Casos reales que pasaron la auditoría: A convirtió «el supuesto fraude» en «el fraude» (MBBMD) y «las más indignantes negaciones» en «las más negaciones» (XL-Sum) | Los casos reales |
 
 Lo que coincide en las tres versiones está verificado: posiciones, líderes y medianas de CheckThat!, cifras de WNC, MBBMD y XL-Sum, auditor, desfase de B y números de CM02.
 
@@ -285,7 +286,7 @@ Tres casos límite:
 - *Qué implica:* en español conviene mejorar primero el filtro y la muestra de evaluación, antes que el editor.
 
 **Auditor.** No acepta como mucho el 5,7 % de las ediciones en WNC y MBBMD. La regla de negación explica 5 de los 12 rechazos de B en WNC y 12 de los 13 de A en MBBMD.
-- *Qué significa:* detecta contradicciones, sobre todo negaciones borradas. No detecta la pérdida de información: A dejó «por supuesto» como «por», y la edición pasó.
+- *Qué significa:* detecta contradicciones, sobre todo negaciones borradas. No detecta otros cambios de sentido ni de gramática: aceptó que A convirtiera «el supuesto fraude» en «el fraude» (una sospecha pasa a ser un hecho) y «las más indignantes negaciones» en «las más negaciones».
 - *Qué implica:* es una red de seguridad, no un certificado de calidad. Por eso el resultado principal es la salida sin auditar.
 
 **Desfase de B.** A borra la palabra exacta el 92,3 % de las veces. B, el 19,9 %; el 22,0 % cae en la palabra siguiente y el 57,0 % en otra posición.
@@ -329,7 +330,7 @@ Solo lo que cambia; lo demás está respaldado por el notebook.
 **7.1 Resultados y reflexiones metodológicas** (en tu orden de prioridad)
 1. **Especialización frente a capacidad general.** Un modelo pequeño ajustado para la tarea superó al LLM de 7B con ejemplos (SARI de 67,1 frente a 47,5 y 42,5), y con unas mil veces menos cómputo por oración. El tamaño no garantiza el desempeño en una tarea concreta. La comparación no aísla el tamaño, porque A tuvo mucha más supervisión.
 2. **Modularidad, control y auditabilidad.** Encadenar modelos especializados y reglas deterministas deja ver y ajustar cada etapa: umbrales fijados en dev, máscaras, estados de salida y veredictos del Auditor. Es un camino complementario al control implícito en los pesos (SFT, LoRA, DPO), con menos costo y menos dependencia tecnológica. No se comparó con esas técnicas.
-3. **Garantías estructurales frente a semánticas.** La decodificación restringida asegura que B solo borre, no que borre lo correcto: acierta la palabra el 20 % de las veces (Figura 10). Del mismo modo, el Auditor detecta negaciones borradas, pero dejó pasar «por supuesto» → «por». Aquí van la tabla de ejemplos y el desfase de B, presentado como hipótesis.
+3. **Garantías estructurales frente a semánticas.** La decodificación restringida asegura que B solo borre, no que borre lo correcto: acierta la palabra el 20 % de las veces (Figura 10). Del mismo modo, el Auditor detecta negaciones borradas, pero aceptó «el supuesto fraude» → «el fraude». Aquí van la tabla de ejemplos y el desfase de B, presentado como hipótesis.
 4. **Transferencia entre idiomas, dominios y tareas.** Los datos de entrenamiento miden fenómenos parecidos, no iguales, y eso deja dudas sobre qué se transfiere. En MBBMD, el Detector marca muchas oraciones que el corpus no anota (F1 de 0,128; recall de 0,512).
 5. **Granularidad y propagación de errores.** La oración no siempre es una unidad homogénea, y una decisión binaria temprana no tiene vuelta atrás: el 32 % de lo que va a copia necesitaba edición.
 6. **Anotación híbrida humano–IA.** Juicio humano a ciegas, propuesta de un LLM y adjudicación humana, con control de anclaje. Es una vía para construir referencias con pocos recursos. Son referencias *silver* de un solo investigador, no un gold.
@@ -512,7 +513,7 @@ Decisión del autor: el notebook no cambia. El informe da una **estimación teó
 - **Título:** el de §4.3, como provisional.
 - **Bibliografía:** la lista final del Anexo, aprobada.
 
-**Pendientes:** ninguno en esta fase. El siguiente paso es redactar la versión consolidada siguiendo este marco.
+**Estado:** la versión consolidada está en `informe/consolidado/informe_consolidado.md` (2026-12-04), con sus figuras numeradas en `informe/consolidado/figuras/`. Queda la etapa de formato con la plantilla ACM.
 
 ---
 

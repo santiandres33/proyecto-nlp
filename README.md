@@ -110,7 +110,7 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 ## Ejecución
 
 - **Orden:** el notebook se ejecutó por etapas (E01–E10), cada una con kernel limpio y su orden de dependencias, indicado al inicio de cada sección; el registro está en `MASTER_PLAN.md`, §9. Las salidas guardadas son las de esas ejecuciones oficiales. Para repetir una sección, se ejecutan primero sus dependencias en ese orden.
-- **Celdas del entorno original:** 0.5–0.6 (prueba de persistencia entre dos pods) y 3.2f y 3.3e (respaldo en Hugging Face, que piden un token) solo tienen sentido en el entorno original; no hace falta ejecutarlas para reproducir los resultados.
+- **Celdas del entorno original:** 0.5–0.6 (prueba de que lo que un pod escribe en el volumen lo lee intacto otro pod; ver el protocolo de la sección 0) y 3.2f y 3.3e (respaldo en Hugging Face, que piden un token) solo tienen sentido en el entorno original; no hace falta ejecutarlas para reproducir los resultados.
 - **Reutilización:** cada celda costosa reutiliza su artefacto si existe y su clave coincide, con el manifiesto verificado. Así no se reentrena ni se regenera nada. Si falta el artefacto, la celda lo recalcula y lo guarda en una carpeta con su clave.
 - **Solo figuras y tablas, sin GPU:** 0.1 → 0.4a → 5.7a … 5.7g regenera F1–F7 y T1–T6 a partir de las tablas congeladas de `artifacts/metrics/`, que están en Git. T6 necesita además las predicciones del zip. Los IC de 5.1–5.6 siguen el orden indicado al inicio de la sección 5.
 - **Test:** se ejecutó una sola vez (E09), con todo lo ajustable fijado antes en dev. Sus resultados oficiales están congelados en `artifacts/metrics/E09-*`.
@@ -126,4 +126,4 @@ Qwen2.5-7B-Instruct (revisión `a09a3545`) y los modelos de B5 se descargan solo
 
 ## Entorno original (RunPod)
 
-El proyecto se ejecutó en pods temporales de RunPod con un *network volume* montado en `/workspace`, y desde VS Code por Remote-SSH. `infra/pod.ps1` crea, prepara y termina los pods desde Windows: `pod start`, `pod status` y `pod stop`. Necesita la variable `RUNPOD_API_KEY` y una clave SSH dedicada. Esto no es necesario para reproducir en otra máquina.
+El proyecto se ejecutó en pods temporales de RunPod con un *network volume* montado en `/workspace`, y desde VS Code por Remote-SSH. `infra/pod.ps1` crea, prepara y termina los pods desde Windows: `pod start`, `pod status` y `pod stop`. Necesita la variable `RUNPOD_API_KEY` y una clave SSH dedicada. Un pod borra su disco al terminar y solo el volumen persiste; por eso, antes de entrenar, la sección 0 comprobó con dos pods que el volumen conserva intactos los archivos (E01). Nada de esto es necesario para reproducir en otra máquina.

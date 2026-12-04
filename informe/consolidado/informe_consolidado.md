@@ -6,7 +6,7 @@ Santiago Andrés Sarmiento Bernal · Universidad de los Andes
 > - **Cifras:** salen de las tablas congeladas del análisis final y llevan su intervalo de confianza (IC) del 95 %.
 > - **Citas:** van como [Autor año]; en LaTeX pasan al formato numérico de ACM.
 > - **Figuras:** van como marcadores `[FIGURA n: archivo]` y están en `figuras/`, numeradas como en el texto. Son copias de `artifacts/figures/` (generadas por el notebook) y de los diagramas del autor.
-> - **Nombres dentro de las imágenes:** las copias del notebook van sin su título, porque lo da la leyenda. Quedan algunos nombres internos: B1 es el Detector, B5 el Auditor, R1 la reconstrucción, y_raw la salida sin auditar y D07 la decisión que fijó las líneas base.
+> - **Nombres dentro de las imágenes:** las copias del notebook van sin su título, porque lo da la leyenda. Quedan algunos nombres internos: B1 es el Detector, B5 el Auditor, R1 la reconstrucción, y_raw la salida sin auditar y D07 la decisión que fijó las líneas base. En el pie de la Figura 4, B4 es el filtro de modalidad y «flujo D» la cascada híbrida, ambos fuera del alcance (sección 2.2).
 
 ## Resumen
 
@@ -207,6 +207,8 @@ Ninguna configuración gana en todos. Este trabajo no busca superar esos sistema
 
 ### 4.2 Analítica propia
 
+La Figura 1 muestra el balance de clases de CheckThat!; la Figura 2, la longitud de sus oraciones, y la Figura 3, la de WNC, MBBMD y XL-Sum.
+
 `[FIGURA 1: figuras/figura_01_checkthat_clases.png]`
 
 **Figura 1.** Oraciones de CheckThat! por idioma y clase. Desarrollo (train + dev + dev_test, 11.151 registros) a la izquierda; test oficial (3.118 oraciones OBJ o SUBJ) a la derecha.
@@ -246,7 +248,9 @@ Ninguna configuración gana en todos. Este trabajo no busca superar esos sistema
 
 ### 5.1 Flujo del sistema
 
-`[FIGURA 4: figuras/figura_04_flujo_general.jpg]`
+La Figura 4 muestra el flujo completo.
+
+`[FIGURA 4: figuras/figura_04_flujo_general.png]`
 
 **Figura 4.** Flujo del sistema.
 - El Detector envía cada oración a copia (OBJ) o a un editor (SUBJ).
@@ -264,6 +268,8 @@ Ninguna configuración gana en todos. Este trabajo no busca superar esos sistema
 - **Evaluación por partes.** En WNC y MBBMD los editores se evalúan solos, sin el Detector, para medir su desempeño propio. En XL-Sum se evalúa el flujo completo.
 
 ### 5.2 Componentes
+
+La Tabla 4 resume los modelos y su configuración, y la Figura 5 muestra el interior de cada editor.
 
 **Tabla 4.** Modelos y configuración (archivo T2_modelos).
 
@@ -376,6 +382,8 @@ Una diferencia es clara si su IC no incluye el 0. No se corrige por comparacione
 
 ### 6.1 Detector
 
+La Figura 6 y la Tabla 5 comparan el Detector con las líneas base y con los equipos de la competencia.
+
 `[FIGURA 6: figuras/figura_06_detector_checkthat.png]`
 
 **Figura 6.** Macro-F1 del Detector por archivo.
@@ -417,6 +425,8 @@ Una diferencia es clara si su IC no incluye el 0. No se corrige por comparacione
 
 ### 6.2 Editores en inglés (WNC)
 
+La Figura 7 y la Tabla 6 resumen los tres editores en el test de WNC.
+
 `[FIGURA 7: figuras/figura_07_editores_wnc.png]`
 
 **Figura 7.** SARI y edit-F1 en el test de WNC. Punto lleno: todos los pares (1.000). Punto hueco: los pares que se resuelven solo borrando.
@@ -443,6 +453,8 @@ Una diferencia es clara si su IC no incluye el 0. No se corrige por comparacione
 
 ### 6.3 Español: MBBMD y el sistema completo en XL-Sum
 
+La Figura 8 reúne los resultados en español.
+
 `[FIGURA 8: figuras/figura_08_espanol.png]`
 
 **Figura 8.** Resultados en español. A la izquierda, cobertura de las marcas de MBBMD; en el centro, edición fuera de marcas; a la derecha, SARI de XL-Sum por ruta.
@@ -462,6 +474,8 @@ Una diferencia es clara si su IC no incluye el 0. No se corrige por comparacione
   - Con 25 oraciones, ninguna diferencia entre editores es concluyente; por ejemplo, A supera a B por 13,1 [−2,1; 26,0].
   - En la ruta OBJ, todos copian y obtienen lo mismo: 32,5 [31,9; 33,0].
 
+La Tabla 7 cruza la ruta del Detector con lo que pide la referencia.
+
 **Tabla 7.** Ruta del Detector frente a lo que pide la referencia (XL-Sum, 50 oraciones).
 
 | Ruta del Detector | Sin intervención | Basta borrar | Hay que sustituir | Vacía | Total |
@@ -477,6 +491,8 @@ Una diferencia es clara si su IC no incluye el 0. No se corrige por comparacione
 - **Qué implica.** En español conviene mejorar primero el filtro y la muestra de evaluación, antes que el editor.
 
 ### 6.4 Auditor
+
+La Figura 9 muestra qué hizo el Auditor con las ediciones de cada sistema.
 
 `[FIGURA 9: figuras/figura_09_auditor.png]`
 
@@ -504,6 +520,8 @@ El cómputo no se midió de forma directa: se estima en FLOPs, que no dependen d
   - prompts de unos 1.500 tokens con 8 o 16 ejemplos;
   - sin relleno;
   - se ignora el costo extra de la atención, que es menos del 5 % con estas longitudes.
+
+La Tabla 8 resume la estimación por etapa.
 
 **Tabla 8.** Cómputo estimado.
 
@@ -693,9 +711,13 @@ Por orden de prioridad:
   - Los pesos del Detector y de A, recuperados desde Hugging Face, dan archivos y puntajes idénticos.
   - El análisis final recalcula cada cifra del test desde las predicciones congeladas, y coincide.
   - Las tablas y figuras salen idénticas en dos ejecuciones.
-- **Disponibilidad.**
-  - El código y el notebook están en el repositorio.
-  - Los pesos del Detector y de A, y los datos (originales, procesados, predicciones y anotaciones) se publican en Hugging Face; los enlaces están en el README.
+  - Desde un clon limpio del repositorio, con los datos y los pesos públicos descargados sin credenciales, las tablas y figuras salen idénticas byte a byte.
+- **Disponibilidad:**
+  - código y notebook: https://github.com/santiandres33/proyecto-nlp
+  - instalación, orden de ejecución, hardware y tiempos: `README.md` del repositorio
+  - pesos del Detector: https://huggingface.co/santiandres33/proyecto-nlp-b1
+  - pesos del Editor A: https://huggingface.co/santiandres33/proyecto-nlp-a
+  - datos en un zip (`proyecto_nlp_datos.zip`, 260 MB): originales, procesados, predicciones y anotaciones, con sus fuentes y licencias: https://huggingface.co/datasets/santiandres33/proyecto-nlp-datos
 - **Hardware.** GPU en la nube (RTX PRO 4000 Blackwell, 24 GB) y estación de trabajo local (64 GB de RAM, RTX A2000 de 12 GB). El tiempo de GPU registrado es de unas 4,4 h, y el cómputo estimado, de unos 10¹⁷ FLOPs (sección 6.5).
 - **Límite.** Esto prueba que el análisis se repite sobre los artefactos guardados, no que se pueda reentrenar desde cero con el mismo resultado: hubo una sola semilla, y las cifras oficiales se atan a las salidas congeladas.
 

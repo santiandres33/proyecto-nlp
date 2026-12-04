@@ -1,0 +1,1095 @@
+%% Informe final en la plantilla ACM (acmart, sigconf). Generado desde informe_consolidado.md.
+%% En Overleaf: subir este archivo, referencias.bib y la carpeta figuras/ al proyecto de la plantilla ACM.
+\documentclass[sigconf]{acmart}
+\usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{subcaption}
+\usepackage{pifont}
+\extrafloats{100}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+%% Sin bloque de copyright ni formato de referencia de ACM (trabajo de curso).
+\setcopyright{none}
+\settopmatter{printacmref=false}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+
+\begin{document}
+
+\title{Detección de subjetividad y rescate por edición mínima en noticias: tres estrategias y su transferencia al español}
+
+\author{Santiago Andrés Sarmiento Bernal}
+\affiliation{%
+  \institution{Universidad de los Andes}
+  \city{Bogotá}
+  \country{Colombia}}
+
+\begin{abstract}
+Separar lo que una noticia reporta de cómo lo valora ayuda a leer con claridad, comparar medios y verificar. Muchas oraciones mezclan ambas cosas: descartarlas pierde el hecho, y conservarlas arrastra la opinión. Este trabajo detecta las oraciones subjetivas y compara tres formas de rescatarlas con una edición mínima: un etiquetador que decide qué palabras borrar (A), un LLM de 7B obligado a solo borrar (B) y el mismo LLM con libertad para reescribir (C). Un auditor revisa cada edición. El detector, un único modelo multilingüe, obtiene un macro-F1 de 0,699 [0,678; 0,721] en el test oficial de CheckThat! 2025 y supera a la mediana de los equipos en 8 de 9 archivos. En inglés (WNC), A supera con claridad a C y a B (SARI de 67,1, 47,5 y 42,5), con unas mil veces menos cómputo por oración. Obligar al LLM a solo borrar garantiza la forma de la salida, pero no que borre la palabra correcta. En español la tendencia se repite, sin diferencias concluyentes. La mayor pérdida ocurre antes del editor: el 32 \% de las oraciones que el detector deja sin editar necesitaba corrección.
+\end{abstract}
+
+\keywords{desinformación, detección de subjetividad, edición mínima, decodificación restringida, transferencia multilingüe, neutralización}
+
+\maketitle
+
+\section{Introducción}\label{sec:1}
+\subsection{Propósito}\label{sec:1.1}
+La desinformación \cite{wardle2017} no llega solo como noticias falsas; también llega como ruido. Muchas noticias mezclan lo que pasó con la opinión de quien lo cuenta, y cada medio le da su propio encuadre. Separar el hecho del juicio exige un esfuerzo que el lector rara vez puede hacer, y comparar medios o resumir lo ocurrido se vuelve difícil.
+
+Este trabajo busca aportar claridad: recuperar, oración por oración, lo que la noticia reporta, sin la carga valorativa del autor. Ese núcleo sirve para comparar medios, sintetizar noticias y alimentar la verificación de hechos. El sistema no decide si un hecho es verdadero.
+
+La Tabla~\ref{tab:ejemplo} muestra un ejemplo construido: dos medios cuentan el mismo hecho.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Ejemplo construido: dos medios cuentan el mismo hecho.}
+\label{tab:ejemplo}
+\begin{tabularx}{\textwidth}{p{1.4cm} Y Y}
+\toprule
+ & \textbf{Oración} & \textbf{Rescate} \\
+\midrule
+Medio 1 & «El gobierno, por fin, aprobó la esperada reforma tributaria, que sin duda reactivará la economía.» & «El gobierno aprobó la reforma tributaria.» Basta borrar. \\
+Medio 2 & «El gobierno impuso a la fuerza una reforma tributaria impopular que hundirá a la clase media.» & «El gobierno aprobó una reforma tributaria.» Hay que borrar y, además, sustituir «impuso a la fuerza» por «aprobó». \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\begin{itemize}
+\item \textbf{Valoración del autor:} «por fin», «esperada», «a la fuerza», «impopular».
+\item \textbf{Pronóstico del propio medio, sin fuente:} «que sin duda reactivará la economía», «que hundirá a la clase media».
+\end{itemize}
+Clasificar la oración entera no sirve: descartarla pierde el hecho, y conservarla arrastra la opinión. Rescatada, cada versión dice lo mismo, y se ve qué añadió cada medio. El ejemplo también muestra que a veces basta borrar y a veces hay que sustituir. Esa diferencia ordena las tres estrategias que compara este trabajo.
+
+\subsection{Qué propone este trabajo}\label{sec:1.2}
+Un sistema que trabaja oración por oración, en tres pasos:
+
+\begin{itemize}
+\item un \textbf{Detector} decide si la oración es objetiva (OBJ) o subjetiva (SUBJ); las objetivas se copian sin cambios;
+\item un \textbf{editor} rescata las subjetivas con una edición mínima. Se comparan tres:
+\begin{itemize}
+\item \textbf{Editor A}, un etiquetador entrenado que decide, palabra por palabra, conservar o borrar;
+\item \textbf{Editor B}, un LLM de 7B forzado a elegir solo entre conservar y borrar;
+\item \textbf{Editor C}, el mismo LLM con libertad para sustituir palabras;
+\end{itemize}
+\item un \textbf{Auditor} revisa cada edición y marca las que pueden cambiar el sentido.
+\end{itemize}
+No hay datos de entrenamiento en español para estas tareas. El Detector aprende en cinco idiomas, los editores en inglés, y el sistema se evalúa en español por transferencia.
+
+\textbf{Preguntas:}
+
+\begin{enumerate}
+\item ¿Qué tan bien identifica el Detector la subjetividad en el benchmark multilingüe, y cómo transfiere al español?
+\item \textbf{A frente a B:} con la misma garantía de solo borrar, ¿qué funciona mejor, un etiquetador entrenado o un LLM restringido?
+\item \textbf{B frente a C:} con el mismo LLM, ¿qué se gana y qué se pierde al permitir sustituir palabras?
+\item \textbf{A frente a C:} ¿cómo se comparan las dos estrategias más distintas en eficacia, invasividad y cómputo?
+\item En el sistema completo en español, ¿cuánto pesa el error del Detector?
+\end{enumerate}
+Se comparan estrategias completas. A y B difieren en arquitectura y en supervisión; B y C, en el formato de salida y el número de ejemplos. Por eso ninguna diferencia se atribuye a una sola causa.
+
+\subsection{Contribuciones}\label{sec:1.3}
+\begin{enumerate}
+\item Un rescate por borrado estricto con un LLM: la decodificación restringida garantiza que la salida es una subsecuencia de la entrada, y se mide qué tan bien elige qué borrar.
+\item Una comparación pareada de tres estrategias de edición, con intervalos de confianza, en inglés (WNC) y en español (MBBMD y noticias de XL-Sum).
+\item Un protocolo de referencias \emph{silver} para español: decisión humana a ciegas, propuesta de un LLM, validación una por una y control de anclaje.
+\end{enumerate}
+\section{Antecedentes}\label{sec:2}
+\subsection{Léxico desambiguador}\label{sec:2.1}
+El problema mezcla términos que suelen confundirse. La Tabla~\ref{tab:1} los ordena en dos ejes, la valoración del autor (eje 1) y la modalidad del hecho (eje 2), y dice qué cubre el sistema final.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Léxico del trabajo.}
+\label{tab:1}
+\begin{tabularx}{\textwidth}{p{3.5cm} Y Y}
+\toprule
+\textbf{Término} & \textbf{Qué es} & \textbf{En este trabajo} \\
+\midrule
+Aserción realis no evaluativa & Afirma un hecho o un acto declarativo ocurrido —lo que el medio reporta que pasó, sea verdadero o falso— sin valoración del autor & Objetivo inicial; el sistema final lo aproxima por el eje 1 \\
+Carga evaluativa o subjetividad editorial (eje 1) & Juicios de valor, opiniones, lenguaje cargado y postura del autor & Lo que mide y edita el sistema (etiqueta de CheckThat!) \\
+Modalidad realis/irrealis (eje 2) & Lo ocurrido frente a lo hipotético o proyectado & Fuera del sistema final: no había datos en español \\
+Aserción irrealis no atribuida & Pronóstico, hipótesis o especulación del propio medio, sin un acto o una fuente que la respalde & El objetivo inicial la descartaba; hoy solo sale si el editor la trata como opinión \\
+Neutralidad NPOV & Criterio de Wikipedia: quita el lenguaje cargado y conserva atenuadores y posturas atribuidas & Referencia de edición en inglés (WNC) \\
+Sesgo mediático intraoracional & Marcas de parcialidad dentro de una oración & Proxy en español (MBBMD); BABE se descartó \\
+Veracidad & Correspondencia con la realidad comprobada & Fuera de alcance \\
+Sesgo de cobertura, selección o agenda & Qué noticias se publican y cuáles no, aunque cada una sea neutra & Fuera de alcance: no ocurre dentro de la oración \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+Tres casos límite:
+
+\begin{itemize}
+\item \textbf{«El alcalde despilfarró 500 millones»:} la valoración está en el verbo. Borrar no basta; hay que sustituir.
+\item \textbf{«El ministerio no publicó el contrato»:} borrar «no» cumple la regla de solo borrar, pero invierte el hecho.
+\item \textbf{«El ministerio firmará el decreto»:} un pronóstico en tono neutro pasa como objetivo, porque no hay filtro de modalidad.
+\end{itemize}
+\subsection{Del objetivo inicial al alcance ejecutado}\label{sec:2.2}
+El objetivo inicial era más amplio: quedarse con las aserciones realis no evaluativas de una noticia. Es decir, descartar tanto la valoración del autor (eje 1) como sus pronósticos y especulaciones (eje 2). No había datos en español para entrenar ninguno de los dos ejes, ni siquiera para la primera idea: un encoder monolingüe en español. Por eso el plan fue encadenar modelos maduros en un flujo modular y sacar señales implícitas de conjuntos creados para otros fines:
+
+\begin{itemize}
+\item subjetividad (CheckThat!);
+\item neutralización en Wikipedia (WNC);
+\item sesgo en prensa española (MBBMD);
+\item resúmenes de noticias (XL-Sum).
+\end{itemize}
+Antes de implementar, el alcance se acotó a propósito para evitar que creciera sin control (\emph{scope creep}). El proyecto se concentró en el eje 1, que era el núcleo del objetivo inicial. Conservó lo esencial del diseño: módulos separados, un flujo de punta a punta y la comparación de estrategias. Quedaron fuera, como trabajo futuro, las extensiones con poco beneficio relativo o sin datos para evaluarlas:
+
+\begin{itemize}
+\item el filtro de modalidad y la regla de atribución (en español solo había TAGFACT, con 11 noticias);
+\item la destilación con dos LLM;
+\item la traducción de datos;
+\item la cascada híbrida;
+\item el contexto de párrafo.
+\end{itemize}
+La Tabla~\ref{tab:2} resume cómo se atendió la retroalimentación de la Entrega 1.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Retroalimentación de la Entrega 1.}
+\label{tab:2}
+\begin{tabularx}{\textwidth}{Y Y p{2.6cm}}
+\toprule
+\textbf{Observación} & \textbf{Qué se hizo} & \textbf{Estado} \\
+\midrule
+Al menos 7 trabajos, incluidos los ganadores de CheckThat! y la edición por etiquetado & Sección~\ref{sec:3} & Hecho \\
+Analítica descriptiva propia & Sección~\ref{sec:4} (Figuras~\ref{fig:1}--\ref{fig:3}) & Hecho \\
+Definir la evaluación del rescate & SARI y edit-F1 en WNC; cobertura de marcas y edición fuera de ellas en MBBMD & Hecho \\
+Explicitar baselines, modelos y particiones & Tablas~\ref{tab:3} y~\ref{tab:4} & Hecho \\
+Confirmar licencias & Tabla~\ref{tab:3} & Hecho \\
+Comparar un etiquetador por token con un LLM restringido a borrar & Editor A frente a Editor B, más el Editor C & Hecho \\
+Transferencia directa frente a traducción; IC por bootstrap & Transferencia directa e IC, sí; traducción, no & Parcial \\
+Noticias colombianas y evaluación humana de la preservación del sentido & Sustituidas en parte por referencias \emph{silver} validadas & Parcial: trabajo futuro \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\section{Trabajo relacionado}\label{sec:3}
+\subsection{Detección de subjetividad en noticias}\label{sec:3.1}
+\begin{itemize}
+\item \textbf{Wiebe et al. \cite{wiebe2004}} describen el lenguaje subjetivo: opiniones, evaluaciones y especulaciones.
+\item \textbf{Antici et al. \cite{antici2024}} proponen pautas para anotar la subjetividad por oración en noticias sin depender de pistas propias de un idioma. Encuentran que entrenar con varios idiomas a la vez rinde mejor.
+\item \textbf{CheckThat! 2025 \cite{ruggeri2025}} lleva la tarea a nueve idiomas, cuatro de ellos solo en test. No incluye español, y el acuerdo entre anotadores es moderado: la frontera entre lo objetivo y lo subjetivo es difusa incluso para las personas.
+\end{itemize}
+En CheckThat! 2025, los primeros lugares se repartieron entre siete equipos (Tabla~\ref{tab:equipos}).
+
+\begin{table}[tbp]
+\centering
+\small
+\caption{Primeros lugares de CheckThat! 2025, por equipo.}
+\label{tab:equipos}
+\begin{tabularx}{\columnwidth}{p{3.6cm} Y}
+\toprule
+\textbf{Equipo} & \textbf{Mejor resultado en} \\
+\midrule
+CEA-LIST \cite{elbouanani2025} & árabe y polaco \\
+TIFIN \cite{gurumurthy2025} & archivo multilingüe \\
+QU-NLP \cite{alsmadi2025} & inglés y rumano \\
+SmolLab\_SEU \cite{rahman2025} & alemán \\
+XplaiNLP \cite{sahitaj2025} & italiano \\
+CSECU-Learners \cite{ahmad2025} & ucraniano \\
+AI Wizards \cite{fasulo2025} & griego \\
+\bottomrule
+\end{tabularx}
+\end{table}
+Ninguna configuración gana en todos. Este trabajo no busca superar esos sistemas. Usa un único detector para que los tres editores reciban exactamente las mismas oraciones.
+
+\subsection{Neutralización y sesgo mediático}\label{sec:3.2}
+\begin{itemize}
+\item \textbf{WNC \cite{pryzant2020}.} Pryzant et al. plantean la neutralización del sesgo subjetivo como una tarea de edición. Publican WNC: pares de oraciones de Wikipedia, antes y después de neutralizarlas.
+\begin{itemize}
+\item Es el mayor recurso paralelo del tema.
+\item Su registro es enciclopédico, no periodístico.
+\item Parte de sus ediciones sustituyen palabras en lugar de borrarlas.
+\end{itemize}
+\item \textbf{BABE \cite{spinde2021}.} Anota sesgo por palabra en noticias en inglés. Se consideró, pero no trae oraciones corregidas.
+\item \textbf{Rodrigo-Ginés et al. \cite{rodrigogines2024}.} Ordenan las formas del sesgo mediático y muestran que muchas no se resuelven dentro de la oración: borrar un adjetivo no recupera una fuente omitida.
+\item \textbf{MBBMD \cite{rodrigogines2026a,rodrigogines2026b}.} Su corpus marca manifestaciones de sesgo en prensa española. Aquí sirve para medir en español, no como referencia de reescritura.
+\end{itemize}
+\subsection{Edición por etiquetado y decodificación restringida}\label{sec:3.3}
+\textbf{Edición por etiquetado:}
+
+\begin{itemize}
+\item La compresión de oraciones por borrado ya se planteó como etiquetado: decidir, palabra por palabra, conservar o borrar \cite{filippova2015}.
+\item LaserTagger \cite{malmi2019} y FELIX \cite{mallinson2020} llevan esa idea a la edición de texto en general, con inserciones y reordenamientos.
+\item El Editor A retoma la versión más simple: solo conservar o borrar, para que la salida nunca incluya palabras nuevas.
+\end{itemize}
+\textbf{Decodificación restringida:}
+
+\begin{itemize}
+\item Otra línea controla la generación de un modelo de lenguaje durante la inferencia: PICARD \cite{scholak2021}, la decodificación guiada por gramáticas \cite{geng2023} y la generación guiada por máquinas de estados \cite{willard2023}.
+\item Todas separan dos cosas: que la salida tenga la forma permitida y que sea la correcta.
+\item El Editor B aplica ese principio a la edición: el LLM solo puede elegir conservar o borrar cada palabra.
+\item El Editor C conserva la libertad del LLM y sirve de contraste.
+\end{itemize}
+\subsection{Evaluación}\label{sec:3.4}
+\begin{itemize}
+\item \textbf{SARI \cite{xu2016}.} Mide una edición por operaciones —qué se conserva, qué se añade y qué se borra— frente a una referencia. Se calcula con EASSE \cite{alvamanchego2019}.
+\item \textbf{Bootstrap.} Para comparar sistemas sobre los mismos datos se usa el bootstrap pareado \cite{koehn2004,bergkirkpatrick2012}. Si las oraciones vienen agrupadas por artículo, el bootstrap se hace por grupos \cite{field2007}.
+\item \textbf{NLI.} La inferencia en lenguaje natural compara la oración original con la editada; aquí se usa un modelo NLI multilingüe \cite{laurer2024}.
+\item \textbf{Diagnósticos.} BERTScore \cite{zhang2020} y la pseudo-perplejidad \cite{salazar2020} dan señales de similitud y de fluidez.
+\end{itemize}
+\textbf{Brecha.}
+
+\begin{itemize}
+\item Los trabajos de subjetividad clasifican oraciones enteras: una oración mixta se conserva o se pierde completa.
+\item Los de neutralización trabajan sobre todo con Wikipedia y en inglés.
+\item No se encontró un trabajo que combine ambas cosas para noticias en español, ni datos para entrenarlo. Por eso este trabajo evalúa por transferencia.
+\end{itemize}
+\section{Datos}\label{sec:4}
+\subsection{Conjuntos usados}\label{sec:4.1}
+\begin{table*}[tp]
+\centering
+\footnotesize
+\caption{Conjuntos de datos.}
+\label{tab:3}
+\begin{tabularx}{\textwidth}{p{2.6cm} p{3.4cm} Y p{3.6cm} p{1.9cm}}
+\toprule
+\textbf{Conjunto} & \textbf{Idioma} & \textbf{Función en el sistema} & \textbf{Tamaño} & \textbf{Licencia} \\
+\midrule
+CheckThat! 2025, tarea 1 \cite{ruggeri2025} & árabe, búlgaro, alemán, inglés e italiano; griego, polaco, rumano y ucraniano solo en test & Entrenar el Detector, fijar su umbral (dev) y evaluarlo (test oficial) & train 6.418 · dev 2.401 · dev\_test 2.319 · test 3.120 en 9 archivos & CC BY-NC-SA 4.0 \\
+WNC, subconjunto de una palabra \cite{pryzant2020} & inglés & Entrenar A; dar los ejemplos de B y C (dev); evaluar A, B y C (test) & train 53.803 · dev 700 · test 1.000 pares & MIT (repositorio) \\
+MBBMD v2 \cite{rodrigogines2026a} & español (España) & Solo evaluación: Detector y editores & 1.760 oraciones de train + test (67 grupos de artículo) & CC BY 4.0 \\
+XL-Sum, español \cite{hasan2021} & español (BBC Mundo) & Evaluar el sistema completo & 4.763 artículos de test $\rightarrow$ 127.125 oraciones candidatas & CC BY-NC-SA 4.0 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\textbf{Candidatos.} La Entrega 1 evaluó 13 conjuntos y se usan 4. XL-Sum se había descartado por no tener etiquetas de subjetividad. Volvió para probar el sistema completo, con referencias construidas para este trabajo. Los demás no encajaban con la tarea:
+
+\begin{itemize}
+\item BABE no trae oraciones corregidas;
+\item ClaimBuster es de debates, no de noticias;
+\item SemEval-2023 clasifica género y persuasión;
+\item TAGFACT tiene 11 noticias;
+\item CheckThat! 2025 tarea 2 normaliza afirmaciones de redes;
+\item NeuS necesita grupos de noticias;
+\item FActScore y WiCE trabajan con hechos atómicos;
+\item FakeDeS etiqueta veracidad.
+\end{itemize}
+\textbf{Licencias.} Los textos se usan con fines académicos y conservan la licencia de su fuente. La licencia MIT de WNC es la del repositorio, pero los textos vienen de Wikipedia.
+
+\subsection{Analítica propia}\label{sec:4.2}
+La Figura~\ref{fig:1} muestra el balance de clases de CheckThat!; la Figura~\ref{fig:2}, la longitud de sus oraciones, y la Figura~\ref{fig:3}, la de WNC, MBBMD y XL-Sum.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figuras/figura_01_checkthat_clases.png}
+\caption{Oraciones de CheckThat! por idioma y clase. Desarrollo (train + dev + dev\_test, 11.151 registros) a la izquierda; test oficial (3.118 oraciones OBJ o SUBJ) a la derecha.}
+\label{fig:1}
+\end{figure*}
+\begin{itemize}
+\item La clase SUBJ es minoritaria en todos los idiomas, entre el 16 \% y el 46 \%.
+\item Su proporción cambia entre desarrollo y test: en árabe baja del 43 \% al 30 \%, y en italiano sube del 25 \% al 36 \%.
+\item Cuatro idiomas solo aparecen en test.
+\item Por eso se usa macro-F1, que da el mismo peso a las dos clases, y el umbral se fija en desarrollo.
+\item El test griego tiene además 2 oraciones con la etiqueta «Uncertain» (sección~\ref{sec:6.1}).
+\end{itemize}
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figuras/figura_02_longitud_checkthat.png}
+\caption{Longitud de las oraciones OBJ y SUBJ en los cinco idiomas de entrenamiento.}
+\label{fig:2}
+\end{figure*}
+\begin{itemize}
+\item Las dos clases se solapan casi por completo: la longitud no distingue lo subjetivo.
+\item Sí cambia entre idiomas: la mediana en train va de 15–16 palabras en búlgaro y alemán a 26 en árabe.
+\end{itemize}
+\begin{figure*}[tp]
+\centering
+\begin{subfigure}[t]{0.62\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/figura_03a_longitud_wnc_mbbmd.png}
+\caption{Oraciones de WNC y MBBMD (train).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.36\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/figura_03b_longitud_xlsum.png}
+\caption{Artículos de XL-Sum (train).}
+\end{subfigure}
+\caption{Longitud de los textos: (a) oraciones de WNC y MBBMD; (b) artículos de XL-Sum.}
+\label{fig:3}
+\end{figure*}
+\begin{itemize}
+\item Las oraciones de MBBMD son más largas que las de WNC: mediana de 30 palabras frente a 24, y percentil 95 de 60 frente a 53. El Editor A, entrenado con WNC, enfrenta en español oraciones más largas.
+\item Los artículos de XL-Sum tienen una mediana de 771 palabras (el 95 \% tiene menos de 1.910), más un pico de notas muy cortas. Por eso se segmentan en oraciones con SaT \cite{frohmann2024} antes del Detector.
+\end{itemize}
+\subsection{Particiones y aislamiento del test}\label{sec:4.3}
+\begin{itemize}
+\item \textbf{CheckThat!:} se quitaron 13 oraciones de dev\_test que se repetían en otras particiones.
+\item \textbf{WNC:} A se entrena con los 28.043 pares de train cuya referencia se obtiene solo borrando, tras quitar los casos ambiguos y los que se solapan con dev o test.
+\item \textbf{MBBMD:} se evalúa la unión de train y test (1.760 oraciones); la partición de control queda fuera. El objetivo principal son 49 marcas de lenguaje cargado y adjetivos subjetivos, en 41 oraciones.
+\item \textbf{XL-Sum:} la muestra tiene 25 oraciones que el Detector manda a copia (OBJ) y 25 que manda a edición (SUBJ).
+\begin{itemize}
+\item Se sortearon con semilla, con un máximo de una oración por artículo y por grupo de noticia.
+\item En la población, el 83,4 \% de las 127.125 candidatas va a OBJ y el 16,6 \% a SUBJ. Una muestra simple de 50 habría dado unas 8 oraciones SUBJ, muy pocas para comparar editores.
+\item Las cifras totales se ponderan por el tamaño real de cada ruta.
+\end{itemize}
+\item \textbf{Test:} antes de la corrida oficial, de los conjuntos de test solo se miraron recuentos.
+\end{itemize}
+\section{Método}\label{sec:5}
+\subsection{Flujo del sistema}\label{sec:5.1}
+La Figura~\ref{fig:4} muestra el flujo completo.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/figura_04_flujo_general.png}
+\caption{Flujo del sistema. En el diagrama, B1 es el Detector y B5 el Auditor; el pie resume lo que quedó fuera del alcance (B4 es el filtro de modalidad y el flujo D, la cascada híbrida; sección~\ref{sec:2.2}).}
+\label{fig:4}
+\end{figure}
+\begin{itemize}
+\item El Detector envía cada oración a copia (OBJ) o a un editor (SUBJ).
+\item A, B y C son alternativas que reciben la misma entrada; no van en serie.
+\item El Auditor revisa solo las ediciones y deja dos salidas: sin auditar (la principal) y auditada.
+\item En WNC y MBBMD los editores se evalúan sin el Detector; solo XL-Sum recorre el flujo completo.
+\end{itemize}
+\begin{itemize}
+\item \textbf{Unidades.} Cada oración se parte en unidades léxicas (palabras y signos), cada una con su posición en el texto original.
+\item \textbf{Máscara y reconstrucción.}
+\begin{itemize}
+\item A y B producen una máscara: una acción por unidad, conservar (K) o borrar (D).
+\item La salida se arma con las unidades conservadas y el espacio que tenían en el original.
+\item Así, toda salida válida es una subsecuencia ordenada de la entrada: sin palabras nuevas y sin cambios de orden.
+\item Si borrar un signo pega dos palabras, se registra un fallo en lugar de repararlo.
+\end{itemize}
+\item \textbf{Salidas.} Cada editor devuelve copia (sin cambios), edición, oración vacía (no hay nada que rescatar) o fallo. Se cuentan por separado para no confundir una abstención con un error.
+\item \textbf{Evaluación por partes.} En WNC y MBBMD los editores se evalúan solos, sin el Detector, para medir su desempeño propio. En XL-Sum se evalúa el flujo completo.
+\end{itemize}
+\subsection{Componentes}\label{sec:5.2}
+La Tabla~\ref{tab:4} resume los modelos y su configuración, y la Figura~\ref{fig:5} muestra el interior de cada editor.
+
+\begin{table*}[tp]
+\centering
+\footnotesize
+\caption{Modelos y configuración.}
+\label{tab:4}
+\begin{tabularx}{\textwidth}{p{1.5cm} p{3.6cm} Y p{3.2cm}}
+\toprule
+\textbf{Componente} & \textbf{Modelo} & \textbf{Configuración} & \textbf{Datos} \\
+\midrule
+Detector & mDeBERTa-v3-base \cite{he2023} & Clasificación de oraciones; tasa de aprendizaje $2\cdot 10^{-5}$, lote 16, hasta 8 épocas (mejor: 3); umbral 0,50 & CheckThat! train; umbral con dev \\
+Editor A & mDeBERTa-v3-base & Una etiqueta por palabra (conservar o borrar); $2\cdot 10^{-5}$, lote 32, 5 épocas (mejor: 4); umbral $\tau$ = 0,59 & 28.043 pares de WNC train; $\tau$ con WNC dev \\
+Editor B & Qwen2.5-7B-Instruct \cite{qwen2024}, bf16, sin ajuste & Decodificación restringida a conservar o borrar; decodificación voraz, lote 1; 8 ejemplos & Ejemplos de WNC dev \\
+Editor C & Qwen2.5-7B-Instruct, bf16, sin ajuste & Reescritura mínima libre; decodificación voraz, lote 1; 16 ejemplos & Ejemplos de WNC dev \\
+Auditor & mDeBERTa-v3-base-mnli-xnli \cite{laurer2024}, sin ajuste & Estructura $\rightarrow$ negación $\rightarrow$ NLI; BERTScore y pseudo-perplejidad (BETO) solo como diagnóstico & — \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\begin{figure*}[tp]
+\centering
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/figura_05a_editor_a.png}
+\caption{Editor A.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/figura_05b_editor_b.png}
+\caption{Editor B.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.31\textwidth}
+\centering
+\includegraphics[width=\linewidth]{figuras/figura_05c_editor_c.png}
+\caption{Editor C.}
+\end{subfigure}
+\caption{Interior de cada editor. En los diagramas, B1 es el Detector, B5 el Auditor y R1 la reconstrucción.}
+\label{fig:5}
+\end{figure*}
+\begin{itemize}
+\item \textbf{A} etiqueta cada palabra como conservar o borrar, con un umbral de 0,59, y reconstruye la oración.
+\item \textbf{B} produce la misma máscara con un LLM que, en cada paso, solo puede elegir conservar o borrar.
+\item \textbf{C} reescribe con libertad y responde «Rewritten: …» o «[EMPTY]».
+\item A y B comparten la reconstrucción, que garantiza que la salida solo borra palabras; C puede sustituirlas.
+\item Una salida que no cumple el formato cuenta como fallo y no se repara.
+\end{itemize}
+\textbf{Detector.} mDeBERTa-v3-base ajustado con el train de CheckThat! en cinco idiomas.
+
+\begin{itemize}
+\item Se eligió la época 3 por su macro-F1 en dev (0,748).
+\item Optimizar el umbral no mejoró el 0,50 en dev\_test (0,717).
+\item La inferencia final se hizo en fp32, porque en bf16 el puntaje cambiaba con el tamaño del lote.
+\item Líneas base: la clase mayoritaria y una regresión logística sobre TF-IDF de caracteres, entrenadas solo con train.
+\end{itemize}
+\textbf{Editor A.} El mismo modelo base, con una etiqueta por palabra, puesta en su primer subtoken.
+
+\begin{itemize}
+\item Borra una palabra si su probabilidad de borrado es al menos 0,59. Ese umbral se eligió en dev (edit-F1 de 0,663).
+\item Se entrenó con los 28.043 pares en unos 11 minutos (5 épocas; la mejor fue la 4).
+\item En español se usa el mismo modelo, sin reentrenar.
+\end{itemize}
+\textbf{Editor B.} Qwen2.5-7B-Instruct, sin ajuste, con 8 ejemplos de WNC dev.
+
+\begin{itemize}
+\item El prompt lista las palabras numeradas y pide una acción por palabra.
+\item Un procesador de logits solo deja elegir « K» o « D» en cada paso y termina tras la última palabra.
+\item Si algo no cuadra (longitud, tokens o valores no finitos), la salida es un fallo, sin regenerar ni reparar.
+\item La máscara pasa por la misma reconstrucción que la de A.
+\item \textbf{Prueba de concepto:} 170 generaciones salieron con estructura válida y fueron idénticas al repetirlas. La plantilla sin índices en la salida fue 3,4 veces más rápida que la que los repetía.
+\end{itemize}
+\textbf{Editor C.} El mismo Qwen, sin ajuste, con 16 ejemplos.
+
+\begin{itemize}
+\item Reescribe con edición mínima y responde «Rewritten: …» o «[EMPTY]».
+\item Puede sustituir o insertar palabras.
+\item Un formato inválido cuenta como fallo.
+\end{itemize}
+\subsection{Auditor}\label{sec:5.3}
+El Auditor revisa solo las ediciones, en tres pasos:
+
+\begin{enumerate}
+\item \textbf{Estructura:} en A y B, comprueba que la salida sea subsecuencia de la entrada.
+\item \textbf{Negación:} con un léxico cerrado, rechaza la edición si el único cambio es quitar o cambiar una negación.
+\item \textbf{NLI:} la oración original es la premisa y la editada, la hipótesis. Si hay implicación, acepta; si hay contradicción, rechaza; si es neutral, la marca como incierta.
+\end{enumerate}
+\begin{itemize}
+\item \textbf{No reescribe ni repara.} BERTScore y la pseudo-perplejidad se registran solo como diagnóstico.
+\item \textbf{Deja dos salidas:}
+\begin{itemize}
+\item sin auditar, la principal, para no ocultar errores;
+\item auditada, sin las ediciones rechazadas ni las inciertas; no se reemplazan por copias.
+\end{itemize}
+\item \textbf{Límite:} si la original dice «p y q» y la editada solo «p», la edición puede pasar aunque se perdió «q». Que una edición se acepte no certifica que conserve el sentido.
+\end{itemize}
+\subsection{Evaluación}\label{sec:5.4}
+\textbf{Métricas.} La Tabla~\ref{tab:metricas} resume qué se mide en cada componente.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Métricas por componente.}
+\label{tab:metricas}
+\begin{tabularx}{\columnwidth}{p{2.9cm} Y}
+\toprule
+\textbf{Qué se evalúa} & \textbf{Métrica} \\
+\midrule
+Detector & Macro-F1 con el evaluador oficial de CheckThat!; en MBBMD, F1 de detectar las oraciones con marcas \\
+Editores con referencia (WNC y XL-Sum) & SARI (EASSE, con precisión para el borrado, como en el original) y edit-F1 \\
+Editores en MBBMD & Cobertura de marcas y edición fuera de marcas \\
+Sistema completo (XL-Sum) & SARI por ruta y \% de oraciones que necesitaban edición \\
+Auditor & \% de ediciones no aceptadas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item \textbf{edit-F1:} compara las palabras que tocó el editor con las que tocó la referencia. Mide si se editó en el lugar correcto.
+\item \textbf{Cobertura de marcas:} la parte de las palabras marcadas en MBBMD que el editor tocó.
+\item \textbf{Edición fuera de marcas:} el porcentaje de palabras no marcadas que tocó.
+\item MBBMD no trae la oración corregida: estas medidas indican coincidencia con las marcas, no una neutralización correcta.
+\item \textbf{Objetivos de MBBMD para el Detector:}
+\begin{itemize}
+\item principal: lenguaje cargado y adjetivos subjetivos (41 oraciones);
+\item complementario: además, sensacionalismo, opiniones presentadas como hechos y atribución de intenciones (110 oraciones).
+\end{itemize}
+\end{itemize}
+\textbf{Referencias \emph{silver} en XL-Sum.} XL-Sum no trae ediciones de referencia. Se construyeron 50, una por oración, en cuatro pasos:
+
+\begin{enumerate}
+\item \textbf{Decisión humana a ciegas.} Antes de ver propuestas, el investigador decidió si la oración reporta hechos y si tiene valoración del autor.
+\item \textbf{Propuesta de un LLM.} Un modelo distinto de Qwen (Claude) propuso marcas y una versión libre, con un prompt fijo y sin conocer esas decisiones. Coincidió con el investigador en el 55,8 \% de las decisiones sobre valoración.
+\item \textbf{Validación una por una.}
+\begin{itemize}
+\item De las 8 marcas propuestas, el investigador aceptó 7, rechazó 1 y añadió 28 propias.
+\item Decidió si borrar bastaba: sí en 13 casos y no en 7.
+\item En esos 7 casos, eligió una sustitución propuesta (5) o la escribió él (2).
+\end{itemize}
+\item \textbf{Control de anclaje.} En 10 oraciones, el investigador marcó todo antes de ver propuestas.
+\begin{itemize}
+\item Su marcado coincidió más con la referencia final (F1 de 0,73) que con la propuesta del LLM (0,211).
+\item La proporción de palabras borradas fue casi igual: 10,7 \% y 10,4 \%.
+\end{itemize}
+\end{enumerate}
+El resultado: 23 oraciones sin intervención, 13 en las que basta borrar, 7 que requieren sustituir y 7 vacías. Son referencias \emph{silver} de un solo investigador, no un gold, y pueden favorecer el estilo de un LLM, sobre todo frente a C.
+
+\textbf{Intervalos de confianza.} Bootstrap percentil del 95 \%, con 10.000 réplicas y semilla 38 \cite{koehn2004}. Es pareado: A, B y C se remuestrean igual. La unidad de remuestreo sigue la dependencia de cada conjunto \cite{field2007}:
+
+\begin{itemize}
+\item WNC: el ejemplo;
+\item MBBMD: el grupo de artículo;
+\item CheckThat!: la oración, porque no hay identificador de artículo;
+\item XL-Sum: el grupo de noticia, dentro de cada ruta.
+\end{itemize}
+Una diferencia es clara si su IC no incluye el 0. No se corrige por comparaciones múltiples.
+
+\subsection{Disciplina experimental}\label{sec:5.5}
+\begin{itemize}
+\item \textbf{Ajustes en dev.} Todo lo ajustable se eligió con dev: el umbral del Detector, el $\tau$ de A y el número de ejemplos de B y C.
+\item \textbf{Número de ejemplos.} Se probaron 4, 8 y 16 ejemplos, comparando el SARI en dev:
+\begin{itemize}
+\item B: 36,2, 42,9 y 41,8, así que k = 8;
+\item C: 46,1, 47,9 y 48,3, así que k = 16.
+\end{itemize}
+\item \textbf{Test.} Se ejecutó una sola vez, con todo congelado, y sus resultados no se usaron para ajustar nada.
+\item \textbf{Variación entre entrenamientos.} No se mide: hay una sola configuración y una semilla por modelo.
+\end{itemize}
+\section{Resultados}\label{sec:6}
+\subsection{Detector}\label{sec:6.1}
+La Figura~\ref{fig:6} y la Tabla~\ref{tab:5} comparan el Detector con las líneas base y con los equipos de la competencia.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/figura_06_detector_checkthat.png}
+\caption{Macro-F1 del Detector por archivo. En la leyenda, B1 es el Detector y D07 la decisión que fijó las líneas base.}
+\label{fig:6}
+\end{figure}
+\begin{itemize}
+\item Punto negro con IC: el Detector. Círculo: TF-IDF. Cuadrado: baseline oficial. Barra: mediana de los equipos. Triángulo: primer lugar.
+\item Bajo la línea punteada están los idiomas no vistos en el entrenamiento.
+\end{itemize}
+\begin{table*}[tp]
+\centering
+\small
+\caption{Detector en el test oficial de CheckThat! 2025 (macro-F1).}
+\label{tab:5}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+\textbf{Archivo} & \textbf{Detector [IC 95 \%]} & \textbf{TF-IDF [IC 95 \%]} & \textbf{Baseline oficial} & \textbf{Mediana de los equipos} & \textbf{Primer lugar} & \textbf{Posición hipotética} \\
+\midrule
+Multilingüe & 0,699 [0,678; 0,721] & 0,510 [0,488; 0,532] & 0,639 & 0,669 & 0,755 (TIFIN) & 7 de 14 \\
+Árabe & 0,643 [0,611; 0,673] & 0,525 [0,494; 0,557] & 0,513 & 0,542 & 0,688 (CEA-LIST) & 2 de 13 \\
+Alemán & 0,775 [0,726; 0,820] & 0,557 [0,500; 0,612] & 0,696 & 0,737 & 0,852 (SmolLab\_SEU) & 4 de 15 \\
+Inglés & 0,726 [0,672; 0,778] & 0,460 [0,414; 0,511] & 0,537 & 0,718 & 0,805 (QU-NLP) & 10 de 23 \\
+Italiano & 0,762 [0,712; 0,809] & 0,426 [0,388; 0,469] & 0,694 & 0,714 & 0,810 (XplaiNLP) & 5 de 14 \\
+Griego* & 0,516 [0,475; 0,554] & 0,286 [0,268; 0,310] & 0,416 & 0,449 & 0,507 (AI Wizards) & 1 de 14 \\
+Polaco* & 0,623 [0,570; 0,676] & 0,358 [0,334; 0,384] & 0,572 & 0,576 & 0,692 (CEA-LIST) & 6 de 14 \\
+Rumano* & 0,753 [0,687; 0,815] & 0,426 [0,406; 0,445] & 0,646 & 0,751 & 0,813 (QU-NLP) & 7 de 14 \\
+Ucraniano* & 0,584 [0,525; 0,642] & 0,505 [0,448; 0,565] & 0,630 & 0,617 & 0,642 (CSECU-Learners) & 10 de 14 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\raggedright\footnotesize $^{*}$ Idioma no visto en el entrenamiento. La posición es hipotética: el Detector no participó en la competencia, y los equipos pudieron usar otros datos, traducción o LLM.
+\end{table*}
+\begin{itemize}
+\item \textbf{Cifra.}
+\begin{itemize}
+\item Macro-F1 de 0,699 [0,678; 0,721] en el archivo multilingüe, frente a 0,510 de TF-IDF; la diferencia es de 0,190 [0,160; 0,219].
+\item Supera al baseline oficial y a la mediana de los equipos en 8 de 9 archivos. La excepción es el ucraniano: 0,584 frente a 0,630 del baseline oficial.
+\item Supera a TF-IDF en los 9 archivos, aunque en ucraniano el IC de la diferencia toca el 0: 0,079 [$-$0,001; 0,157].
+\end{itemize}
+\item \textbf{Qué significa.} Un solo modelo multilingüe, sin datos externos, se ubica en el rango de los equipos y funciona en idiomas que no vio: rumano 0,753 y polaco 0,623. Griego y ucraniano son los más difíciles, como en la competencia.
+\item \textbf{Qué implica.} Sirve como filtro de entrada. La comparación con los equipos es solo de contexto: sin sus predicciones no hay prueba pareada.
+\end{itemize}
+\textbf{El caso griego.} El test griego tiene 2 oraciones con la etiqueta «Uncertain».
+
+\begin{itemize}
+\item El Detector es binario y nunca predice esa etiqueta. Por eso el macro-F1 oficial promedia tres clases, una de ellas con F1 de 0.
+\item Sin esas 2 oraciones, el Detector llega a 0,780 [0,717; 0,837], y el baseline oficial reproducido pasa de 0,416 a 0,624.
+\item Para que el IC no mezcle réplicas de dos y de tres clases, las 2 oraciones se mantienen en todas las réplicas. Sin esa precaución, el intervalo salía [0,474; 0,806].
+\end{itemize}
+\textbf{Transferencia al español (MBBMD).}
+
+\begin{itemize}
+\item \textbf{Cifra.} Frente a las marcas principales, el F1 es 0,128 [0,076; 0,173], con precisión de 0,073 y recall de 0,512. Con el objetivo complementario sube a 0,332 [0,231; 0,404].
+\item \textbf{Qué significa.} El Detector marca como subjetivas muchas oraciones que MBBMD no anota. Las dos tareas no definen lo mismo: una mide la subjetividad del autor y la otra, manifestaciones concretas de sesgo. Además, la clase positiva es rara: el 2,3 \% de las oraciones.
+\item \textbf{Qué implica.} El F1 bajo no es solo un problema de idioma: con solo cambiar qué cuenta como marca, el F1 se multiplica por 2,6.
+\end{itemize}
+\subsection{Editores en inglés (WNC)}\label{sec:6.2}
+La Figura~\ref{fig:7} y la Tabla~\ref{tab:6} resumen los tres editores en el test de WNC.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figuras/figura_07_editores_wnc.png}
+\caption{SARI y edit-F1 en el test de WNC. Punto lleno: todos los pares (1.000). Punto hueco: los pares que se resuelven solo borrando. y\textbackslash{}\_raw es la salida sin auditar.}
+\label{fig:7}
+\end{figure*}
+\begin{table*}[tp]
+\centering
+\small
+\caption{Editores en WNC test.}
+\label{tab:6}
+\begin{tabularx}{\textwidth}{l Y Y Y Y}
+\toprule
+\textbf{Sistema} & \textbf{SARI [IC 95 \%]} & \textbf{edit-F1 [IC 95 \%]} & \textbf{SARI, pares que se resuelven borrando} & \textbf{Oraciones editadas} \\
+\midrule
+Copia & 31,8 [31,8; 31,9] & 0,000 & 31,9 [31,8; 31,9] & 0 \% \\
+A & 67,1 [65,4; 68,8] & 0,640 [0,610; 0,670] & 92,8 [89,4; 95,5] & 81,0 \% \\
+B & 42,5 [40,9; 44,3] & 0,089 [0,069; 0,110] & 48,7 [44,0; 53,6] & 24,4 \% \\
+C & 47,5 [45,9; 49,1] & 0,317 [0,289; 0,345] & 55,2 [52,7; 57,8] & 72,6 \% \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\begin{itemize}
+\item \textbf{Cifra.} Todas las diferencias son claras.
+\begin{itemize}
+\item En SARI, A supera a B por 24,6 puntos [22,3; 26,8] y a C por 19,6 [17,7; 21,5].
+\item C supera a B por 4,9 [2,8; 7,1].
+\end{itemize}
+\item \textbf{Qué significa.}
+\begin{itemize}
+\item El etiquetador, entrenado en unos 11 minutos, supera al LLM de 7B con ejemplos.
+\item Obligar al LLM a solo borrar no ayuda: B deja intacto el 75,3 \% de las oraciones y, cuando borra, acierta la palabra el 20 \% de las veces (sección~\ref{sec:7.1}).
+\item En los pares que se resuelven solo borrando, A llega a 92,8 y B se queda en 48,7: con la misma restricción, resultados muy distintos.
+\item En los pares que piden sustituir, A sigue arriba (47,4 frente a 39,1 de B y 39,4 de C) aunque no puede sustituir: SARI premia las coincidencias parciales.
+\item La pista auditada casi no cambia el SARI: A 67,1, B 43,1 y C 47,4.
+\end{itemize}
+\item \textbf{Qué implica.} La garantía de solo borrar no asegura elegir bien qué borrar. En una tarea local y bien definida, la supervisión pesa más que el tamaño del modelo.
+\end{itemize}
+\subsection{Español: MBBMD y el sistema completo en XL-Sum}\label{sec:6.3}
+La Figura~\ref{fig:8} reúne los resultados en español.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figuras/figura_08_espanol.png}
+\caption{Resultados en español. A la izquierda, cobertura de las marcas de MBBMD; en el centro, edición fuera de marcas; a la derecha, SARI de XL-Sum por ruta.}
+\label{fig:8}
+\end{figure*}
+\textbf{MBBMD.}
+
+\begin{itemize}
+\item \textbf{Cifra.}
+\begin{itemize}
+\item Cobertura de marcas: A 0,264 [0,148; 0,404], C 0,170 [0,054; 0,308] y B 0,019 [0,000; 0,056].
+\item Edición fuera de marcas: C 4,68 \% [3,90; 5,56]; A 1,31 \% [1,19; 1,42]; B 1,31 \% [0,87; 1,80].
+\item A cubre más marcas que B (diferencia de 0,245 [0,107; 0,400]). Entre A y C, la diferencia no es concluyente (0,094 [$-$0,054; 0,263]).
+\item C toca 3,4 puntos porcentuales más de palabras no marcadas que A y que B, con IC que excluyen el 0.
+\end{itemize}
+\item \textbf{Qué significa.} A, entrenado solo en inglés, lleva al español parte de lo aprendido sin tocar de más. C toca 3,6 veces más palabras no marcadas, y B casi no edita.
+\item \textbf{Qué implica.} La transferencia del editor funciona solo en parte: incluso con A, tres de cada cuatro marcas quedan sin tocar.
+\end{itemize}
+\textbf{XL-Sum: el sistema completo.}
+
+\begin{itemize}
+\item \textbf{Cifra.}
+\begin{itemize}
+\item En la ruta SUBJ, el SARI es: A 56,8 [44,5; 65,7], C 44,8 [31,8; 58,7] y B 43,6 [33,6; 55,5]; la copia da 25,3 [20,8; 28,7].
+\item Con 25 oraciones, ninguna diferencia entre editores es concluyente; por ejemplo, A supera a B por 13,1 [$-$2,1; 26,0].
+\item En la ruta OBJ, todos copian y obtienen lo mismo: 32,5 [31,9; 33,0].
+\end{itemize}
+\end{itemize}
+La Tabla~\ref{tab:7} cruza la ruta del Detector con lo que pide la referencia.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Ruta del Detector frente a lo que pide la referencia (XL-Sum, 50 oraciones).}
+\label{tab:7}
+\begin{tabularx}{\columnwidth}{p{1.6cm} *{5}{>{\centering\arraybackslash}X}}
+\toprule
+\textbf{Ruta del Detector} & \textbf{Sin intervención} & \textbf{Basta borrar} & \textbf{Hay que sustituir} & \textbf{Vacía} & \textbf{Total} \\
+\midrule
+OBJ (copia) & 17 & 7 & 1 & 0 & 25 \\
+SUBJ (edición) & 6 & 6 & 6 & 7 & 25 \\
+Total, sin ponderar & 23 & 13 & 7 & 7 & 50 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item \textbf{Pérdida en la ruta de copia.} El 32 \% [16; 52] de lo que el Detector manda a copia necesitaba edición, y ningún editor puede recuperarlo.
+\item \textbf{Edición de menos en SUBJ.} En la ruta SUBJ, la referencia edita el 76 \% [60; 92] de las oraciones, y los editores, entre el 32 \% y el 48 \%.
+\item \textbf{En la población.} El 39,3 \% [24,6; 55,3] de las candidatas necesita edición, y unas 2 de cada 3 de ellas caen en la ruta de copia. Es un cálculo derivado de las dos rutas, sin IC.
+\item \textbf{Qué significa.} El orden visto en inglés se repite, pero la muestra no alcanza para confirmarlo. La mayor pérdida ocurre antes del editor, y además los editores editan menos de lo necesario.
+\item \textbf{Qué implica.} En español conviene mejorar primero el filtro y la muestra de evaluación, antes que el editor.
+\end{itemize}
+\subsection{Auditor}\label{sec:6.4}
+La Figura~\ref{fig:9} muestra qué hizo el Auditor con las ediciones de cada sistema.
+
+\begin{figure*}[tp]
+\centering
+\includegraphics[width=\textwidth]{figuras/figura_09_auditor.png}
+\caption{Ediciones aceptadas, inciertas y rechazadas por el Auditor. Cada barra suma las ediciones del sistema, no el total de oraciones.}
+\label{fig:9}
+\end{figure*}
+\begin{itemize}
+\item \textbf{Cifra.}
+\begin{itemize}
+\item En WNC no acepta el 1,9 \% de las ediciones de A (15 de 810), el 5,7 \% de las de B (14 de 244) y el 1,2 \% de las de C (9 de 726).
+\item En MBBMD no acepta el 1,9 \% de A (14 de 753), el 5,7 \% de B (12 de 212) y el 0,7 \% de C (6 de 882).
+\item En XL-Sum rechaza una edición de B (de 11) y una de C (de 12).
+\item La regla de negación explica 5 de los 12 rechazos de B en WNC y 12 de los 13 de A en MBBMD.
+\end{itemize}
+\item \textbf{Qué significa.}
+\begin{itemize}
+\item Detecta contradicciones, sobre todo negaciones borradas.
+\item B tiene la mayor proporción de rechazos, aunque es el que menos edita: editar poco no es editar bien.
+\item No detecta otros cambios de sentido ni de gramática (sección~\ref{sec:7.1}).
+\end{itemize}
+\item \textbf{Qué implica.} Es una red de seguridad, no un certificado de calidad. Por eso el resultado principal es la salida sin auditar.
+\end{itemize}
+\subsection{Cómputo}\label{sec:6.5}
+El cómputo no se midió de forma directa: se estima en FLOPs, que no dependen del hardware y permiten comparar los tres editores.
+
+\begin{itemize}
+\item \textbf{Fórmulas:} $6\cdot N\cdot T$ para entrenar y $2\cdot N\cdot T$ para inferir.
+\item \textbf{N:} los parámetros sin embeddings. mDeBERTa-v3 tiene unos 86 millones y Qwen2.5-7B, unos $7\cdot 10^{9}$.
+\item \textbf{T:} los tokens procesados.
+\item \textbf{Supuestos:}
+\begin{itemize}
+\item unos 40 tokens por oración;
+\item prompts de unos 1.500 tokens con 8 o 16 ejemplos;
+\item sin relleno;
+\item se ignora el costo extra de la atención, que es menos del 5 \% con estas longitudes.
+\end{itemize}
+\end{itemize}
+La Tabla~\ref{tab:8} resume la estimación por etapa.
+
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Cómputo estimado.}
+\label{tab:8}
+\begin{tabularx}{\columnwidth}{Y p{2.9cm}}
+\toprule
+\textbf{Etapa} & \textbf{FLOPs (orden)} \\
+\midrule
+Entrenamiento del Detector (8 épocas) & $\sim$$10^{15}$ \\
+Entrenamiento de A (5 épocas) & $\sim$$10^{15}$ \\
+Elección del número de ejemplos en dev (B y C, k = 4, 8 y 16) & $\sim$$10^{17}$ \\
+Test de A, B y C (WNC, MBBMD y XL-Sum) & $\sim$$10^{17}$, casi todo en B y C \\
+Detector sobre las 127.125 candidatas de XL-Sum & $\sim$$10^{15}$ \\
+Auditor (NLI, BERTScore y pseudo-perplejidad) & $\le$ $10^{15}$ \\
+\textbf{Total} & \textbf{$\sim$$10^{17}$}; más del 95 \% es inferencia de Qwen \\
+\textbf{Por oración} & \textbf{A $\sim$$10^{10}$; B y C $\sim$$10^{13}$} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\begin{itemize}
+\item \textbf{Qué implica.} Por oración, A es unas mil veces más barato que B y C, y además es mejor. Casi todo el cómputo del proyecto se fue en el LLM.
+\end{itemize}
+\section{Discusión}\label{sec:7}
+\subsection{Resultados y reflexiones metodológicas}\label{sec:7.1}
+\begin{enumerate}
+\item \textbf{Especialización frente a capacidad general.}
+\begin{itemize}
+\item Un modelo pequeño ajustado para la tarea superó al LLM de 7B con ejemplos: SARI de 67,1 frente a 47,5 y 42,5, con unas mil veces menos cómputo por oración.
+\item El tamaño del modelo no garantiza el desempeño en una tarea concreta.
+\item La comparación no aísla el tamaño: A tuvo 28.043 pares de entrenamiento, y B y C, entre 8 y 16 ejemplos.
+\end{itemize}
+\item \textbf{Modularidad, control y auditabilidad.}
+\begin{itemize}
+\item Encadenar modelos especializados y reglas deterministas deja ver y ajustar cada etapa: los umbrales fijados en dev, las máscaras, los tipos de salida y los veredictos del Auditor.
+\item Es un camino complementario al control implícito en los pesos (ajuste fino supervisado, LoRA o DPO), con menos costo y menos dependencia tecnológica.
+\item Esa comparación no se hizo aquí; queda como trabajo futuro.
+\end{itemize}
+\item \textbf{Garantías estructurales frente a semánticas.}
+\begin{itemize}
+\item La decodificación restringida asegura que B solo borre, no que borre lo correcto: acierta la palabra el 20 \% de las veces (Figura~\ref{fig:10}).
+\item Su error no es un desfase fijo, así que restar una posición no lo corregiría.
+\item Una hipótesis, no probada: B pierde la correspondencia entre la lista numerada de palabras y la secuencia de acciones.
+\item Lo mismo ocurre con el Auditor: detecta negaciones borradas, pero acepta cambios de sentido y errores de gramática (Tabla~\ref{tab:9}).
+\end{itemize}
+\end{enumerate}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\columnwidth]{figuras/figura_10_posicion_borrados.png}
+\caption{Dónde cae cada borrado respecto del de la referencia, en los pares de WNC que se resuelven borrando.}
+\label{fig:10}
+\end{figure}
+\begin{itemize}
+\item \textbf{A} (483 borrados): borra la palabra exacta el 92,3 \% [89,9; 94,7] de las veces.
+\item \textbf{B} (186 borrados): acierta el 19,9 \% [13,7; 27,8]; el 22,0 \% [15,2; 30,6] cae en la palabra siguiente y el 57,0 \% [44,9; 67,1] en otra posición.
+\end{itemize}
+\begin{table*}[tp]
+\centering
+\footnotesize
+\caption{Ejemplos reales de los conjuntos de test.}
+\label{tab:9}
+\begin{tabularx}{\textwidth}{p{2cm} Y Y p{3.8cm}}
+\toprule
+\textbf{Sistema y conjunto} & \textbf{Original} & \textbf{Salida} & \textbf{Qué muestra} \\
+\midrule
+B, WNC & «nighy is \textbf{well} known for his support of total gender equality.» & «nighy is well for his support of total gender equality.» & La referencia borra «well»; B borra la palabra siguiente \\
+B, WNC & «cumberland sausages are a \textbf{delicious} type of traditional sausage…» & «cumberland sausages are a delicious of traditional sausage…» & Borra la palabra siguiente y rompe la gramática; el Auditor la acepta \\
+A, MBBMD & «…fue insistente en el \textbf{supuesto} fraude de cara a la elección…» & «…fue insistente en el fraude de cara a la elección…» & Una sospecha pasa a ser un hecho; el Auditor la acepta \\
+A, XL-Sum & «…que son las más \textbf{indignantes} negaciones de Tamogami.» & «…que son las más negaciones de Tamogami.» & Quita la valoración, pero rompe la gramática; el Auditor la acepta \\
+Detector, XL-Sum & «La \textbf{tradicional} danza del hombre con la espada también tiene su emoticono.» & Copia (ruta OBJ) & La referencia borra «tradicional»; el error del filtro no tiene vuelta atrás \\
+C y A, XL-Sum & «El tejido cerebral es un recurso vital de investigación.» & C: «…un recurso vital para la investigación.» A: «…un recurso de investigación.» & La referencia no pedía cambios; ambos editan de más \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\begin{enumerate}
+\setcounter{enumi}{3}
+\item \textbf{Transferencia entre idiomas, dominios y tareas.}
+\begin{itemize}
+\item Los datos de entrenamiento miden fenómenos parecidos, pero no iguales, y eso deja dudas sobre qué se transfiere.
+\item En MBBMD, el Detector marca muchas oraciones que el corpus no anota: F1 de 0,128, con recall de 0,512.
+\end{itemize}
+\item \textbf{Granularidad y propagación de errores.}
+\begin{itemize}
+\item La oración no siempre es una unidad homogénea.
+\item Una decisión binaria temprana no tiene vuelta atrás: el 32 \% de lo que va a copia necesitaba edición.
+\end{itemize}
+\item \textbf{Anotación híbrida humano–IA.}
+\begin{itemize}
+\item Juicio humano a ciegas, propuesta de un LLM y adjudicación humana, con control de anclaje: una vía para construir referencias con pocos recursos.
+\item Son referencias \emph{silver} de un solo investigador, no un gold.
+\end{itemize}
+\item \textbf{Priorización experimental.}
+\begin{itemize}
+\item Se privilegió validar la arquitectura sobre optimizar hiperparámetros: una configuración y una semilla.
+\item Se reutilizaron capacidades maduras, como la segmentación de oraciones (SBD) con SaT.
+\end{itemize}
+\end{enumerate}
+\subsection{Aprendizajes del proceso}\label{sec:7.2}
+Son observaciones del investigador, no hallazgos medidos.
+
+\begin{enumerate}
+\item \textbf{Definición del problema.}
+\begin{itemize}
+\item Se separaron conceptos que al inicio se solapaban: objetividad, subjetividad, factualidad, veracidad, verificabilidad, neutralidad y sesgo (Tabla~\ref{tab:1}).
+\item El objetivo de largo plazo quedó en extraer aserciones factuales verificables y analizar cómo se formulan.
+\end{itemize}
+\item \textbf{Datos y reformulación.}
+\begin{itemize}
+\item La primera idea fue un encoder monolingüe en español.
+\item Faltaban datos en español: para la subjetividad, y aún más para la factualidad y la modalidad. Eso llevó a un encoder multilingüe y a la transferencia.
+\end{itemize}
+\item \textbf{Complejidad lingüística.}
+\begin{itemize}
+\item Fue difícil distinguir lo valorativo, lo calificativo, lo especulativo y lo dubitativo, sobre todo en español.
+\item El investigador y el LLM coincidieron solo en el 55,8 \% de las decisiones sobre valoración.
+\end{itemize}
+\item \textbf{Anotar enseña la tarea.}
+\begin{itemize}
+\item El criterio cambió durante la anotación.
+\item Los pilotos y la revisión de las primeras decisiones fueron necesarios antes de fijar el protocolo.
+\end{itemize}
+\item \textbf{Complementariedad humano–IA.}
+\begin{itemize}
+\item El LLM aportó propuestas, y el investigador conservó el juicio: aceptó 7 de las 8 marcas propuestas y añadió 28 propias.
+\end{itemize}
+\item \textbf{La desinformación es interdisciplinaria.}
+\begin{itemize}
+\item El encuadre, el lenguaje polarizante y la manipulación narrativa piden PLN, lingüística, periodismo y ciberseguridad.
+\end{itemize}
+\end{enumerate}
+\subsection{Limitaciones}\label{sec:7.3}
+\begin{itemize}
+\item \textbf{De diseño} (ya señaladas en la Entrega 1):
+\begin{itemize}
+\item el sistema no recupera lo que la noticia omite;
+\item el orden, la selección y las cifras pueden encuadrar sin opinar;
+\item una oración falsa bien redactada sale como objetiva;
+\item borrar puede cambiar el sentido (Tabla~\ref{tab:9});
+\item al trabajar con oraciones aisladas se pierde el contexto, por ejemplo el referente de un pronombre.
+\end{itemize}
+\item \textbf{De la evaluación:}
+\begin{itemize}
+\item en español la muestra es pequeña (25 oraciones por ruta) y los IC son amplios;
+\item las referencias son \emph{silver} y de un solo investigador;
+\item MBBMD es un proxy: trae marcas, no oraciones corregidas;
+\item hay una configuración y una semilla por modelo;
+\item los IC no se corrigen por comparaciones múltiples;
+\item en CheckThat! se remuestrean oraciones, lo que puede subestimar la incertidumbre;
+\item la posición frente a los equipos es hipotética;
+\item A y los LLM aprendieron con volúmenes de supervisión muy distintos;
+\item los FLOPs son estimados, no medidos.
+\end{itemize}
+\item \textbf{De la transferencia:}
+\begin{itemize}
+\item los editores aprendieron en inglés y con Wikipedia;
+\item los datos en español vienen de prensa de España y de BBC Mundo, no de medios colombianos;
+\item no se comparó con traducir los datos.
+\end{itemize}
+\end{itemize}
+\subsection{Ética}\label{sec:7.4}
+\begin{enumerate}
+\item \textbf{Ilusión de objetividad.} Un texto rescatado puede parecer verificado o neutral, pero una oración falsa sin adjetivos pasa como objetiva. Cualquier uso debe decir que el sistema no verifica hechos.
+\item \textbf{Cambios de sentido silenciosos.} Borrar «supuesto» convierte una sospecha en un hecho (Tabla~\ref{tab:9}), y borrar «no» invierte lo que se afirma. El Auditor detecta solo una parte de esos casos. Hay que conservar siempre el original y mostrar qué se borró.
+\item \textbf{Sesgos de transferencia.} Entrenar con normas de Wikipedia en inglés y con prensa de otras regiones puede penalizar giros válidos de la prensa latinoamericana.
+\end{enumerate}
+Además, la subjetividad no es mala en sí misma: una opinión atribuida a su fuente o una advertencia de riesgo pueden ser información necesaria.
+
+\section{Conclusiones y trabajo futuro}\label{sec:8}
+\subsection{Conclusiones metodológicas y de resultados}\label{sec:8.1}
+\textbf{Respuesta a las preguntas.}
+
+\begin{enumerate}
+\item \textbf{Detector.} Es competitivo: macro-F1 de 0,699, y supera al baseline oficial y a la mediana de los equipos en 8 de 9 archivos. Transfiere a idiomas no vistos dentro de la misma tarea, pero no a la definición de sesgo de MBBMD (F1 de 0,128).
+\item \textbf{A frente a B.} Con la misma garantía de solo borrar, el etiquetador gana con claridad: SARI de 67,1 frente a 42,5, y acierta la palabra el 92 \% de las veces frente al 20 \%.
+\item \textbf{B frente a C.} Permitir sustituir mejora la eficacia (4,9 puntos más de SARI en WNC y más cobertura en MBBMD), pero C toca 3,6 veces más palabras no marcadas.
+\item \textbf{A frente a C.}
+\begin{itemize}
+\item En inglés gana A, por 19,6 puntos de SARI.
+\item En español, A queda igual o por encima de C, sin diferencias concluyentes, y toca menos palabras.
+\item En ambos idiomas, A usa unas mil veces menos cómputo por oración.
+\end{itemize}
+\item \textbf{Sistema completo.} La mayor pérdida está en el filtro: el 32 \% de lo que va a copia necesitaba edición, y unas 2 de cada 3 oraciones que necesitan edición van a copia. Además, los editores editan de menos.
+\end{enumerate}
+\textbf{En lo metodológico.}
+
+\begin{itemize}
+\item \textbf{Arquitectura:} la modularidad y las restricciones explícitas dan control, trazabilidad y diagnóstico de errores, pero no garantizan que se preserve el significado.
+\item \textbf{Método:} la correspondencia entre tarea, datos y métricas decide la validez. Cambiar qué cuenta como marca lleva el F1 del Detector de 0,128 a 0,332.
+\item \textbf{Concepto:} una clasificación binaria de subjetividad no basta para extraer contenido factual. Faltan la modalidad, la atribución y una unidad menor que la oración.
+\end{itemize}
+\textbf{Por qué multilingüe y transferencia.}
+
+\begin{itemize}
+\item \textbf{El problema de datos.} El proyecto apunta a noticias en español. La primera idea fue un encoder monolingüe en español, pero no hay datos de entrenamiento en español para ninguna de las dos tareas:
+\begin{itemize}
+\item CheckThat! 2025 no incluye español;
+\item no existe un corpus de noticias en español con oraciones neutralizadas;
+\item anotar uno estaba fuera del alcance.
+\end{itemize}
+\item \textbf{La solución: transferencia.} El Detector se entrena en cinco idiomas a la vez, porque entrenar con varios idiomas transfiere mejor \cite{antici2024,ruggeri2025}. Los editores aprenden en inglés, con WNC.
+\item \textbf{Dónde funciona.}
+\begin{itemize}
+\item El Detector transfiere bien a idiomas que no vio, dentro de la misma tarea: rumano 0,753 y polaco 0,623.
+\item El Editor A lleva al español parte de su precisión: una cobertura de 0,264 con un 1,31 \% de edición fuera de marcas.
+\end{itemize}
+\item \textbf{Dónde falla.}
+\begin{itemize}
+\item Cuando cambia la definición de la tarea: en MBBMD, F1 de 0,128.
+\item Cuando el error del filtro no tiene vuelta atrás: el 32 \% de lo que va a copia necesitaba edición.
+\end{itemize}
+\item \textbf{La lección.} La transferencia multilingüe resuelve el modelo, no los datos. El paso siguiente es una evaluación propia en español, con noticias colombianas, y compararla con traducir los datos.
+\end{itemize}
+\subsection{Aprendizajes del desarrollo}\label{sec:8.2}
+\begin{itemize}
+\item Definir la tarea es parte del resultado.
+\item Anotar con apoyo de un LLM, sin ceder el juicio, es viable y enseña la tarea.
+\item Con modelos abiertos y pocos recursos (unos $10^{17}$ FLOPs y unas 4,4 h de GPU) se puede construir un sistema auditable.
+\item El PLN cubre una parte acotada del problema de la desinformación: la que ocurre dentro de la oración.
+\end{itemize}
+\subsection{Trabajo futuro}\label{sec:8.3}
+Por orden de prioridad:
+
+\begin{enumerate}
+\item \textbf{Nueva granularidad}, aplicada de forma recursiva:
+\begin{enumerate}
+\item dividir cada oración en proposiciones simples, con \emph{split-and-rephrase} \cite{narayan2017} o hechos atómicos \cite{min2023};
+\item descontextualizarlas: resolver correferencia, anáfora y elipsis para que cada una se entienda sola \cite{choi2021};
+\item borrar o neutralizar la valoración;
+\item condensar, con compresión de oraciones \cite{filippova2015} o resumen extractivo.
+\end{enumerate}
+\item \textbf{Datos en español} que distingan factualidad, modalidad, incertidumbre y carga valorativa. Con ellos se podrían hacer el filtro de modalidad realis/irrealis y una evaluación humana ciega con noticias colombianas.
+\item \textbf{Cerrar las brechas del sistema:}
+\begin{itemize}
+\item corregir dónde borra B;
+\item probar una cascada con auditoría: A por defecto, y C cuando borrar no baste;
+\item comparar con traducir los datos (\emph{translate-train} y \emph{translate-test}).
+\end{itemize}
+\item \textbf{Validar la anotación híbrida} con anotadores independientes y medir su acuerdo.
+\item \textbf{Comparar paradigmas:} modular frente a monolítico y frente a adaptación (ajuste fino supervisado, LoRA, DPO), en eficacia, costo y auditabilidad.
+\item \textbf{Aplicaciones:} análisis retórico, detección de narrativas y evaluación de las prácticas discursivas de los medios.
+\end{enumerate}
+\section{Reproducibilidad}\label{sec:9}
+\begin{itemize}
+\item \textbf{Notebook y artefactos.}
+\begin{itemize}
+\item Un notebook único, por etapas, va de la carga de datos al análisis, con semillas fijas.
+\item Cada artefacto tiene un manifiesto con sha256 y una clave que depende de la configuración, el código y los datos.
+\item El código se documentó después sin cambiar esas claves, y un script lo comprueba.
+\end{itemize}
+\item \textbf{Evidencia.}
+\begin{itemize}
+\item Los pesos del Detector y de A, recuperados desde Hugging Face, dan archivos y puntajes idénticos.
+\item El análisis final recalcula cada cifra del test desde las predicciones congeladas, y coincide.
+\item Las tablas y figuras salen idénticas en dos ejecuciones.
+\item Desde un clon limpio del repositorio, con los datos y los pesos públicos descargados sin credenciales, las tablas y figuras salen idénticas byte a byte.
+\end{itemize}
+\item \textbf{Disponibilidad:}
+\begin{itemize}
+\item código y notebook: \url{https://github.com/santiandres33/proyecto-nlp}
+\item instalación, orden de ejecución, hardware y tiempos: \texttt{README.md} del repositorio
+\item pesos del Detector: \url{https://huggingface.co/santiandres33/proyecto-nlp-b1}
+\item pesos del Editor A: \url{https://huggingface.co/santiandres33/proyecto-nlp-a}
+\item datos en un zip (\texttt{proyecto\_nlp\_datos.zip}, 260 MB): originales, procesados, predicciones y anotaciones, con sus fuentes y licencias: \url{https://huggingface.co/datasets/santiandres33/proyecto-nlp-datos}
+\end{itemize}
+\item \textbf{Hardware.} GPU en la nube (RTX PRO 4000 Blackwell, 24 GB) y estación de trabajo local (64 GB de RAM, RTX A2000 de 12 GB). El tiempo de GPU registrado es de unas 4,4 h, y el cómputo estimado, de unos $10^{17}$ FLOPs (sección~\ref{sec:6.5}).
+\item \textbf{Límite.} Esto prueba que el análisis se repite sobre los artefactos guardados, no que se pueda reentrenar desde cero con el mismo resultado: hubo una sola semilla, y las cifras oficiales se atan a las salidas congeladas.
+\end{itemize}
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{referencias}
+
+\appendix
+\section{Comparaciones pareadas}\label{sec:A}
+Las Tablas~\ref{tab:anexoA1} y~\ref{tab:anexoA2} dan las diferencias con IC del 95 \% por bootstrap pareado, sin corrección por comparaciones múltiples. Las marcadas con \ding{51} tienen un IC que no incluye el 0.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Diferencias pareadas en WNC y XL-Sum.}
+\label{tab:anexoA1}
+\begin{tabularx}{\textwidth}{p{3.8cm} l Y Y}
+\toprule
+\textbf{Conjunto} & \textbf{Comparación} & \textbf{SARI} & \textbf{edit-F1} \\
+\midrule
+WNC, todos los pares & A $-$ B & +24,6 [22,3; 26,8] \ding{51} & +0,551 [0,517; 0,584] \ding{51} \\
+ & A $-$ C & +19,6 [17,7; 21,5] \ding{51} & +0,322 [0,288; 0,355] \ding{51} \\
+ & B $-$ C & $-$4,9 [$-$7,1; $-$2,8] \ding{51} & $-$0,228 [$-$0,261; $-$0,194] \ding{51} \\
+WNC, pares que se resuelven borrando & A $-$ B & +44,1 [38,5; 49,7] \ding{51} & +0,783 [0,742; 0,823] \ding{51} \\
+ & A $-$ C & +37,6 [33,4; 41,2] \ding{51} & +0,465 [0,420; 0,510] \ding{51} \\
+ & B $-$ C & $-$6,5 [$-$11,8; $-$1,3] \ding{51} & $-$0,318 [$-$0,371; $-$0,264] \ding{51} \\
+XL-Sum, ruta SUBJ & A $-$ B & +13,1 [$-$2,1; 26,0] & +0,036 [$-$0,031; 0,129] \\
+ & A $-$ C & +11,9 [$-$2,1; 26,4] & $-$0,052 [$-$0,131; 0,034] \\
+ & B $-$ C & $-$1,2 [$-$18,3; 16,4] & $-$0,088 [$-$0,224; 0,025] \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\begin{table}[tbp]
+\centering
+\footnotesize
+\caption{Diferencias pareadas en MBBMD (train + test).}
+\label{tab:anexoA2}
+\begin{tabularx}{\columnwidth}{l Y Y}
+\toprule
+\textbf{MBBMD (train + test)} & \textbf{Cobertura de marcas} & \textbf{Edición fuera de marcas (puntos)} \\
+\midrule
+A $-$ B & +0,245 [0,107; 0,400] \ding{51} & $-$0,01 [$-$0,53; 0,45] \\
+A $-$ C & +0,094 [$-$0,054; 0,263] & $-$3,38 [$-$4,30; $-$2,58] \ding{51} \\
+B $-$ C & $-$0,151 [$-$0,303; $-$0,021] \ding{51} & $-$3,37 [$-$4,26; $-$2,46] \ding{51} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+\section{Trazabilidad con el notebook}\label{sec:B}
+La Tabla~\ref{tab:anexoB} relaciona cada tema con su decisión y su etapa. Las decisiones están en \texttt{MASTER\_PLAN.md} (§8.1) y el registro de cada ejecución, en §9.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Trazabilidad con el notebook.}
+\label{tab:anexoB}
+\begin{tabularx}{\textwidth}{Y p{3.4cm} Y}
+\toprule
+\textbf{Tema del informe} & \textbf{Decisión} & \textbf{Etapa (sección del notebook)} \\
+\midrule
+Reducción del alcance & D01, D05 & — \\
+Líneas base del Detector; un solo transformer & D07 & E05 (3.2) \\
+Umbral del Detector & D12e & E05 (3.2) \\
+Formato de B sin índices; Qwen en bf16 & D11, D20 & E04 (3.1) \\
+Elección del número de ejemplos; desfase de B & D26 & E07 (3.4) \\
+Auditor y sus dos pistas & D08 & E08 (3.5) \\
+Pseudo-perplejidad con BETO & D24 & E08 (3.5) \\
+Métricas; SARI con precisión para el borrado & D12c, D12i, D12k & E03 (4.1) \\
+Intervalos de confianza & D12d, D12j & 4.1 y E10 (5.1) \\
+MBBMD: Detector y editores & D12f, D29 & E09 (4.2) \\
+Muestra de XL-Sum y referencias \emph{silver} & D12a, D12b, D12m, CM02 & E08–E09 (4.1 y 4.2) \\
+Agregación del SARI en XL-Sum & D30 & E10 (5.1) \\
+Comparación con la tabla de CheckThat!; pesos en Hugging Face & D22, D32 & E10 \\
+Datos de la entrega & D35 & E10 \\
+Claves al documentar el código & D34 & 2.1a; \texttt{infra/verificar\_d34.py} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\section{Cifras clave}\label{sec:C}
+La Tabla~\ref{tab:anexoC} reúne solo las métricas del cuerpo del informe, incluidas las desfavorables.
+
+\begin{table*}[tp]
+\centering
+\small
+\caption{Cifras clave.}
+\label{tab:anexoC}
+\begin{tabularx}{\textwidth}{p{4.4cm} Y Y}
+\toprule
+\textbf{Componente} & \textbf{Cifra} & \textbf{Lectura} \\
+\midrule
+Detector, CheckThat! multilingüe & macro-F1 0,699 [0,678; 0,721] & Por encima del baseline oficial (0,639) y de la mediana de los equipos (0,669) \\
+Detector, ucraniano & 0,584 [0,525; 0,642] & Por debajo del baseline oficial (0,630) \\
+Detector, MBBMD (principal) & F1 0,128 [0,076; 0,173]; precisión 0,073; recall 0,512 & No mide lo mismo que MBBMD \\
+WNC, SARI & A 67,1; C 47,5; B 42,5 & Todas las diferencias son claras \\
+WNC, edit-F1 & A 0,640; C 0,317; B 0,089 & B casi no acierta dónde editar \\
+WNC, oraciones intactas de B & 75,3 \% [72,6; 78,0] & B edita poco \\
+B, borrados en la palabra exacta & 19,9 \% [13,7; 27,8] (A: 92,3 \%) & Cumplir la restricción no es acertar \\
+MBBMD, cobertura de marcas & A 0,264; C 0,170; B 0,019 & Incluso con A, tres de cada cuatro marcas quedan sin tocar \\
+MBBMD, edición fuera de marcas & C 4,68 \%; A y B 1,31 \% & C toca de más \\
+XL-Sum SUBJ, SARI & A 56,8; C 44,8; B 43,6 (copia 25,3) & Sin diferencias concluyentes (n = 25) \\
+XL-Sum, ruta de copia que necesitaba edición & 32 \% [16; 52] & El filtro pierde casos sin vuelta atrás \\
+XL-Sum SUBJ, necesita edición frente a editado & 76 \% frente a 32–48 \% & Los editores editan de menos \\
+Auditor, ediciones no aceptadas & $\le$ 5,7 \% (WNC y MBBMD) & Red de seguridad, no certificado \\
+Cómputo por oración & A $\sim$$10^{10}$ FLOPs; B y C $\sim$$10^{13}$ & A es unas mil veces más barato \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+\textbf{Nota sobre XL-Sum.} El SARI total depende de cómo se agregue. Con las estadísticas combinadas, A da 61,7, más que en cualquiera de las dos rutas; con la media de las rutas ponderada por su tamaño, da 36,5. Por eso el informe lo reporta por ruta.
+
+
+\end{document}

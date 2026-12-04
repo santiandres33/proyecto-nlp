@@ -1,6 +1,7 @@
 %% Informe final en la plantilla ACM (acmart, sigconf). Generado desde informe_consolidado.md.
 %% En Overleaf: subir este archivo, referencias.bib y la carpeta figuras/ al proyecto de la plantilla ACM.
-\documentclass[sigconf]{acmart}
+%% nonacm: quita el encabezado de conferencia de relleno («Conference'17, Washington, DC»).
+\documentclass[sigconf,nonacm]{acmart}
 \usepackage[spanish,es-noshorthands,es-tabla,es-nodecimaldot]{babel}
 \usepackage{tabularx}
 \usepackage{booktabs}
@@ -1015,12 +1016,12 @@ XL-Sum, ruta SUBJ & A $-$ B & +13,1 [$-$2,1; 26,0] & +0,036 [$-$0,031; 0,129] \\
 \bottomrule
 \end{tabularx}
 \end{table*}
-\begin{table}[tbp]
+\begin{table*}[tp]
 \centering
-\footnotesize
+\small
 \caption{Diferencias pareadas en MBBMD (train + test).}
 \label{tab:anexoA2}
-\begin{tabularx}{\columnwidth}{l Y Y}
+\begin{tabularx}{\textwidth}{p{3.8cm} Y Y}
 \toprule
 \textbf{MBBMD (train + test)} & \textbf{Cobertura de marcas} & \textbf{Edición fuera de marcas (puntos)} \\
 \midrule
@@ -1029,7 +1030,7 @@ A $-$ C & +0,094 [$-$0,054; 0,263] & $-$3,38 [$-$4,30; $-$2,58] \ding{51} \\
 B $-$ C & $-$0,151 [$-$0,303; $-$0,021] \ding{51} & $-$3,37 [$-$4,26; $-$2,46] \ding{51} \\
 \bottomrule
 \end{tabularx}
-\end{table}
+\end{table*}
 \section{Trazabilidad con el notebook}\label{sec:B}
 La Tabla~\ref{tab:anexoB} relaciona cada tema con su decisión y su etapa. Las decisiones están en \texttt{MASTER\_PLAN.md} (§8.1) y el registro de cada ejecución, en §9.
 

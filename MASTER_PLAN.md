@@ -927,7 +927,9 @@ Paquete de entrega (2026-12-04, decisiones del investigador):
   - Kernel nuevo, en CPU: 0.1 → 0.4a → 5.7a … 5.7g sin errores (14 s); F1–F7 y T1–T5 idénticas byte a byte a Git.
   - 0.1 → 0.4a → 5.7a → 1.1a … 1.4b sin errores (35 s); descarga reutilizada por manifiesto (4/4); F1b–F1d idénticas byte a byte. Sin 5.7a salen con el estilo por defecto de matplotlib (mismo contenido, unos píxeles distintos), porque el investigador las generó en el kernel de la ruta de figuras. README corregido.
   - Sin probar: la instalación con pip en una máquina nueva (solo se resolvieron las versiones con `pip install --dry-run`) y la descarga del zip desde HF, que aún no está subido.
-- Pendiente: subir el zip (`python infra/publicar_datos.py --subir`) y hacer público el dataset; enlaces en el informe; cierre de E10.
+- Zip publicado por el investigador (`--subir`) y dataset público. Verificado sin token: `hf download` del dataset da `proyecto_nlp_datos.zip` con sha256 b3b2522d68d8… (idéntico al local) y su README (DATOS.md). Con esto, el README queda verificado de punta a punta, salvo la instalación con pip en una máquina nueva.
+- Informe (`informe/consolidado/`, .md y .tex), §9 Reproducibilidad: los cuatro enlaces ya estaban; se añadió el zip (nombre y tamaño), el README como guía de instalación y ejecución, y la prueba desde un clon limpio.
+- Pendiente: cierre de E10 con aprobación del investigador.
 ```
 
 Registro de cambio metodológico (solo si aplica): ID, fecha, texto anterior, propuesta, motivo/evidencia, impacto en datos/modelos/métricas/etapas/cache, alternativas priorizadas, decisión explícita del investigador, fecha de aplicación. No alterar el registro histórico ni implementar una propuesta pendiente.

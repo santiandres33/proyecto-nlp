@@ -6,7 +6,7 @@ Convenciones del borrador:
 - Cada cifra lleva su IC 95 % y, entre corchetes, su fuente. `E10 x.csv` es `artifacts/metrics/E10-analisis-58d757cae68d/x.csv`; `E09 …` remite a `artifacts/metrics/E09-*`; también se citan celdas del notebook (p. ej., [celda 5.1c]).
 - `[VERIFICAR]` marca lo que no sale de una tabla congelada.
 - `[REF: …]` marca una referencia bibliográfica pendiente.
-- Las figuras y tablas están en `artifacts/figures/E10/`.
+- Las figuras y tablas están en `artifacts/figures/E10/`, salvo F1b–F1d (longitudes de los textos, celda 1.4b), que están en `artifacts/figures/E02/`.
 
 *[Resumen: escribir al final, unas 150 palabras.]*
 
@@ -128,6 +128,9 @@ Un plan intermedio amplió el sistema con un filtro de modalidad (B4), atribuci�
 
 > **T1** (conjuntos, uso, tamaño, fuente y licencia): `artifacts/figures/E10/T1_datos.md`
 > **F1** (CheckThat!: oraciones por idioma y clase, desarrollo frente a test): `artifacts/figures/E10/F1_datos_checkthat.png`
+> **F1b** (CheckThat!: longitud de las oraciones por clase e idioma, train + dev): `artifacts/figures/E02/F1b_longitud_checkthat.png`
+> **F1c** (WNC y MBBMD: longitud de las oraciones, train): `artifacts/figures/E02/F1c_longitud_wnc_mbbmd.png`
+> **F1d** (XL-Sum: longitud de los artículos, train): `artifacts/figures/E02/F1d_longitud_xlsum.png`
 
 - **CheckThat! 2025 Task 1.**
   - Contenido: oraciones de noticias etiquetadas OBJ/SUBJ.
@@ -147,6 +150,10 @@ Un plan intermedio amplió el sistema con un filtro de modalidad (B4), atribuci�
   - Preparación: limpieza, segmentación SaT y selección de 127.125 oraciones candidatas de test (D16, D17) [T1].
   - Muestra integrada (D12b): 25 oraciones por estrato según la ruta de B1 (OBJ y SUBJ), sorteadas con semilla, con pesos N_h/n_h. Las poblaciones son N_OBJ 106.002 y N_SUBJ 21.123 [E09-muestra-xlsum congelacion_muestra.json]. Como máximo hay una oración por artículo y por grupo de noticia.
   - Referencias: una referencia *silver* por oración (§5.3).
+- **Longitud de los textos** (palabras separadas por espacios; solo splits que no son de test) [celda 1.4b]:
+  - F1b: en los cinco idiomas, las longitudes de OBJ y SUBJ se solapan casi por completo, así que la longitud no separa las clases; entre idiomas sí cambia (mediana en train: 15–16 palabras en búlgaro y alemán, 26 en árabe).
+  - F1c: las oraciones de MBBMD (español) son algo más largas que las de WNC (inglés), con el que se entrena A: mediana de 30 frente a 24 palabras; el 95 % tiene como mucho 60 y 53.
+  - F1d: los artículos de XL-Sum son largos (mediana de 771 palabras; el 95 % por debajo de 1.910), con un pico de artículos muy cortos (menos de 200 palabras); por eso se segmentan en oraciones antes de B1 (D16, D17).
 - **Aislamiento del test:** de los conjuntos de test solo se inspeccionaron recuentos. Todas las reglas se fijaron con train y dev (§3.4 del plan).
 
 ---
@@ -514,7 +521,7 @@ Los ejemplos se sortearon con semilla dentro de reglas fijas; no se eligieron a 
 
 ---
 
-## Anexo B. Hoja de cifras
+## Anexo B. Hoja de cifras (reducir esto a solo lo relvenate comparativamnte hbalando conlos datos de nuetsro proyecti, ser trasnparetne y se ahag no es tan biueno pero importante incluirlo)
 
 **B.1 Cifras de las tablas congeladas.** Generadas automáticamente de `artifacts/metrics/E10-analisis-58d757cae68d/`; contienen todas las del texto que salen de E10.
 
@@ -749,3 +756,4 @@ Los ejemplos se sortearon con semilla dentro de reglas fijas; no se eligieron a 
 | Baseline oficial griego reproducido, 3 y 2 clases | 0,4159; 0,6238 | MASTER_PLAN §9 (E10), celda 5.3a |
 | Pesos de B1 y A en HF: revisiones | 6836d6de; 28f6f1b9 | E05 y E06 respaldo_hf.json |
 | Latencia por oración en test (A / B / C) | < 0,01 s; ≈ 1,1 s; ≈ 1,4 s [VERIFICAR] | celda 5.5a |
+
